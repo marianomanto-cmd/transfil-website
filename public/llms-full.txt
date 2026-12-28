@@ -109,8 +109,9 @@ Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, M
 
 ## Downloadable catalogs
 
-- **General catalog (ES):** /catalogs/Trans-Fil-Catalogo-General-ES.pdf · 12 pages · 7 MB
-- **General catalog (EN):** /catalogs/Trans-Fil-Catalog-General-EN.pdf · 12 pages · 9 MB
+- **General catalog (ES):** /catalogs/Trans-Fil-Catalogo-General-ES.pdf · 12 pages · 4 MB
+- **General catalog (EN):** /catalogs/Trans-Fil-Catalog-General-EN.pdf · 12 pages · 4 MB
+- **General catalog (PT):** /catalogs/Trans-Fil-Catalogo-Geral-PT.pdf · 12 pages · 4 MB
 - **Filtration (ES):** /catalogs/Trans-Fil-Catalogo-Filtracion-ES.pdf · 8 pages · 3 MB
 - **Filtration (EN):** /catalogs/Trans-Fil-Catalog-Filtration-EN.pdf · 8 pages · 3 MB
 - **Washing (ES):** /catalogs/Trans-Fil-Catalogo-Lavado-ES.pdf · 6 pages · 3 MB

@@ -131,7 +131,7 @@ public/
   img/                   logo-mark.png, bullet thumbnails, catalog covers, service photos, og-image.jpg
   images/                process section background
   video/                 hero loop + autoplay clips referenced by Tech bullets
-  catalogs/              the 6 catalog PDFs (3 ES + 3 EN)
+  catalogs/              the 7 catalog PDFs (3 ES + 3 EN + general PT)
 docs/
   LANDINGS.md            locales + the landing pattern + roadmap + recipe
   contacto-email.md      Resend setup, DNS records, RESEND_API_KEY
@@ -148,7 +148,7 @@ Chrome labels that used to be inline `lang === 'es' ? … : …` ternaries insid
 
 `src/i18n/routes.ts` owns the URL layer: `LOCALES`, `LOCALE_META` (html lang / og:locale / hreflang / prefix / schema language) and `PAGE_PATHS` (`home` and `conformado` × 3 locales). The language switcher, the hreflang block, canonicals, the logo link, the footer deep-links and the sitemap all read from it.
 
-PT catalogs point at the English PDFs (there is no Portuguese edition yet); `catalogs.note` renders the caveat under the section subtitle.
+The general catalog exists in ES, EN and PT. PT filtration and washing still point at the English PDFs; `catalogs.note` renders the caveat under the section subtitle.
 
 To change wording, image paths, country lists, milestones, contact info or FAQ entries, edit `content.ts` only. Adding a locale is documented step by step in [`docs/LANDINGS.md`](docs/LANDINGS.md).
 
@@ -264,7 +264,7 @@ Clicking a card opens an in-page PDF viewer (`CatalogViewer` — `iframe` with `
 
 Where an iframe'd PDF doesn't work, the card opens the file in a new tab instead: when `navigator.pdfViewerEnabled === false` (Chrome on Android draws an empty box) and on any viewport ≤640px, where the browser's own viewer beats a phone-width frame.
 
-The 6 PDFs (3 ES + 3 EN) live under `public/catalogs/`; they were recompressed via `gs -dPDFSETTINGS=/ebook` and total ~11 MB (down from ~29 MB) with no perceptible quality loss at screen viewing sizes.
+The 7 PDFs (3 ES + 3 EN + general PT) live under `public/catalogs/`. The filtration and washing ones were recompressed via `gs -dPDFSETTINGS=/ebook`; the general catalog (December 2026 edition, ~4 MB per language) is exported at its final size.
 
 ## Services section
 

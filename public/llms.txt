@@ -49,4 +49,4 @@ Typical results: coolant life 2–4×, coolant-change frequency −50/70%, tool 
 - Spanish home: /
 - English home: /en/
 - Portuguese home: /pt/
-- Catalog PDFs: /catalogs/Trans-Fil-Catalogo-General-ES.pdf, /catalogs/Trans-Fil-Catalog-General-EN.pdf, and per-line filtration / washing variants.
+- Catalog PDFs: /catalogs/Trans-Fil-Catalogo-General-ES.pdf, /catalogs/Trans-Fil-Catalog-General-EN.pdf, /catalogs/Trans-Fil-Catalogo-Geral-PT.pdf, and per-line filtration / washing variants.

@@ -27,6 +27,13 @@
       480
     ]
   },
+  "/img/catalog-general-pt.webp": {
+    "w": 800,
+    "variants": [
+      240,
+      480
+    ]
+  },
   "/img/catalog-general.webp": {
     "w": 800,
     "variants": [
