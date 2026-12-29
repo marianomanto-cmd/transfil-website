@@ -2438,8 +2438,6 @@ button { font-family: var(--font-body); }
 }
 
 @media (max-width: 1080px) {
-  .tf-nav { display: none; }
-  .tf-burger { display: flex; }
   
   
   
@@ -2870,7 +2868,6 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
 .tf-tab {
   position: relative;
 }
-.tf-tab[data-on="true"] { padding-left: 22px; }
 
 /* Industries marquee — better fade + slower hover transition */
 .tf-marquee-track { transition: animation-play-state 0.3s; }
@@ -4439,6 +4436,13 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .tf-tech-tile-code,
 .tf-tech-acc-head-code,
 .tf-tech-acc-bullet-body > .tf-mono { display: none; }
+
+/* ── Menú: con letra más grande, los siete títulos entran desde 1240 px ── */
+.tf-logo { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 1240px) {
+  .tf-nav { display: none; }
+  .tf-burger { display: flex; }
+}
 
 /* ── Teléfono: ajustes de lectura ────────────────────────────────── */
 @media (max-width: 640px) {
