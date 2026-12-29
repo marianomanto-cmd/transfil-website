@@ -3912,7 +3912,7 @@ body::after { display: none !important; }
 }
 .tf-hero .tf-display-mid { color: #fff; }
 .tf-hero .tf-display-accent {
-  color: #fff;
+  color: var(--accent-on-media);
   font-style: normal;
   font-weight: 600;
 }
