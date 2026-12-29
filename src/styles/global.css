@@ -353,6 +353,9 @@ button { font-family: var(--font-body); }
   flex-direction: column;
   border-bottom: 1px solid var(--line);
   isolation: isolate;
+  /* El video baja hasta 160px al hacer scroll (Hero.tsx): se recorta en el borde
+     de abajo para que no tape el título siguiente. A los lados sigue libre. */
+  clip-path: inset(0 -100vw);
 }
 /* Background photo of the workshop — anchored bottom-right so the headline
    side stays cleaner. Dark gradient brings the photo down to ~25% so text is
