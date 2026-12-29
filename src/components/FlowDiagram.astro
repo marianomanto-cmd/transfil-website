@@ -227,7 +227,7 @@ const style = (p: P) =>
     --fl-line-soft: #b6bec8;
     --fl-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     margin: 0;
-    padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px);
+    padding: clamp(22px, 2.2vw, 32px) clamp(20px, 3vw, 40px);
     border: 1px solid var(--line);
     background:
       radial-gradient(70% 120% at 50% 0%, rgba(11, 95, 211, 0.05), transparent 60%),
@@ -239,7 +239,7 @@ const style = (p: P) =>
      labels off the drawing. */
   .tf-flow-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 26px minmax(250px, 420px) 26px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 26px minmax(240px, 330px) 26px minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     grid-template-areas:
       "ih .  mh .  oh"
@@ -299,7 +299,7 @@ const style = (p: P) =>
   /* ── Rails ─────────────────────────────────────────────────────── */
   .tf-flow-rail {
     position: relative;
-    height: clamp(104px, 14vw, 196px);
+    height: clamp(104px, 11vw, 156px);
     overflow: hidden;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);

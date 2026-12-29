@@ -4206,3 +4206,18 @@ main section[id] { scroll-margin-top: var(--header-h); }
   min-height: clamp(220px, 20vw, 300px);
   padding-block: clamp(28px, 3vw, 44px);
 }
+[data-page="home"] .tf-tabs { margin-bottom: 24px; }
+.tf-apps-metrics-note { max-width: none; }
+/* Con el bloque más bajo, el texto llegaba a las letras de la foto: el velo
+   sigue en diagonal pero cubre todo el ancho del texto. */
+@media (min-width: 721px) {
+  [data-page="home"] .tf-apps-custom-body-wrap { max-width: min(50%, 62ch); }
+  [data-page="home"] .tf-apps-custom-bg::after {
+    background: linear-gradient(66deg,
+      var(--bg-2) 0%, var(--bg-2) 50%,
+      rgba(242, 244, 247, 0.92) 54%,
+      rgba(242, 244, 247, 0.6) 61%,
+      rgba(242, 244, 247, 0.25) 68%,
+      rgba(242, 244, 247, 0) 76%);
+  }
+}
