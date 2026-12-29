@@ -83,6 +83,14 @@ export type LandingContent = {
     poster: string;
     chapters: { t: number; code: string; label: string }[];
   };
+  /** Modelos con su caudal, tal como están en el catálogo publicado. */
+  models?: {
+    title: string;
+    head: [string, string, string];
+    rows: [string, string, string][];
+    note: string;
+    catalog: { href: string; label: string };
+  };
   /** Copy for the machine diagram that closes the section. Equipment names
       follow page 4 of the published filtration catalogue in each language.
       The `\n` in `tags` is the label's line break — keep it in every
@@ -255,6 +263,17 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 71, code: '', label: 'Salidas de soluble limpio' },
         ],
       },
+      models: {
+        title: 'Modelos para conformado de tubos',
+        head: ['Modelo', 'Caudal', 'Máquinas en paralelo'],
+        rows: [
+          ['CF-450 A', '300 a 450 litros por minuto', '1 a 2'],
+          ['CF-800 C', '600 a 800 litros por minuto', '1 a 3'],
+          ['CF-1400 D', '1000 a 1400 litros por minuto', '2 a 4'],
+        ],
+        note: 'Cada central se dimensiona sobre el caudal y el layout de la línea.',
+        catalog: { href: '/catalogs/Trans-Fil-Catalogo-Filtracion-ES.pdf', label: 'Catálogo de filtración (PDF)' },
+      },
       machineDiagram: {
         caption: 'Diagrama de máquinas / Operación de conformado de tubos',
         hint: {
@@ -293,7 +312,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       proof: {
         eyebrow: 'Antecedentes',
         title: 'Plantas que operan con equipos Trans-Fil.',
-        sub: 'Siderurgia, tubos, automotriz y máquinas-herramienta en Argentina y la región.',
+        sub: 'Fábricas de tubos y siderurgia en Argentina y la región.',
       },
       form: {
         eyebrow: 'Relevamiento',
@@ -312,6 +331,14 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         eyebrow: 'Consultas frecuentes',
         title: 'Consultas habituales previas al relevamiento.',
         items: [
+          {
+            q: '¿Qué es una central de filtración para conformado de tubos?',
+            a: 'Es el equipo que recibe el soluble usado de toda la línea, le retira finos ferrosos, sólidos y aceite, y lo devuelve limpio, con caudal y temperatura estables. Reúne separador magnético, filtro de banda, skimmer, bombas, intercambiador de calor y filtros bolsa.',
+          },
+          {
+            q: '¿Qué caudal manejan las centrales Trans-Fil?',
+            a: 'De 300 a 1400 litros por minuto en los tres modelos para conformado de tubos: CF-450 A (300 a 450), CF-800 C (600 a 800) y CF-1400 D (1000 a 1400). Según el modelo, abastecen de una a cuatro máquinas en paralelo.',
+          },
           {
             q: '¿Es aplicable a líneas ERW, HFW y perfiladoras?',
             a: 'Sí. El sistema se dimensiona sobre el caudal y el tipo de fluido, no sobre la marca de la formadora. Trabajamos sobre líneas ERW y HFW de tubo con costura, perfiladoras de conformado en frío y líneas de trefilado.',
@@ -443,6 +470,17 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 71, code: '', label: 'Clean-coolant outlets' },
         ],
       },
+      models: {
+        title: 'Models for tube mills',
+        head: ['Model', 'Flow rate', 'Machines in parallel'],
+        rows: [
+          ['CF-450 A', '300 to 450 liters per minute', '1 to 2'],
+          ['CF-800 C', '600 to 800 liters per minute', '1 to 3'],
+          ['CF-1400 D', '1000 to 1400 liters per minute', '2 to 4'],
+        ],
+        note: 'Each station is sized for the flow rate and layout of the line.',
+        catalog: { href: '/catalogs/Trans-Fil-Catalog-Filtration-EN.pdf', label: 'Filtration catalog (PDF)' },
+      },
       machineDiagram: {
         caption: 'Machine diagram / Tube forming operation',
         hint: {
@@ -481,7 +519,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       proof: {
         eyebrow: 'Track record',
         title: 'Plants operating with Trans-Fil equipment.',
-        sub: 'Steel, tube, automotive and machine-tool plants in 14 countries.',
+        sub: 'Tube mills and steel plants in Argentina and across the region.',
       },
       form: {
         eyebrow: 'Plant survey',
@@ -500,6 +538,14 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         eyebrow: 'Frequently asked',
         title: 'Questions we are commonly asked before the survey.',
         items: [
+          {
+            q: 'What is a filtration station for tube mills?',
+            a: 'It is the equipment that receives the used coolant from the whole line, removes ferrous fines, solids and oil, and returns it clean, at a stable flow rate and temperature. It combines a magnetic separator, belt filter, skimmer, pumps, heat exchanger and bag filters.',
+          },
+          {
+            q: 'What flow rate do Trans-Fil stations handle?',
+            a: 'From 300 to 1400 liters per minute across the three tube-mill models: CF-450 A (300 to 450), CF-800 C (600 to 800) and CF-1400 D (1000 to 1400). Depending on the model, they serve one to four machines in parallel.',
+          },
           {
             q: 'Is it applicable to ERW, HFW and roll-forming lines?',
             a: 'Yes. The system is sized around flow rate and fluid type, not around the mill manufacturer. We work on ERW and HFW welded-tube lines, cold roll-forming lines and drawing lines.',
@@ -639,6 +685,17 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 71, code: '', label: 'Saídas de fluido limpo' },
         ],
       },
+      models: {
+        title: 'Modelos para conformação de tubos',
+        head: ['Modelo', 'Vazão', 'Máquinas em paralelo'],
+        rows: [
+          ['CF-450 A', '300 a 450 litros por minuto', '1 a 2'],
+          ['CF-800 C', '600 a 800 litros por minuto', '1 a 3'],
+          ['CF-1400 D', '1000 a 1400 litros por minuto', '2 a 4'],
+        ],
+        note: 'Cada central é dimensionada sobre a vazão e o layout da linha.',
+        catalog: { href: '/catalogs/Trans-Fil-Catalogo-Filtragem-PT.pdf', label: 'Catálogo de filtragem (PDF)' },
+      },
       machineDiagram: {
         caption: 'Diagrama de máquinas / Operação de conformação de tubos',
         hint: {
@@ -677,7 +734,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       proof: {
         eyebrow: 'Histórico',
         title: 'Plantas que operam com equipamentos Trans-Fil.',
-        sub: 'Siderurgia, tubos, automotivo e máquinas-ferramenta na Argentina e na região.',
+        sub: 'Fábricas de tubos e siderurgia na Argentina e na região.',
       },
       form: {
         eyebrow: 'Levantamento',
@@ -696,6 +753,14 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         eyebrow: 'Dúvidas frequentes',
         title: 'Dúvidas habituais anteriores ao levantamento.',
         items: [
+          {
+            q: 'O que é uma central de filtragem para conformação de tubos?',
+            a: 'É o equipamento que recebe o fluido usado de toda a linha, retira finos ferrosos, sólidos e óleo, e o devolve limpo, com vazão e temperatura estáveis. Reúne separador magnético, filtro de esteira, skimmer, bombas, trocador de calor e filtros bolsa.',
+          },
+          {
+            q: 'Qual é a vazão das centrais Trans-Fil?',
+            a: 'De 300 a 1400 litros por minuto nos três modelos para conformação de tubos: CF-450 A (300 a 450), CF-800 C (600 a 800) e CF-1400 D (1000 a 1400). Conforme o modelo, atendem de uma a quatro máquinas em paralelo.',
+          },
           {
             q: 'É aplicável a linhas ERW, HFW e perfiladeiras?',
             a: 'Sim. O sistema é dimensionado sobre a vazão e o tipo de fluido, não sobre a marca da formadora. Trabalhamos em linhas ERW e HFW de tubo com costura, perfiladeiras de conformação a frio e linhas de trefilação.',

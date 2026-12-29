@@ -500,25 +500,6 @@ const faqJsonLd = {
     <a class="tf-skip-link" href="#main">{content.ui.skipToContent}</a>
 
     <slot />
-
-    {/* Presentación y preguntas del inicio para lectores de pantalla. Va al
-        final para no demorar el contenido, y solo en el inicio: las landings
-        ya muestran sus propias preguntas. */}
-    {page === 'home' && !faqVisible && (
-      <section class="tf-sr-only" aria-labelledby="about-heading">
-        <h2 id="about-heading">{content.ui.aboutHeading}</h2>
-        <p>{content.about}</p>
-        <h3>{content.ui.faqHeading}</h3>
-        <dl>
-          {faq.map((f) => (
-            <>
-              <dt>{f.q}</dt>
-              <dd>{f.a}</dd>
-            </>
-          ))}
-        </dl>
-      </section>
-    )}
     <script>
       import { goToAnchor } from '../lib/anchor';
 

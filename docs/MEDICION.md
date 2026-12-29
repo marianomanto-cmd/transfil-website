@@ -71,7 +71,7 @@ Todos llevan **`page`** y **`locale`**.
 | `form_abandon` | Empezó el formulario y se va (cierra, recarga o navega con View Transitions) sin un envío confirmado. Una vez por formulario | `last_field`, `fields_filled` | Embudo. Es un piso: algún navegador móvil cierra la pestaña sin avisar |
 | `catalog_open` | Abre un catálogo PDF | `catalog`, `file_name`, `view` (`visor` / `pestana`) | Interés |
 | `catalog_download` | Descarga desde el visor | `catalog`, `file_name` | Interés |
-| `content_open` | Abre una pregunta frecuente, una tecnología (home: clic, toque o quedarse 1,5 s con el mouse en la línea abierta), una aplicación (home) o una pestaña de industrias. Una vez por ítem y por página; la pestaña que ya está abierta al cargar no cuenta | `component`, `item`, `label` | Interés: qué preguntas, tecnologías y aplicaciones miran |
+| `content_open` | Abre una pregunta frecuente (inicio y landings), una tecnología (home: clic, toque o quedarse 1,5 s con el mouse en la línea abierta), una aplicación (home) o una pestaña de industrias. Una vez por ítem y por página; la pestaña que ya está abierta al cargar no cuenta | `component`, `item`, `label` | Interés: qué preguntas, tecnologías y aplicaciones miran |
 | `language_switch` | Cambio de idioma en el header | `from_locale`, `to_locale` | Navegación |
 | `section_view` | Una sección con `id` entra al 60 % superior de la pantalla (una vez por página) | `section` | Lectura |
 | `diagram_interaction` | Video de la central en /conformado (`item`: `play`, capítulo `F01`…`F04` o `inicio`, `50%`, `complete`; una vez cada uno) o circuito del diagrama de máquinas | `diagram` (`central` / `maquinas`), `item`, `state` (solo circuitos) | Interés técnico |
@@ -92,7 +92,7 @@ Todos llevan **`page`** y **`locale`**.
   (`[contact] sent <lead_id> <página>`). Sirve para cruzar una conversión
   con su mail, como ID de transacción en Google Ads (evita contar dos
   veces el mismo lead) y como ID de pedido en la importación offline (§5).
-- **`content_open`:** `component` = `faq` (landings), `tecnologia` (home),
+- **`content_open`:** `component` = `faq` (inicio y landings), `tecnologia` (home),
   `aplicacion` (home) o `industria` (pestañas del
   home). `item` = `q01`, `q02`… en las preguntas (la posición en la
   lista: las cuatro primeras son las mismas en los tres idiomas, después
