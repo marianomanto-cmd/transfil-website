@@ -23,7 +23,7 @@ type Props = {
    */
   page?: PageKey;
   /**
-   * Section links. Defaults to the home's eight anchors; a campaign landing
+   * Section links. Defaults to the home's six anchors; a campaign landing
    * passes its own (or `[]` for a bare header with just logo + switcher + CTA).
    */
   navItems?: NavItem[];
@@ -136,7 +136,7 @@ export function Header({ lang, nav, langSwitch, page = 'home', navItems, cta }: 
       { href: '#services', label: nav.services },
       { href: '#industries', label: nav.industries },
       { href: '#history', label: nav.history },
-      { href: '#contact', label: nav.contact },
+      // Contacto no va en la lista: es el botón azul de al lado.
     ];
   const headerCta = cta ?? { href: '#contact', label: nav.contact, track: 'contacto' };
 

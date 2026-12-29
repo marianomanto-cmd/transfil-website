@@ -54,8 +54,7 @@ const c = content.process;
     background-position: center;
     color: var(--tf-text);
     font-family: var(--font-body);
-    padding: 96px 8vw 80px;
-    min-height: 720px;
+    padding: var(--sec-y) var(--pad-x);
   }
   .section-proceso::before,
   .section-proceso::after {
@@ -94,22 +93,22 @@ const c = content.process;
   }
 
   .section-proceso .heading {
-    font-size: clamp(28px, 4.2vw, 52px);
+    font-size: clamp(32px, 4.2vw, 60px);
     line-height: 1.08;
     font-weight: 600;
-    margin: 0 0 22px;
-    max-width: 880px;
+    margin: 0 0 16px;
+    max-width: 920px;
     font-family: var(--font-display);
     font-stretch: var(--display-stretch);
     color: var(--fg);
   }
 
   .section-proceso .lead {
-    font-size: clamp(17px, 1.25vw, 19px);
-    line-height: 1.6;
+    font-size: clamp(18px, 1.35vw, 21px);
+    line-height: 1.5;
     color: var(--tf-text-2);
-    max-width: 580px;
-    margin: 0 0 88px;
+    max-width: 34em;
+    margin: 0 0 var(--head-y);
   }
 
   .section-proceso .flow {
@@ -210,8 +209,6 @@ const c = content.process;
 
   /* Mobile: stack vertically with vertical timeline line + dots */
   @media (max-width: 880px) {
-    .section-proceso { padding: 64px 6vw 56px; }
-    .section-proceso .lead { margin-bottom: 56px; }
     .section-proceso .flow {
       grid-template-columns: 1fr;
       gap: 18px;

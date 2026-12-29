@@ -30,17 +30,17 @@ function HeroCTAs({ ctaPrimary, ctaSecondary }: { ctaPrimary: string; ctaSeconda
   return (
     <div className="tf-hero-ctas">
       <a
-        href="#tech"
+        href="#contact"
         className="tf-btn tf-btn-primary tf-btn-magnetic"
-        data-cta="tecnologias"
-        onClick={(e) => scrollTo(e, '#tech')}
+        data-cta="contacto"
+        onClick={(e) => scrollTo(e, '#contact')}
       >
         <span>{ctaPrimary}</span>
-        <svg viewBox="0 0 16 16" width="14" height="14">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
         </svg>
       </a>
-      <a href="#contact" className="tf-btn tf-btn-ghost" data-cta="contacto" onClick={(e) => scrollTo(e, '#contact')}>
+      <a href="#tech" className="tf-btn tf-btn-ghost" data-cta="tecnologias" onClick={(e) => scrollTo(e, '#tech')}>
         {ctaSecondary}
       </a>
     </div>

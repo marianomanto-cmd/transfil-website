@@ -71,7 +71,7 @@ Todos llevan **`page`** y **`locale`**.
 | `form_abandon` | Empezó el formulario y se va (cierra, recarga o navega con View Transitions) sin un envío confirmado. Una vez por formulario | `last_field`, `fields_filled` | Embudo. Es un piso: algún navegador móvil cierra la pestaña sin avisar |
 | `catalog_open` | Abre un catálogo PDF | `catalog`, `file_name`, `view` (`visor` / `pestana`) | Interés |
 | `catalog_download` | Descarga desde el visor | `catalog`, `file_name` | Interés |
-| `content_open` | Abre una pregunta frecuente, una tecnología (home: clic, toque o quedarse 1,5 s con el mouse en la línea abierta), una tarjeta de aplicación (home, móvil) o una pestaña de industrias. Una vez por ítem y por página; la pestaña que ya está abierta al cargar no cuenta | `component`, `item`, `label` | Interés: qué preguntas, tecnologías y aplicaciones miran |
+| `content_open` | Abre una pregunta frecuente, una tecnología (home: clic, toque o quedarse 1,5 s con el mouse en la línea abierta), una aplicación (home) o una pestaña de industrias. Una vez por ítem y por página; la pestaña que ya está abierta al cargar no cuenta | `component`, `item`, `label` | Interés: qué preguntas, tecnologías y aplicaciones miran |
 | `language_switch` | Cambio de idioma en el header | `from_locale`, `to_locale` | Navegación |
 | `section_view` | Una sección con `id` entra al 60 % superior de la pantalla (una vez por página) | `section` | Lectura |
 | `diagram_interaction` | Video de la central en /conformado (`item`: `play`, capítulo `F01`…`F04` o `inicio`, `50%`, `complete`; una vez cada uno) o circuito del diagrama de máquinas | `diagram` (`central` / `maquinas`), `item`, `state` (solo circuitos) | Interés técnico |
@@ -93,7 +93,7 @@ Todos llevan **`page`** y **`locale`**.
   con su mail, como ID de transacción en Google Ads (evita contar dos
   veces el mismo lead) y como ID de pedido en la importación offline (§5).
 - **`content_open`:** `component` = `faq` (landings), `tecnologia` (home),
-  `aplicacion` (home, tarjetas en móvil) o `industria` (pestañas del
+  `aplicacion` (home) o `industria` (pestañas del
   home). `item` = `q01`, `q02`… en las preguntas (la posición en la
   lista: las cuatro primeras son las mismas en los tres idiomas, después
   cambian porque EN tiene preguntas propias; para cruzar idiomas mirá
@@ -377,8 +377,8 @@ comparado contra el SHA-256 esperado. La v2 sumó: `lead_id` igual en el
 evento y en el cuerpo enviado a `/api/contact`, atribución guardada que
 llega al mail después de navegar y en una visita posterior (primer y
 último contacto), `page_not_found` directo y por View Transitions,
-`content_open` (preguntas, tecnologías en desktop y móvil, aplicaciones
-en móvil, industrias) sin repetir, `social_click`, `contact_copy`,
+`content_open` (preguntas, tecnologías en desktop y móvil, aplicaciones,
+industrias) sin repetir, `social_click`, `contact_copy`,
 `form_abandon` (y que una isla vieja no lo repita en navegaciones
 siguientes), que ningún evento herede parámetros de otro en un modelo de
 datos fusionado como el de GTM, y que no haya nombre, mail, teléfono,

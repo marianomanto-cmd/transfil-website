@@ -269,19 +269,19 @@ button { font-family: var(--font-body); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 8px 18px;
   min-height: 44px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border: 1px solid var(--accent-fill);
+  background: var(--accent-fill);
   font-size: 15.5px;
-  color: var(--fg);
+  color: #fff;
   touch-action: manipulation;
   transition: border-color 0.2s, background 0.2s;
   font-weight: 600;
 }
 .tf-cta-mini:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--accent-fill-hover);
+  background: var(--accent-fill-hover);
 }
 .tf-burger {
   display: none;
@@ -2369,12 +2369,13 @@ button { font-family: var(--font-body); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--fg);
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--accent-fill);
+  background: var(--accent-fill);
+  color: #fff;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -2445,11 +2446,12 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
   outline-offset: 3px;
 }
 .tf-btn:focus-visible,
-.tf-cta-mini:focus-visible,
 .tf-tab:focus-visible{ outline-offset: -2px; }
 /* An inset accent ring on an accent fill is invisible: the primary button
    gets a light ring outside its edge instead. */
-.tf-btn-primary:focus-visible { outline-color: var(--fg); outline-offset: 3px; }
+.tf-btn-primary:focus-visible,
+.tf-cta-mini:focus-visible,
+.tf-mobile-cta:focus-visible { outline-color: var(--fg); outline-offset: 3px; }
 /* Anchor targets (sections, <main>) take focus programmatically so the
    next Tab continues from there; they are not controls, so no ring. */
 [tabindex="-1"]:focus { outline: none; }
@@ -4187,3 +4189,20 @@ main section[id] { scroll-margin-top: var(--header-h); }
 
 /* La ficha de páginas va a la derecha: a la izquierda tapaba el logo de la tapa. */
 .tf-catalog-cover-tag { justify-content: flex-end; }
+
+/* ── Inicio: aire entre secciones ────────────────────────────────────
+   Un solo margen arriba y abajo para todas las secciones del inicio, y uno
+   solo entre el título y el contenido. Las páginas internas no cambian. */
+[data-page="home"] {
+  --sec-y: clamp(52px, 5.6vw, 88px);
+  --head-y: clamp(28px, 2.8vw, 44px);
+}
+[data-page="home"] .tf-section { padding-block: var(--sec-y); }
+[data-page="home"] .tf-section-head,
+[data-page="home"] .tf-industries-top { margin-bottom: var(--head-y); }
+[data-page="home"] .tf-industries-top .tf-section-head { margin-bottom: 0; }
+[data-page="home"] .tf-apps { gap: clamp(28px, 2.8vw, 40px); }
+[data-page="home"] .tf-apps-custom {
+  min-height: clamp(220px, 20vw, 300px);
+  padding-block: clamp(28px, 3vw, 44px);
+}
