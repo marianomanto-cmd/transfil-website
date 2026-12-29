@@ -680,505 +680,273 @@ button { font-family: inherit; }
 }
 
 /* ── Tech section ────────────────────────────────────────────────── */
-/* ── Tech section: bento grid ────────────────────────────────────────
-   Per technology, a 12-col × 2-row asymmetric grid:
-     [ HERO (6×2)        ] [ A (3×1) ] [ B (3×1) ]
-     [                   ] [    C (6×1)         ]
-   Each tile shows the bullet's image (or video) as a backdrop; hero
-   and C carry a description, A and B keep just the title. */
-.tf-tech-bento {
+/* ── Tech section: "Cuatro líneas" ───────────────────────────────────
+   Cuatro fotos altas una al lado de la otra. La abierta se agranda: la
+   foto pasa a apaisada y abajo aparece, sobre blanco, qué hace la línea
+   y sus equipos. El alto total no cambia, así la página no salta.
+   Por debajo de 1081px (mismo corte que WIDE en TechSection.tsx) las
+   líneas se apilan y los equipos son una tira que pasa de costado. */
+.tf-lines {
+  --line-gap: 12px;
+  --line-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --line-t: 0.5s;
+  container-type: inline-size;
   display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 2vw, 32px);
+  gap: var(--line-gap);
 }
-
-.tf-tech-bento-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-/* Capability cover = collapsed accordion header (desktop/tablet): a cropped
-   slice of the cover image with code + title. Click toggles the reveal below;
-   one capability open at a time (state in TechSection). */
-.tf-tech-bento-cover {
+.tf-line {
   position: relative;
-  height: clamp(140px, 15vw, 200px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-  isolation: isolate;
-  transition: border-color 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.tf-tech-bento-cover:hover,
-.tf-tech-bento-cover:focus-within,
-.tf-tech-bento-cover[data-open="true"] { border-color: var(--accent); }
-/* Full-bleed transparent click target so the heading can stay a real <h3>. */
-.tf-tech-bento-cover-toggle {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.tf-tech-bento-cover-media {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 64%;
-  z-index: -1;
-  overflow: hidden;
-}
-.tf-tech-bento-cover-media > * {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  display: block;
-  filter: saturate(0.9) contrast(1.02);
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s;
-}
-.tf-tech-bento-cover:hover .tf-tech-bento-cover-media > * { transform: scale(1.04); }
-.tf-tech-bento-cover[data-open="true"] .tf-tech-bento-cover-media > * {
-  filter: saturate(0.95) contrast(1.02) brightness(0.9);
-}
-/* Per-capability vertical framing so the collapsed cover lands on the subject
-   instead of a generic slice (washing: parts exiting the cabin; metalwork:
-   the welding arc, both near the bottom of their source photo). */
-#tech-washing .tf-tech-bento-cover-media > * { object-position: center 62%; }
-#tech-metalwork .tf-tech-bento-cover-media > * { object-position: center 84%; }
-.tf-tech-bento-cover-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(96deg, var(--bg-2) 0%, var(--bg-2) 30%, rgba(21, 21, 26, 0.88) 40%, rgba(21, 21, 26, 0.55) 52%, rgba(21, 21, 26, 0.26) 66%, rgba(21, 21, 26, 0.08) 82%, rgba(21, 21, 26, 0) 100%),
-    linear-gradient(180deg, rgba(14, 14, 16, 0) 55%, rgba(14, 14, 16, 0.26) 100%);
-}
-.tf-tech-bento-cover-body {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  max-width: 40%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 clamp(24px, 3vw, 48px);
-  pointer-events: none;
-}
-.tf-tech-bento-cover-code {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-.tf-tech-bento-cover-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(22px, 2.5vw, 36px);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: #fff;
-  margin: 0;
-  max-width: 24ch;
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
-}
-.tf-tech-bento-cover-chev {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  right: clamp(20px, 2.4vw, 40px);
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--fg-2);
-  background: rgba(14, 14, 16, 0.35);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s, border-color 0.2s;
-}
-.tf-tech-bento-cover:hover .tf-tech-bento-cover-chev,
-.tf-tech-bento-cover[data-open="true"] .tf-tech-bento-cover-chev {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.tf-tech-bento-cover[data-open="true"] .tf-tech-bento-cover-chev {
-  transform: translateY(-50%) rotate(180deg);
-}
-
-/* Reveal: grid-rows 0fr → 1fr for a smooth, content-height-agnostic collapse. */
-.tf-tech-bento-reveal {
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-top: 0;
-  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-              margin-top 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.tf-tech-bento-reveal[data-open="true"] {
-  grid-template-rows: 1fr;
-  margin-top: clamp(12px, 1.4vw, 18px);
-}
-.tf-tech-bento-reveal > .tf-tech-bento-row {
-  overflow: hidden;
-  min-height: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .tf-tech-bento-reveal,
-  .tf-tech-bento-cover-media > *,
-  .tf-tech-bento-cover-chev { transition: none; }
-}
-
-.tf-tech-bento-row {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  /* Row 1 is fixed-height for the A/B small tiles; row 2 grows to fit
-     the C tile's full caption so it never gets truncated. HERO spans
-     both rows and stretches with whatever row 2 becomes. */
-  grid-template-rows: clamp(180px, 18vw, 240px) auto;
-  gap: clamp(10px, 1.2vw, 16px);
-}
-
-.tf-tech-tile {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-  isolation: isolate;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
-/* Hover keeps the image-scale + overlay-deepen signals (defined below);
-   no tile-lift transform because the 2px translate kept producing a
-   1px shimmer below the frame on every paint. */
-
-.tf-tech-tile[data-pos="hero"] { grid-column: span 6; grid-row: span 2; }
-.tf-tech-tile[data-pos="a"]    { grid-column: span 3; grid-row: span 1; }
-.tf-tech-tile[data-pos="b"]    { grid-column: span 3; grid-row: span 1; }
-.tf-tech-tile[data-pos="c"]    { grid-column: span 6; grid-row: span 1; }
-
-.tf-tech-tile-media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.tf-line-cover {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #101418;
 }
-.tf-tech-tile-media > * {
+.tf-line-media,
+.tf-line-swap { position: absolute; inset: 0; }
+.tf-line-media img,
+.tf-line-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: saturate(0.92) contrast(1.02);
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.tf-tech-tile:hover .tf-tech-tile-media > * { transform: scale(1.025); }
-
-.tf-tech-tile-overlay {
+.tf-line-swap { animation: tf-line-swap 0.45s var(--line-ease); }
+@keyframes tf-line-swap {
+  from { opacity: 0; transform: scale(1.05); }
+}
+/* Encuadres por foto: FRAMING en TechSection.tsx. */
+.tf-line-media > img { object-position: var(--tall, center); transition: object-position var(--line-t) var(--line-ease); }
+.tf-lines[data-any-open="true"] .tf-line-media > img { object-position: var(--slim, center); }
+.tf-lines .tf-line[data-open="true"] .tf-line-media > img { object-position: var(--wide, center); }
+.tf-line-cover::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(14, 14, 16, 0.15) 0%, rgba(14, 14, 16, 0) 35%, rgba(14, 14, 16, 0.85) 100%),
-    linear-gradient(90deg, rgba(14, 14, 16, 0.35) 0%, rgba(14, 14, 16, 0) 40%);
+  inset: auto 0 0;
+  height: min(220px, 100%);
+  background: linear-gradient(0deg, rgba(10, 14, 20, 0.86) 0%, rgba(10, 14, 20, 0.6) 42%, rgba(10, 14, 20, 0) 100%);
   pointer-events: none;
-  transition: background 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: height var(--line-t) var(--line-ease);
 }
-/* Gentle deepening of the bottom gradient on hover — same stops, just
-   a touch more alpha so the title block + revealed description read
-   cleanly regardless of the underlying photo. */
-.tf-tech-tile:hover .tf-tech-tile-overlay {
-  background:
-    linear-gradient(180deg, rgba(14, 14, 16, 0.18) 0%, rgba(14, 14, 16, 0.02) 35%, rgba(14, 14, 16, 0.92) 100%),
-    linear-gradient(90deg, rgba(14, 14, 16, 0.38) 0%, rgba(14, 14, 16, 0) 40%);
-}
-
-.tf-tech-tile-body {
-  position: relative;
-  padding: clamp(16px, 1.8vw, 26px);
+.tf-line[data-open="true"] .tf-line-cover::after { height: 130px; }
+.tf-line-title {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 6px;
-  height: 100%;
-}
-.tf-tech-tile-code {
-  color: var(--accent);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-}
-.tf-tech-tile-name {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(15px, 1.4vw, 20px);
-  line-height: 1.15;
-  color: #fff;
-  letter-spacing: -0.005em;
+  align-items: flex-start;
   margin: 0;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+  padding: clamp(16px, 1.5vw, 26px);
+  color: #fff;
+  font-weight: inherit;
 }
-.tf-tech-tile[data-pos="hero"] .tf-tech-tile-name {
-  font-size: clamp(22px, 2.4vw, 34px);
-  letter-spacing: -0.015em;
+.tf-line-title button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(18px, 1.6vw, 28px);
+  line-height: 1.12;
+  letter-spacing: 0;
 }
-.tf-tech-tile[data-pos="c"] .tf-tech-tile-name {
-  font-size: clamp(18px, 1.7vw, 24px);
+.tf-line-plus {
+  position: absolute;
+  z-index: 1;
+  top: clamp(12px, 1.1vw, 18px);
+  right: clamp(12px, 1.1vw, 18px);
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--accent);
+  pointer-events: none;
+  transition: background 0.2s, color 0.2s;
 }
-.tf-tech-tile-desc {
-  font-size: 13.5px;
+.tf-line-plus::before,
+.tf-line-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  margin: -1px 0 0 -8px;
+  background: currentColor;
+  transition: transform 0.35s var(--line-ease);
+}
+.tf-line-plus::after { transform: rotate(90deg); }
+.tf-line[data-open="true"] .tf-line-plus::after { transform: rotate(0deg); }
+/* Toda la foto abre y cierra: el botón se estira por encima. */
+.tf-line-title button::after { content: ""; position: absolute; inset: 0; }
+.tf-line-title button:focus-visible { outline: none; }
+.tf-line-title button:focus-visible::after { outline: 3px solid var(--accent-on-media); outline-offset: -6px; }
+
+/* Cuerpo: filas de grilla 0fr → 1fr para animar el alto sin medirlo. */
+.tf-line-body {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--line-t, 0.5s) var(--line-ease), visibility 0s linear var(--line-t, 0.5s);
+}
+.tf-line[data-open="true"] .tf-line-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.tf-line-clip { min-height: 0; overflow: hidden; }
+.tf-line-list { list-style: none; margin: 0; padding: 0; }
+.tf-line-list h4 { margin: 0; font-weight: inherit; }
+.tf-line-list button {
+  border: 0;
+  background: none;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tf-line-desc,
+.tf-line-list p {
+  margin: 0;
+  font-size: 16px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 4px 0 0;
-  max-width: 52ch;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-}
-/* Desktop+tablet: small tiles (A, B) keep just the title at rest and
-   slide their description up from below on hover or keyboard focus.
-   The desc element stays in flow but with max-height 0; we use plain
-   block + overflow:hidden so the max-height transition runs cleanly
-   (the line-clamp + webkit-box combo wouldn't animate reliably). */
-.tf-tech-tile[data-pos="a"] .tf-tech-tile-desc,
-.tf-tech-tile[data-pos="b"] .tf-tech-tile-desc {
-  display: block;
-  max-height: 0;
-  opacity: 0;
-  margin-top: 0;
-  overflow: hidden;
-  transition: max-height 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
-              opacity 0.4s ease 0.12s,
-              margin-top 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.tf-tech-tile[data-pos="a"]:hover .tf-tech-tile-desc,
-.tf-tech-tile[data-pos="b"]:hover .tf-tech-tile-desc,
-.tf-tech-tile[data-pos="a"]:focus-within .tf-tech-tile-desc,
-.tf-tech-tile[data-pos="b"]:focus-within .tf-tech-tile-desc {
-  max-height: 220px;
-  opacity: 1;
-  margin-top: 4px;
+  color: var(--fg-2);
 }
 
-/* Touch tablets (641-1080px) can't hover — show the A/B description
-   permanently there. The phone breakpoint below 640px swaps in the
-   accordion layout so this doesn't apply there. */
-@media (hover: none) and (min-width: 641px) {
-  .tf-tech-tile[data-pos="a"] .tf-tech-tile-desc,
-  .tf-tech-tile[data-pos="b"] .tf-tech-tile-desc {
-    max-height: 220px;
-    opacity: 1;
-    margin-top: 4px;
-    transition: none;
+@media (min-width: 1081px) {
+  .tf-lines { height: clamp(580px, 44vw, 720px); }
+  .tf-line {
+    flex: 1 1 0; /* mismo flex-grow que apiladas: al cruzar el corte no se anima */
+    transition: flex-grow var(--line-t) var(--line-ease), border-color 0.2s;
   }
-}
-
-/* Keep keyboard-focus parity for the A/B reveal (general :hover already
-   covers pointer users via the .tf-tech-tile:hover rule above). */
-.tf-tech-tile[data-pos="a"]:focus-within .tf-tech-tile-overlay,
-.tf-tech-tile[data-pos="b"]:focus-within .tf-tech-tile-overlay {
-  background:
-    linear-gradient(180deg, rgba(14, 14, 16, 0.22) 0%, rgba(14, 14, 16, 0.08) 28%, rgba(14, 14, 16, 0.95) 80%),
-    linear-gradient(90deg, rgba(14, 14, 16, 0.4) 0%, rgba(14, 14, 16, 0) 40%);
-}
-
-.tf-tech-tile[data-pos="hero"] .tf-tech-tile-desc {
-  font-size: 14.5px;
-  -webkit-line-clamp: 6;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-/* C is a wide 6-col banner. Row 2 is now auto-sized in the grid so
-   the tile grows to fit the full caption — no line-clamp, no ellipsis. */
-.tf-tech-tile[data-pos="c"] .tf-tech-tile-desc {
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-/* Tablet: bento collapses to a simpler 2-col grid with hero and C
-   spanning full width, A and B sharing a row. */
-@media (max-width: 1080px) {
-  .tf-tech-bento-row {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: auto;
-  }
-  .tf-tech-tile { aspect-ratio: 4 / 3; }
-  .tf-tech-tile[data-pos="hero"] { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
-  .tf-tech-tile[data-pos="a"]    { grid-column: span 1; grid-row: auto; }
-  .tf-tech-tile[data-pos="b"]    { grid-column: span 1; grid-row: auto; }
-  .tf-tech-tile[data-pos="c"]    { grid-column: span 2; grid-row: auto; aspect-ratio: 21 / 9; }
-}
-
-/* Mobile accordion (hidden on tablet+) — collapsible cards per tech.
-   At rest the four techs sit as compact preview rows. Tapping a row
-   expands its bullets below; tapping a bullet collapses and updates
-   the preview to show the selection. */
-.tf-tech-acc { display: none; }
-
-@media (max-width: 640px) {
-  /* Hide the desktop bento and the section sub-header (the accordion
-     header already shows code + tech title). */
-  .tf-tech-bento-reveal { display: none; }
-  .tf-tech-bento-cover { display: none; }
-  .tf-tech-bento-group { gap: 0; }
-  .tf-tech-bento { gap: 14px; }
-  .tf-tech-acc { display: flex; flex-direction: column; }
-
-  /* Preview row — image thumbnail + body + chevron */
-  .tf-tech-acc-head {
+  .tf-line[data-open="true"] { flex-grow: 3; }
+  .tf-line:hover .tf-line-plus,
+  .tf-line[data-open="true"] .tf-line-plus { background: var(--accent-fill); color: #fff; }
+  /* Ancho fijo = el de la línea ya abierta (3 de 6 partes): el texto no se
+     reacomoda mientras se abre. */
+  .tf-line-inner {
+    width: calc((100cqw - 3 * var(--line-gap)) * 3 / 6 - 2px);
+    padding: clamp(18px, 1.6vw, 28px);
     display: grid;
-    grid-template-columns: 112px 1fr 44px;
-    align-items: stretch;
-    padding: 0;
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    color: var(--fg);
-    text-align: left;
-    cursor: pointer;
-    font: inherit;
-    width: 100%;
-    transition: border-color 0.2s, background 0.2s;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: clamp(20px, 2vw, 36px);
+    opacity: 0;
+    transition: opacity 0.2s;
   }
-  .tf-tech-acc-head:hover { border-color: var(--accent); background: var(--bg-3); }
-  .tf-tech-acc.is-open .tf-tech-acc-head { border-color: var(--accent); }
-  .tf-tech-acc-head-media {
-    overflow: hidden;
-    background: var(--bg);
-  }
-  .tf-tech-acc-head-media > * {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .tf-tech-acc-head-body {
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    min-width: 0;
-  }
-  .tf-tech-acc-head-code {
-    color: var(--accent);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-  }
-  .tf-tech-acc-head-name {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 16px;
-    color: var(--fg);
-    letter-spacing: -0.005em;
-    line-height: 1.2;
-  }
-  .tf-tech-acc.has-selection .tf-tech-acc-head-name {
-    font-size: 15px;
-  }
-  .tf-tech-acc-head-desc {
-    font-size: 12.5px;
-    color: var(--fg-3);
-    line-height: 1.45;
-    margin: 2px 0 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .tf-tech-acc-chev {
+  .tf-line[data-open="true"] .tf-line-inner { opacity: 1; transition: opacity 0.35s 0.15s; }
+  .tf-line-list,
+  .tf-line-list li { display: contents; }
+  .tf-line-item-media { display: none; }
+  .tf-line-list h4 { grid-column: 1; border-bottom: 1px solid var(--line); }
+  .tf-line-list li:last-child h4 { border-bottom: 0; }
+  .tf-line-list button {
     display: flex;
     align-items: center;
-    justify-content: center;
-    color: var(--fg-3);
-    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
-  }
-  .tf-tech-acc.is-open .tf-tech-acc-chev {
-    transform: rotate(180deg);
-    color: var(--accent);
-  }
-
-  /* Reveal: grid-rows 0fr → 1fr trick for smooth height animation. */
-  .tf-tech-acc-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-                margin-top 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-    margin-top: 0;
-  }
-  .tf-tech-acc-body[data-open="true"] {
-    grid-template-rows: 1fr;
-    margin-top: 10px;
-  }
-  .tf-tech-acc-body-inner {
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 12px;
+    font-size: 16px;
+    box-shadow: inset 0 0 0 transparent;
+    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
   }
+  .tf-line-list button::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    opacity: 0.55;
+  }
+  .tf-line-list button:hover { color: var(--accent); }
+  .tf-line-list button:focus-visible { outline-offset: -2px; }
+  .tf-line-list li[data-on="true"] button {
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  /* Los cinco textos ocupan la misma celda: el alto es el del más largo y
+     no cambia al elegir otro equipo. */
+  .tf-line-desc,
+  .tf-line-list p {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    padding-top: 8px;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .tf-line-desc[data-on="true"],
+  .tf-line-list li[data-on="true"] p {
+    /* inherit, no visible: con la línea cerrada tiene que seguir oculto. */
+    visibility: inherit;
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+}
 
-  .tf-tech-acc-bullet {
+@media (max-width: 1080px) {
+  .tf-lines { flex-direction: column; }
+  .tf-line { flex: 1 0 auto; }
+  .tf-line-cover { height: clamp(170px, 34vw, 300px); flex: none; }
+  .tf-lines .tf-line .tf-line-media > img { object-position: var(--wide, center); }
+  .tf-line .tf-line-cover::after { height: 120px; }
+  .tf-line-title button { font-size: clamp(24px, 3.4vw, 32px); }
+  .tf-line-inner { padding: 20px 0 22px; }
+  .tf-line-desc { padding: 0 18px 18px; max-width: 70ch; }
+  .tf-line-list {
+    position: relative;
     display: flex;
-    flex-direction: column;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 18px;
+    padding: 0 18px 14px;
+    overscroll-behavior-x: contain;
+  }
+  .tf-line-list li {
+    flex: 0 0 min(88%, 400px);
+    scroll-snap-align: start;
     border: 1px solid var(--line);
     background: var(--bg-2);
-    color: var(--fg);
-    cursor: pointer;
-    text-align: left;
-    font: inherit;
-    overflow: hidden;
-    padding: 0;
-    width: 100%;
-    transition: border-color 0.2s, background 0.2s;
   }
-  .tf-tech-acc-bullet:hover { border-color: var(--accent); }
-  .tf-tech-acc-bullet.is-on {
-    border-color: var(--accent);
-    background: color-mix(in oklab, var(--accent) 10%, var(--bg-2));
-  }
-  .tf-tech-acc-bullet-media {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--bg);
-  }
-  .tf-tech-acc-bullet-media > * {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .tf-tech-acc-bullet-body {
-    padding: 14px 16px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .tf-tech-acc-bullet-body .tf-mono {
-    color: var(--accent);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-  }
-  .tf-tech-acc-bullet-name {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 17px;
-    color: var(--fg);
-    letter-spacing: -0.005em;
-    line-height: 1.2;
-  }
-  .tf-tech-acc-bullet-desc {
-    font-size: 13.5px;
-    color: var(--fg-2);
-    line-height: 1.55;
-    margin: 4px 0 0;
-  }
+  .tf-line-item-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-3); }
+  .tf-line-item-media > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tf-line-list button { width: 100%; min-height: 48px; padding: 14px 16px 6px; font-size: 19px; }
+  .tf-line-list button:focus-visible { outline-offset: -3px; }
+  .tf-line-list p { padding: 0 16px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tf-tech-acc-body,
-  .tf-tech-acc-chev,
-  .tf-tech-acc-head { transition: none; }
+  .tf-line,
+  .tf-line-media > img,
+  .tf-line-cover::after,
+  .tf-line-body,
+  .tf-line-inner,
+  .tf-line[data-open="true"] .tf-line-inner,
+  .tf-line-plus,
+  .tf-line-plus::before,
+  .tf-line-plus::after { transition: none; }
+  .tf-line-swap { animation: none; }
 }
 
 @keyframes tf-fade-in {
@@ -4110,12 +3878,6 @@ input[type="number"],
 
 /* ── Grid overflow guard: image natural width was forcing tracks
    wider than the container. min-width: 0 + max-width: 100% caps. */
-.tf-tech-bento,
-.tf-tech-bento-row,
-.tf-tech-tile { min-width: 0; }
-.tf-tech-tile,
-.tf-tech-tile .tf-tech-tile-media,
-.tf-tech-tile .tf-tech-tile-media > * { max-width: 100%; }
 
 /* ── Catalog card as <button> — reset native button styles ──────── */
 button.tf-catalog-card {
@@ -4288,7 +4050,6 @@ button.tf-catalog-card {
 .tf-hero,
 .tf-lp-hero,
 .tf-on-media,
-.tf-tech-tile,
 .tf-catalog-cover {
   --fg: #ffffff;
   --fg-2: rgba(255, 255, 255, 0.94);
@@ -4392,25 +4153,6 @@ body::after { display: none !important; }
 .tf-hero .tf-stat:hover { background: rgba(255, 255, 255, 0.06); }
 .tf-hero .tf-stat-v { text-shadow: 0 1px 16px rgba(0, 0, 0, 0.4); }
 .tf-hero .tf-stat:hover .tf-stat-v { color: var(--accent-on-media); }
-
-/* ── Tecnologías: banda con etiqueta blanca a la izquierda ──────── */
-.tf-tech-bento-cover { background: #fff; }
-.tf-tech-bento-cover-overlay { background: none; }
-.tf-tech-bento-cover-title {
-  color: var(--fg);
-  text-shadow: none;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-.tf-tech-bento-cover-chev {
-  border-radius: 0;
-  background: #fff;
-  border-color: var(--line-strong);
-  color: var(--fg);
-  width: 44px;
-  height: 44px;
-}
-.tf-tech-bento-cover[data-open="true"] .tf-tech-bento-cover-media > * { filter: none; }
 
 /* ── Aplicaciones ────────────────────────────────────────────────── */
 .tf-apps-sec .tf-h2 { color: var(--fg); text-shadow: none; }
