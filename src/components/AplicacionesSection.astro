@@ -207,18 +207,19 @@ const DEMO_HITS = [1, 4];
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 18px;
+    gap: 0 32px;
     margin: -24px 0 clamp(36px, 4vw, 52px);
     padding: 0 0 12px;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--fg-3);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--fg-1);
   }
   .tf-apps-kicker li {
     display: inline-flex;
     align-items: center;
-    gap: 18px;
+    gap: 10px;
     opacity: 0;
     transform: translateY(6px);
     transition:
@@ -232,12 +233,6 @@ const DEMO_HITS = [1, 4];
     background: var(--accent);
     opacity: 0.85;
     flex-shrink: 0;
-  }
-  .tf-apps-kicker li:not(:last-child)::after {
-    content: "";
-    width: 22px;
-    height: 1px;
-    background: var(--line-strong);
   }
   .tf-apps.is-active .tf-apps-kicker li {
     opacity: 1;
@@ -706,11 +701,10 @@ const DEMO_HITS = [1, 4];
      data-open. */
   @media (max-width: 640px) {
     .tf-apps-kicker {
-      gap: 0 12px;
-      font-size: 14px;
+      gap: 0 20px;
+      font-size: 16px;
     }
-    .tf-apps-kicker li { gap: 12px; }
-    .tf-apps-kicker li:not(:last-child)::after { width: 12px; }
+    .tf-apps-kicker li { gap: 8px; }
 
     .tf-app-toggle {
       display: flex;
