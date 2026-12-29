@@ -3369,9 +3369,9 @@ p { text-wrap: pretty; }
   opacity: 0.4;
 }
 
-/* ── Strong intro reveal: body fades in once ready ───────────── */
-body { opacity: 0; animation: tf-body-in 0.6s ease 0.05s forwards; }
-@keyframes tf-body-in { to { opacity: 1; } }
+/* El body no arranca en opacity 0 con un fundido: demoraba 0,65 s todo el
+   contenido y Chrome no cuenta para el LCP lo que se pinta transparente (las
+   landings quedaban sin LCP y PageSpeed no les daba puntaje). */
 
 /* ── Industries marquee — extra fade on edges (deeper feel) ── */
 .tf-marquee {

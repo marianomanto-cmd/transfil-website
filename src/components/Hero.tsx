@@ -146,8 +146,10 @@ export function Hero({ hero: c, chips, workshopActive }: Props) {
 
       <div className="tf-hero-type">
         <h1 className="tf-display">
-          <span>{c.titleA}</span>
-          <span className="tf-display-mid">{c.titleB}</span>
+          {/* Los espacios no se ven (cada renglón es un bloque), pero sin
+              ellos un buscador lee "Procesosque nose detienen". */}
+          <span>{c.titleA}</span>{' '}
+          <span className="tf-display-mid">{c.titleB}</span>{' '}
           <span className="tf-display-accent">{c.titleC}</span>
         </h1>
         <div className="tf-hero-bot">

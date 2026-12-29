@@ -190,8 +190,8 @@ export const CONTENT: Record<Lang, Content> = {
     htmlLang: 'es-AR',
     ogLocale: 'es_AR',
     meta: {
-      title: 'Trans-Fil | Maquinaria Industrial Especializada · Córdoba, Argentina',
-      description: 'Maquinaria industrial especializada en Córdoba desde 1987: transporte de viruta, lavado industrial, filtración de fluidos y maquinaria de corte.',
+      title: 'Filtración, lavado de piezas y transporte de viruta | Trans-Fil',
+      description: 'Fabricante argentino de centrales de filtración, lavadoras industriales de piezas y transportadores de viruta. Equipos a medida, hechos en Córdoba desde 1987.',
       ogTitle: 'Trans-Fil — Maquinaria industrial · Córdoba',
       ogDescription: 'Diseñamos, fabricamos y mantenemos maquinaria industrial desde 1987: transporte de viruta, lavado, filtración de fluidos y corte para metalurgia y automotriz.',
       ogImageAlt: 'Estación de transporte de viruta TRANS-FIL en taller industrial',
@@ -458,7 +458,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
       {
         q: '¿Dónde está ubicada Trans-Fil?',
-        a: 'La planta de Trans-Fil está en Francisco de Arteaga 2895, Córdoba, Argentina (31°24′17″S · 64°11′31″W).',
+        a: 'La planta de Trans-Fil está en Francisco de Arteaga 2895, Córdoba, Argentina (31°26′31″S · 64°15′07″W).',
       },
       {
         q: '¿Desde cuándo opera Trans-Fil?',
@@ -507,8 +507,8 @@ export const CONTENT: Record<Lang, Content> = {
     htmlLang: 'en-US',
     ogLocale: 'en_US',
     meta: {
-      title: 'Trans-Fil | Specialized Industrial Machinery · Córdoba, Argentina',
-      description: 'Specialized industrial machinery in Córdoba since 1987: chip conveyors, industrial washing, fluid filtration and cutting machinery.',
+      title: 'Coolant filtration, parts washers and chip conveyors | Trans-Fil',
+      description: 'Argentine manufacturer of coolant filtration systems, industrial parts washers and chip conveyors. Custom-engineered and built in Córdoba since 1987.',
       ogTitle: 'Trans-Fil — Specialized industrial machinery',
       ogDescription: 'We design, build and maintain industrial machinery since 1987: chip conveyors, washing, fluid filtration and cutting for metallurgy and automotive.',
       ogImageAlt: 'TRANS-FIL chip conveyor station in an industrial plant',
@@ -775,7 +775,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
       {
         q: 'Where is Trans-Fil located?',
-        a: 'The Trans-Fil plant is at Francisco de Arteaga 2895, Córdoba, Argentina (31°24′17″S · 64°11′31″W).',
+        a: 'The Trans-Fil plant is at Francisco de Arteaga 2895, Córdoba, Argentina (31°26′31″S · 64°15′07″W).',
       },
       {
         q: 'How long has Trans-Fil been operating?',
@@ -824,8 +824,8 @@ export const CONTENT: Record<Lang, Content> = {
     htmlLang: 'pt-BR',
     ogLocale: 'pt_BR',
     meta: {
-      title: 'Trans-Fil | Máquinas Industriais Especializadas · Córdoba, Argentina',
-      description: 'Máquinas industriais especializadas em Córdoba desde 1987: transporte de cavaco, lavagem industrial, filtragem de fluidos e máquinas de corte.',
+      title: 'Filtragem, lavadoras de peças e transporte de cavaco | Trans-Fil',
+      description: 'Fabricante argentina de centrais de filtragem, lavadoras industriais de peças e transportadores de cavaco. Projeto sob medida, em Córdoba desde 1987.',
       ogTitle: 'Trans-Fil — Máquinas industriais · Córdoba',
       ogDescription: 'Projetamos, fabricamos e mantemos máquinas industriais desde 1987: transporte de cavaco, lavagem, filtragem de fluidos e corte para metalurgia e automotivo.',
       ogImageAlt: 'Estação de transporte de cavaco TRANS-FIL em oficina industrial',
@@ -1092,7 +1092,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
       {
         q: 'Onde fica a Trans-Fil?',
-        a: 'A planta da Trans-Fil fica em Francisco de Arteaga 2895, Córdoba, Argentina (31°24′17″S · 64°11′31″W).',
+        a: 'A planta da Trans-Fil fica em Francisco de Arteaga 2895, Córdoba, Argentina (31°26′31″S · 64°15′07″W).',
       },
       {
         q: 'Desde quando a Trans-Fil opera?',

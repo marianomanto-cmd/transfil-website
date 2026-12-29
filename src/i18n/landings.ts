@@ -162,7 +162,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       meta: {
         title: 'Filtración para líneas de conformado de tubos | Trans-Fil',
         description:
-          'Filtración centralizada, separación magnética y recuperación de aceite para formadoras ERW. Relevamiento en planta. Fabricado en Córdoba.',
+          'Centrales de filtración de soluble para líneas de tubos ERW y HFW: separador magnético, filtro de banda y skimmer. Relevamiento en planta y fabricación propia.',
         ogTitle: 'Filtración para líneas de conformado de tubos',
         ogDescription:
           'Filtración centralizada, separación magnética y recuperación de aceite para líneas ERW / HFW. Relevamiento en planta previo a la propuesta técnica.',
@@ -348,9 +348,9 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       page: 'conformado',
       event: 'conformado',
       meta: {
-        title: 'Filtration for tube-forming lines | Trans-Fil',
+        title: 'Coolant filtration for ERW and HFW tube mills | Trans-Fil',
         description:
-          'Centralized coolant filtration, magnetic separation and tramp-oil recovery for ERW and HFW tube mills. Engineered for each line, installed and commissioned at your plant.',
+          'Central coolant filtration for ERW and HFW tube mills: magnetic separator, belt filter and tramp-oil skimmer. Sized for each line, commissioned at your plant.',
         ogTitle: 'Filtration for tube-forming lines',
         ogDescription:
           'Centralized filtration, magnetic separation and tramp-oil recovery for ERW / HFW tube mills. A plant survey precedes the technical proposal.',
@@ -546,7 +546,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       meta: {
         title: 'Filtragem para linhas de conformação de tubos | Trans-Fil',
         description:
-          'Filtragem centralizada, separação magnética e recuperação de óleo tramp para formadoras ERW. Levantamento em planta. Fabricação em Córdoba.',
+          'Centrais de filtragem para linhas de tubos ERW e HFW: separador magnético, filtro de esteira e skimmer de óleo. Levantamento em planta e fabricação própria.',
         ogTitle: 'Filtragem para linhas de conformação de tubos',
         ogDescription:
           'Filtragem centralizada, separação magnética e recuperação de óleo tramp para linhas ERW / HFW. Levantamento em planta antes da proposta técnica.',
@@ -732,9 +732,9 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       page: 'mecanizado',
       event: 'mecanizado',
       meta: {
-        title: 'Transporte de viruta y filtración de refrigerante para mecanizado CNC | Trans-Fil',
+        title: 'Transporte de viruta y filtración de refrigerante CNC | Trans-Fil',
         description:
-          'Transportadores de viruta y filtración de refrigerante para tornos y centros de mecanizado CNC: filtro de banda, separador magnético y skimmer. Relevamiento en planta.',
+          'Transportadores de viruta y filtración de refrigerante para tornos y centros de mecanizado CNC: filtro de banda, separador magnético y skimmer.',
         ogTitle: 'Transporte de viruta y filtración para mecanizado CNC',
         ogDescription:
           'Transportadores de viruta y filtración de refrigerante diseñados como un solo sistema para tornos y centros de mecanizado CNC. Relevamiento en planta previo a la propuesta técnica.',
@@ -879,7 +879,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       meta: {
         title: 'Chip conveyors and coolant filtration for CNC machining | Trans-Fil',
         description:
-          'Chip conveyors and coolant filtration for CNC lathes and machining centers: belt filters, magnetic separators and skimmers, engineered as one system. Plant survey first.',
+          'Chip conveyors and coolant filtration for CNC lathes and machining centers: belt filters, magnetic separators and skimmers, engineered as one system.',
         ogTitle: 'Chip conveyors and coolant filtration for CNC machining',
         ogDescription:
           'Chip conveyors and coolant filtration engineered as one system for CNC lathes and machining centers. A plant survey precedes the technical proposal.',
@@ -1022,9 +1022,9 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       page: 'mecanizado',
       event: 'mecanizado',
       meta: {
-        title: 'Transportador de cavacos e filtragem de fluido de corte para usinagem CNC | Trans-Fil',
+        title: 'Transportador de cavacos e filtragem de fluido | Trans-Fil',
         description:
-          'Transportadores de cavacos e filtragem de fluido de corte para tornos e centros de usinagem CNC: filtro de esteira, separador magnético e skimmer. Levantamento na planta.',
+          'Transportadores de cavacos e filtragem de fluido de corte para tornos e centros de usinagem CNC: filtro de esteira, separador magnético e skimmer.',
         ogTitle: 'Transportador de cavacos e filtragem para usinagem CNC',
         ogDescription:
           'Transportadores de cavacos e filtragem de fluido de corte projetados como um único sistema para tornos e centros de usinagem CNC. Levantamento na planta antes da proposta técnica.',

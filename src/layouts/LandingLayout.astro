@@ -34,6 +34,14 @@ const waHref = `https://wa.me/5493513820321?text=${encodeURIComponent(l.whatsapp
 // Names already published on the home — no invented references, no logos.
 const proofNames = [...TF_CLIENTS.steel, ...TF_CLIENTS.auto.slice(0, 6)];
 
+// Foto con la que se comparte cada landing: la de su propio equipo.
+const SHARE: Record<LandingContent['page'], { src: string; width: number; height: number }> = {
+  home: { src: '/img/og-image.jpg', width: 1200, height: 630 },
+  conformado: { src: '/ads/conformado-central-1x91.jpg', width: 1200, height: 628 },
+  mecanizado: { src: '/ads/transportador-bisagra-1x91.jpg', width: 1200, height: 628 },
+};
+const share = SHARE[l.page];
+
 // This page's own graph. The Organization + Service (S01–S04) nodes come
 // from Base; the FAQPage is built there from the `faq` prop below.
 const webPageJsonLd = {
@@ -44,16 +52,11 @@ const webPageJsonLd = {
   name: l.meta.title,
   description: l.meta.description,
   inLanguage: content.htmlLang,
-  isPartOf: {
-    '@type': 'WebSite',
-    '@id': `${SITE}/#website`,
-    url: `${SITE}/`,
-    name: 'Trans-Fil',
-  },
+  isPartOf: { '@id': `${SITE}/#website` },
   about: { '@id': `${canonical}#service` },
   breadcrumb: { '@id': `${canonical}#breadcrumb` },
-  primaryImageOfPage: `${SITE}/img/t03-fluids-cover.webp`,
-  provider: { '@id': `${SITE}/#organization` },
+  primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${share.src}`, width: share.width, height: share.height },
+  publisher: { '@id': `${SITE}/#organization` },
 };
 
 const serviceJsonLd = {
@@ -65,9 +68,7 @@ const serviceJsonLd = {
   description: l.service.description,
   serviceType: l.service.serviceType,
   category: 'Industrial fluid filtration',
-  inLanguage: content.htmlLang,
   provider: { '@id': `${SITE}/#organization` },
-  areaServed: { '@id': `${SITE}/#organization` },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: l.system.title,
@@ -100,8 +101,22 @@ const breadcrumbJsonLd = {
   ],
 };
 
-// Feeds the visually-hidden, crawler-readable block in <body>.
-const about = `${l.problem.symptom} ${l.problem.solution} ${l.problem.benefit} ${l.closing}`;
+// El recorrido en video. Al cambiar el archivo, actualizar la fecha y la
+// duración. Sin capítulos (`Clip`): Google los pide con una URL que abra el
+// video en ese segundo, y la página no la tiene.
+const videoJsonLd = l.centralTour && {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': `${canonical}#video`,
+  name: `${l.centralTour.chapters[0].label}: ${l.service.name}`,
+  description: l.centralTour.alt,
+  thumbnailUrl: [`${SITE}${l.centralTour.poster}`],
+  contentUrl: `${SITE}${l.centralTour.src}`,
+  uploadDate: '2026-11-12T12:00:00-03:00',
+  duration: 'PT1M21S',
+  inLanguage: content.htmlLang,
+  publisher: { '@id': `${SITE}/#organization` },
+};
 
 const navItems = [
   { href: '#sistema', label: l.nav.system },
@@ -115,10 +130,10 @@ const navItems = [
   page={l.page}
   preloadImage={l.hero.media.poster}
   meta={l.meta}
-  ogImage={{ src: '/img/t03-fluids-cover.webp', width: 1800, height: 900 }}
+  ogImage={share}
   faq={l.faq.items}
-  about={about}
-  extraJsonLd={[webPageJsonLd, serviceJsonLd, breadcrumbJsonLd]}
+  faqVisible
+  extraJsonLd={[webPageJsonLd, serviceJsonLd, breadcrumbJsonLd, ...(videoJsonLd ? [videoJsonLd] : [])]}
 >
   <Header
     lang={lang}

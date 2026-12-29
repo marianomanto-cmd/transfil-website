@@ -33,10 +33,10 @@ interface Props {
   meta?: Partial<Content['meta']>;
   /** Page-specific share image. Defaults to the site-wide og-image.jpg. */
   ogImage?: { src: string; width: number; height: number };
-  /** FAQ powering the FAQPage JSON-LD + the sr-only block. */
+  /** Preguntas de la página. Por defecto, las del sitio institucional. */
   faq?: { q: string; a: string }[];
-  /** Long-form prose for the sr-only About block. */
-  about?: string;
+  /** true si la página muestra esas preguntas: recién ahí van como FAQPage. */
+  faqVisible?: boolean;
   /** Extra JSON-LD nodes (WebPage / Service / BreadcrumbList on landings). */
   extraJsonLd?: Record<string, unknown>[];
   /** Above-the-fold image to preload — the page's LCP candidate. */
@@ -52,7 +52,7 @@ const {
   meta: metaOverride,
   ogImage: ogImageOverride,
   faq = content.faq,
-  about = content.about,
+  faqVisible = false,
   extraJsonLd = [],
   preloadImage,
 } = Astro.props;
@@ -70,19 +70,31 @@ const ogImageType = og.src.endsWith('.webp')
 const alternates = page ? alternatesFor(page) : [];
 const xDefault = page ? urlFor(page, 'es') : null;
 
+// Países donde ya hay clientes: los mismos catorce que muestra Industrias.
+const COUNTRIES = [
+  'Argentina', 'Brazil', 'Chile', 'Peru', 'Bolivia', 'Paraguay', 'Uruguay',
+  'Colombia', 'Ecuador', 'Mexico', 'United States', 'Dominican Republic',
+  'Puerto Rico', 'Spain',
+];
+const areaServed = COUNTRIES.map((name) => ({ '@type': 'Country', name }));
+
+// La empresa, igual en todas las páginas de un idioma: una sola identidad con
+// un solo @id. Solo lleva propiedades que schema.org define para Organization
+// / LocalBusiness y datos que el sitio muestra.
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'LocalBusiness'],
   '@id': `${site}/#organization`,
-  name: 'Trans-Fil S.R.L.',
-  alternateName: 'Trans-Fil',
+  name: 'Trans-Fil',
+  legalName: 'Trans-Fil S.R.L.',
+  alternateName: 'TRANS-FIL',
   url: `${site}/`,
   logo: `${site}/favicon-512.png`,
-  image: ogImage,
-  description: meta.description,
+  image: `${site}/img/og-image.jpg`,
+  description: content.about,
   foundingDate: '1987',
-  founders: [{ '@type': 'Person', name: 'Mantovani' }],
-  inLanguage: content.htmlLang,
+  telephone: '+5493513820321',
+  email: 'ventas@transfil.com.ar',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Francisco de Arteaga 2895',
@@ -90,37 +102,25 @@ const orgJsonLd = {
     addressRegion: 'Córdoba',
     addressCountry: 'AR',
   },
+  // Punto de la planta en Google Maps (Francisco de Arteaga 2895).
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: -31.4036,
-    longitude: -64.1924,
+    latitude: -31.442,
+    longitude: -64.252,
   },
+  areaServed,
+  sameAs: ['https://ar.linkedin.com/company/trans---fil'],
   contactPoint: [
     {
       '@type': 'ContactPoint',
       telephone: '+5493513820321',
       contactType: 'sales',
       email: 'ventas@transfil.com.ar',
-      areaServed: [
-        { '@type': 'Country', name: 'Argentina' },
-        { '@type': 'Country', name: 'Brazil' },
-        { '@type': 'Country', name: 'Chile' },
-        { '@type': 'Country', name: 'Peru' },
-        { '@type': 'Country', name: 'Bolivia' },
-        { '@type': 'Country', name: 'Paraguay' },
-        { '@type': 'Country', name: 'Uruguay' },
-        { '@type': 'Country', name: 'Colombia' },
-        { '@type': 'Country', name: 'Ecuador' },
-        { '@type': 'Country', name: 'Mexico' },
-        { '@type': 'Country', name: 'United States' },
-        { '@type': 'Country', name: 'Dominican Republic' },
-        { '@type': 'Country', name: 'Puerto Rico' },
-        { '@type': 'Country', name: 'Spain' },
-      ],
+      areaServed,
       availableLanguage: LOCALES.map((l) => LOCALE_META[l].schemaLanguage),
     },
   ],
-  industry: 'Industrial Machinery Manufacturing',
+  knowsAbout: content.tech.flatMap((t) => [t.title, ...t.bullets.map((b) => b.name)]),
   // Cada línea va como Service y no como Product: Google exige precio,
   // reseñas o calificación en un Product y marcaba cada uno como fragmento
   // de producto no válido en Search Console. Trans-Fil no publica precios:
@@ -139,6 +139,18 @@ const orgJsonLd = {
   })),
 };
 
+// El sitio: de acá sale el nombre que Google muestra arriba del resultado.
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site}/#website`,
+  url: `${site}/`,
+  name: 'Trans-Fil',
+  alternateName: ['Trans-Fil S.R.L.', 'transfil.com.ar'],
+  inLanguage: LOCALES.map((l) => LOCALE_META[l].htmlLang),
+  publisher: { '@id': `${site}/#organization` },
+};
+
 // Each service Trans-Fil provides (S01..S04 in content.services.items)
 // as its own Service node, attributed back to the org via @id.
 const servicesJsonLd = {
@@ -150,13 +162,12 @@ const servicesJsonLd = {
     description: s.desc,
     serviceType: s.title,
     provider: { '@id': `${site}/#organization` },
-    areaServed: { '@id': `${site}/#organization` },
+    areaServed,
   })),
 };
 
-// FAQPage with the bilingual Q&A list — primary surface for AI search
-// engines (Perplexity / ChatGPT / Google AI Overviews) to cite Trans-Fil
-// answers about location, products, history, countries served, etc.
+// FAQPage solo cuando las preguntas se ven en la página (`faqVisible`): los
+// datos estructurados no pueden describir contenido que el visitante no ve.
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -426,7 +437,10 @@ const faqJsonLd = {
 
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+    />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => (
@@ -466,9 +480,10 @@ const faqJsonLd = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={meta.ogImageAlt} />
 
+    <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(servicesJsonLd)} />
-    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+    {faqVisible && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />}
     {extraJsonLd.map((node) => (
       <script type="application/ld+json" set:html={JSON.stringify(node)} />
     ))}
@@ -484,24 +499,26 @@ const faqJsonLd = {
 
     <a class="tf-skip-link" href="#main">{content.ui.skipToContent}</a>
 
-    {/* Visually-hidden but indexable 'About' block for AI search engines
-        and screen readers. Mirrors the FAQPage JSON-LD in human-readable
-        prose so crawlers can extract facts even without parsing JSON-LD. */}
-    <section class="tf-sr-only" aria-labelledby="about-heading">
-      <h2 id="about-heading">{content.ui.aboutHeading}</h2>
-      <p>{about}</p>
-      <h3>{content.ui.faqHeading}</h3>
-      <dl>
-        {faq.map((f) => (
-          <>
-            <dt>{f.q}</dt>
-            <dd>{f.a}</dd>
-          </>
-        ))}
-      </dl>
-    </section>
-
     <slot />
+
+    {/* Presentación y preguntas del inicio para lectores de pantalla. Va al
+        final para no demorar el contenido, y solo en el inicio: las landings
+        ya muestran sus propias preguntas. */}
+    {page === 'home' && !faqVisible && (
+      <section class="tf-sr-only" aria-labelledby="about-heading">
+        <h2 id="about-heading">{content.ui.aboutHeading}</h2>
+        <p>{content.about}</p>
+        <h3>{content.ui.faqHeading}</h3>
+        <dl>
+          {faq.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    )}
     <script>
       import { goToAnchor } from '../lib/anchor';
 

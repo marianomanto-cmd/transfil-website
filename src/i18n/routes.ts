@@ -17,8 +17,11 @@ type LocaleMeta = {
   htmlLang: string;
   /** `og:locale` value. */
   ogLocale: string;
-  /** hreflang attribute value. */
+  /** Regional tag, used on the language switcher's links. */
   hreflang: string;
+  /** `<link rel="alternate">` y sitemap: solo el idioma. Cada versión le sirve
+      a todos los países que lo hablan (es: de México a Uruguay), no a uno. */
+  altLang: string;
   /** URL prefix — the default locale has none. */
   prefix: string;
   /** Language name used in schema.org `availableLanguage`. */
@@ -26,9 +29,9 @@ type LocaleMeta = {
 };
 
 export const LOCALE_META: Record<Lang, LocaleMeta> = {
-  es: { htmlLang: 'es-AR', ogLocale: 'es_AR', hreflang: 'es-AR', prefix: '', schemaLanguage: 'Spanish' },
-  en: { htmlLang: 'en-US', ogLocale: 'en_US', hreflang: 'en-US', prefix: '/en', schemaLanguage: 'English' },
-  pt: { htmlLang: 'pt-BR', ogLocale: 'pt_BR', hreflang: 'pt-BR', prefix: '/pt', schemaLanguage: 'Portuguese' },
+  es: { htmlLang: 'es-AR', ogLocale: 'es_AR', hreflang: 'es-AR', altLang: 'es', prefix: '', schemaLanguage: 'Spanish' },
+  en: { htmlLang: 'en-US', ogLocale: 'en_US', hreflang: 'en-US', altLang: 'en', prefix: '/en', schemaLanguage: 'English' },
+  pt: { htmlLang: 'pt-BR', ogLocale: 'pt_BR', hreflang: 'pt-BR', altLang: 'pt', prefix: '/pt', schemaLanguage: 'Portuguese' },
 };
 
 /**
@@ -60,7 +63,7 @@ export type Alternate = { lang: Lang; hreflang: string; href: string };
 export const alternatesFor = (page: PageKey): Alternate[] =>
   LOCALES.map((lang) => ({
     lang,
-    hreflang: LOCALE_META[lang].hreflang,
+    hreflang: LOCALE_META[lang].altLang,
     href: urlFor(page, lang),
   }));
 

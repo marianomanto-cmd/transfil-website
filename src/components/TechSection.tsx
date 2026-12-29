@@ -239,10 +239,10 @@ export function TechSection({ capabilities: c, tech: items }: Props) {
                 style={frame && ({ '--tall': frame.tall, '--slim': frame.slim, '--wide': frame.wide } as CSSProperties)}
               >
                 <div className="tf-line-media" aria-hidden="true">
-                  <TileMedia src={frame?.src ?? t.img} kind="photo" label="" sizes="(max-width: 1080px) 100vw, 62vw" />
+                  <TileMedia src={frame?.src ?? t.img} kind="photo" label={t.title} sizes="(max-width: 1080px) 100vw, 62vw" />
                   {shown && (
                     <div className="tf-line-swap" key={shown.name}>
-                      <TileMedia src={shown.img} poster={shown.poster} kind={shown.kind} label="" sizes="62vw" position={ITEM_FRAMING[shown.img]} />
+                      <TileMedia src={shown.img} poster={shown.poster} kind={shown.kind} label={shown.name} sizes="62vw" position={ITEM_FRAMING[shown.img]} />
                     </div>
                   )}
                 </div>
@@ -268,7 +268,7 @@ export function TechSection({ capabilities: c, tech: items }: Props) {
                       {t.bullets.map((b, bi) => (
                         <li key={b.name} data-on={pick === bi}>
                           <div className="tf-line-item-media" aria-hidden="true">
-                            <TileMedia src={b.img} poster={b.poster} kind={b.kind} label="" sizes="(max-width: 1080px) 84vw, 1px" position={ITEM_FRAMING[b.img]} />
+                            <TileMedia src={b.img} poster={b.poster} kind={b.kind} label={b.name} sizes="(max-width: 1080px) 84vw, 1px" position={ITEM_FRAMING[b.img]} />
                           </div>
                           <h4>
                             <button
