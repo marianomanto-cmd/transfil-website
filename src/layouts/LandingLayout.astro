@@ -490,12 +490,16 @@ const navItems = [
     border-top: 1px solid var(--line);
   }
   .tf-lp-number {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 10px;
     padding: 24px 24px 0 0;
     border-right: 1px solid var(--line);
   }
+  .tf-lp-number + .tf-lp-number { padding-left: 24px; }
   .tf-lp-number:last-child { border-right: 0; }
-  .tf-lp-number dt { color: var(--fg-4); margin-bottom: 12px; }
-  .tf-lp-number dd { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .tf-lp-number dd { margin: 0; }
   .tf-lp-number-v {
     font-family: var(--font-display);
     font-stretch: var(--display-stretch);
@@ -717,8 +721,9 @@ const navItems = [
     .tf-lp-number {
       border-right: 0;
       border-top: 1px solid var(--line);
-      padding: 20px 0 0;
+      padding: 18px 0;
     }
+    .tf-lp-number + .tf-lp-number { padding-left: 0; }
     .tf-lp-number-l { max-width: none; }
     .tf-lp-ctas .tf-btn { flex: 1 1 100%; justify-content: center; }
   }
