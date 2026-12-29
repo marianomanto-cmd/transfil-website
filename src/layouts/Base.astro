@@ -331,6 +331,15 @@ const faqJsonLd = {
           var el = e.target;
           if (!el || el.tagName !== 'DETAILS' || !el.open || el.hasAttribute('data-tf-seen')) return;
           el.setAttribute('data-tf-seen', '');
+          if (el.classList.contains('tf-app')) {
+            var ti = el.querySelector('.tf-app-title');
+            w.tfTrack('content_open', {
+              component: 'aplicacion',
+              item: el.id,
+              label: (ti ? ti.textContent || '' : '').trim().slice(0, 100),
+            });
+            return;
+          }
           var sib = el.parentNode ? el.parentNode.children : [], i = 0, j;
           for (j = 0; j < sib.length; j++) {
             if (sib[j].tagName === 'DETAILS') i++;

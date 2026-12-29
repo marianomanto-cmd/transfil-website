@@ -73,8 +73,6 @@ export type Content = {
       title: string;
       items: string[];
       close: string;
-    /** Unidad del conteo de páginas de los catálogos. */
-    pages: string;
       /** Mono label over the demonstrative "02 / 06" readout — it names the
           threshold stated in `close`, not an answer the visitor gave. */
       threshold: string;
@@ -169,6 +167,8 @@ export type Content = {
     close: string;
     coverage: string;
     countriesReached: string;
+    /** Unidad del conteo de páginas de los catálogos. */
+    pages: string;
   };
   // Long-form 'About' paragraph used for AI/LLM search consumption and
   // surfaced as a visually-hidden section in <body> so it's indexed.
@@ -202,7 +202,7 @@ export const CONTENT: Record<Lang, Content> = {
       eyebrow: 'Maquinaria industrial · Córdoba, Argentina · Desde 1987',
       titleA: 'Procesos', titleB: 'que no', titleC: 'se detienen.',
       sub: 'Diseño, fabricación y mantenimiento de maquinaria industrial especializada para la industria metalúrgica.',
-      ctaPrimary: 'Ver tecnologías', ctaSecondary: 'Contáctenos',
+      ctaPrimary: 'Contáctenos', ctaSecondary: 'Ver tecnologías',
       stat1: { v: '39', l: 'Años de operación' },
       stat2: { v: '120+', l: 'Clientes industriales' },
       stat3: { v: '14', l: 'Países alcanzados' },
@@ -321,7 +321,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Túnel + spray',
           problem: 'Las piezas llegan con aceite y viruta al ensamble, la soldadura o el pintado. El lavado manual es inconsistente y se vuelve un cuello de botella en la línea.',
           install: 'Lavadora industrial (pasante, rotativa o cabina) con filtración integrada y control PLC.',
-          benefit: 'Limpieza repetible, más throughput, baño de mayor vida.',
+          benefit: 'Limpieza repetible, mayor ritmo de producción, baño de mayor vida.',
         },
       ],
       custom: {
@@ -348,7 +348,7 @@ export const CONTENT: Record<Lang, Content> = {
       title: 'Descargue nuestros catálogos.',
       sub: 'Especificaciones, esquemas de funcionamiento y modelos disponibles para cada línea. PDF imprimible.',
       items: [
-        { id: 'general', title: 'Catálogo General', desc: 'Las tres líneas + servicios adicionales (corte láser/plasma, hornos, racks).', pages: 12, size: '4 MB', file: '/catalogs/Trans-Fil-Catalogo-General-ES.pdf', color: '#3a86ff', img: '/img/catalog-general.webp' },
+        { id: 'general', title: 'Catálogo General', desc: 'Las cuatro líneas y servicios adicionales (hornos, racks).', pages: 12, size: '4 MB', file: '/catalogs/Trans-Fil-Catalogo-General-ES.pdf', color: '#3a86ff', img: '/img/catalog-general.webp' },
         { id: 'filtration', title: 'Filtración', desc: 'Sistemas centralizados de tratamiento y filtración de líquidos refrigerantes.', pages: 8, size: '3 MB', file: '/catalogs/Trans-Fil-Catalogo-Filtracion-ES.pdf', color: '#ff6b1a', img: '/img/catalog-filtration.webp' },
         { id: 'washing', title: 'Lavado', desc: 'Líneas automatizadas de lavado y secado de piezas. Túnel, torre, cabina y especiales.', pages: 6, size: '2 MB', file: '/catalogs/Trans-Fil-Catalogo-Lavado-ES.pdf', color: '#4ade80', img: '/img/catalog-washing.webp' },
       ],
@@ -357,10 +357,10 @@ export const CONTENT: Record<Lang, Content> = {
     process: {
       eyebrow: 'Proceso',
       title: 'Diseñamos, fabricamos y acompañamos cada equipo.',
-      lead: 'De la primera visita a tu planta al soporte continuo después de la puesta en marcha. Un solo equipo, un solo responsable.',
+      lead: 'De la primera visita a su planta al soporte continuo después de la puesta en marcha. Un solo equipo, un solo responsable.',
       steps: [
         { n: '01', t: 'Estudio de proceso', d: 'Relevamos su proceso productivo y su necesidad específica para diseñar una solución a medida.' },
-        { n: '02', t: 'Ingeniería', d: 'Diseño customizado estructural, mecánico, eléctrico, hidráulico y de seguridad.' },
+        { n: '02', t: 'Ingeniería', d: 'Diseño a medida: estructural, mecánico, eléctrico, hidráulico y de seguridad.' },
         { n: '03', t: 'Fabricación', d: 'Construcción completa en nuestro taller de Córdoba. Materiales trazables y pruebas en seco antes del despacho.' },
         { n: '04', t: 'Puesta en marcha', d: 'Instalación en sitio, ajuste de parámetros y capacitación del personal de operación y mantenimiento.' },
         { n: '05', t: 'Soporte', d: 'Repuestos, asistencia técnica y mejoras continuas. Las máquinas Trans-Fil de los \'90 todavía operan.' },
@@ -380,10 +380,10 @@ export const CONTENT: Record<Lang, Content> = {
     industries: {
       eyebrow: 'Industrias',
       title: 'Donde se trabaja el metal,', title2: 'ahí estamos.',
-      sub: 'Tres décadas integrando equipos en plantas siderúrgicas, automotrices, de oil & gas y de máquinas-herramienta en Argentina y la región.',
+      sub: 'Casi cuatro décadas integrando equipos en plantas siderúrgicas, automotrices, de oil & gas y de máquinas-herramienta en Argentina y la región.',
       tabs: [
         { id: 'steel', label: 'Siderurgia' },
-        { id: 'auto', label: 'Automotriz, Oil & Línea Blanca' },
+        { id: 'auto', label: 'Automotriz, Oil & Gas y Línea Blanca' },
         { id: 'tools', label: 'Máquinas-Herramienta' },
       ],
       coverage: [
@@ -519,7 +519,7 @@ export const CONTENT: Record<Lang, Content> = {
       eyebrow: 'Industrial machinery · Córdoba, Argentina · Since 1987',
       titleA: 'Processes', titleB: 'that don\'t', titleC: 'stop.',
       sub: 'Design, manufacturing and maintenance of specialized industrial machinery for the metalworking industry.',
-      ctaPrimary: 'Explore technologies', ctaSecondary: 'Get in touch',
+      ctaPrimary: 'Get in touch', ctaSecondary: 'Explore technologies',
       stat1: { v: '39', l: 'Years of operation' },
       stat2: { v: '120+', l: 'Industrial clients' },
       stat3: { v: '14', l: 'Countries reached' },
@@ -665,7 +665,7 @@ export const CONTENT: Record<Lang, Content> = {
       title: 'Download our catalogs.',
       sub: 'Specifications, operating diagrams and available models for each line. Printable PDF.',
       items: [
-        { id: 'general', title: 'General Catalog', desc: 'All three lines plus additional services (laser/plasma cutting, ovens, racks).', pages: 12, size: '4 MB', file: '/catalogs/Trans-Fil-Catalog-General-EN.pdf', color: '#3a86ff', img: '/img/catalog-general-en.webp' },
+        { id: 'general', title: 'General Catalog', desc: 'All four lines plus additional services (ovens, racks).', pages: 12, size: '4 MB', file: '/catalogs/Trans-Fil-Catalog-General-EN.pdf', color: '#3a86ff', img: '/img/catalog-general-en.webp' },
         { id: 'filtration', title: 'Filtration', desc: 'Centralized coolant treatment and filtration systems.', pages: 8, size: '3 MB', file: '/catalogs/Trans-Fil-Catalog-Filtration-EN.pdf', color: '#ff6b1a', img: '/img/catalog-filtration-en.webp' },
         { id: 'washing', title: 'Washing', desc: 'Automated washing and drying lines. Tunnel, tower, cabinet and special types.', pages: 6, size: '2 MB', file: '/catalogs/Trans-Fil-Catalog-Washing-EN.pdf', color: '#4ade80', img: '/img/catalog-washing-en.webp' },
       ],
@@ -697,10 +697,10 @@ export const CONTENT: Record<Lang, Content> = {
     industries: {
       eyebrow: 'Industries',
       title: 'Wherever metal is worked,', title2: 'we\'re there.',
-      sub: 'Three decades integrating equipment in steel mills, automotive plants, oil & gas facilities and machine-tool factories in 14 countries, from Argentina to the United States.',
+      sub: 'Nearly four decades integrating equipment in steel mills, automotive plants, oil & gas facilities and machine-tool factories in 14 countries, from Argentina to the United States.',
       tabs: [
         { id: 'steel', label: 'Steel' },
-        { id: 'auto', label: 'Automotive, Oil & Appliances' },
+        { id: 'auto', label: 'Automotive, Oil & Gas and Appliances' },
         { id: 'tools', label: 'Machine Tools' },
       ],
       coverage: [
@@ -836,7 +836,7 @@ export const CONTENT: Record<Lang, Content> = {
       eyebrow: 'Máquinas industriais · Córdoba, Argentina · Desde 1987',
       titleA: 'Processos', titleB: 'que não', titleC: 'param.',
       sub: 'Projeto, fabricação e manutenção de máquinas industriais especializadas para a indústria metalmecânica.',
-      ctaPrimary: 'Ver tecnologias', ctaSecondary: 'Fale conosco',
+      ctaPrimary: 'Fale conosco', ctaSecondary: 'Ver tecnologias',
       stat1: { v: '39', l: 'Anos de operação' },
       stat2: { v: '120+', l: 'Clientes industriais' },
       stat3: { v: '14', l: 'Países atendidos' },
@@ -955,7 +955,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Túnel + spray',
           problem: 'As peças chegam com óleo e cavaco à montagem, à solda ou à pintura. A lavagem manual é inconsistente e vira gargalo na linha.',
           install: 'Lavadora industrial (passagem contínua, rotativa ou cabine) com filtragem integrada e controle CLP.',
-          benefit: 'Limpeza repetível, mais throughput, banho de maior vida.',
+          benefit: 'Limpeza repetível, maior ritmo de produção, banho de maior vida.',
         },
       ],
       custom: {
@@ -982,7 +982,7 @@ export const CONTENT: Record<Lang, Content> = {
       title: 'Baixe nossos catálogos.',
       sub: 'Especificações, esquemas de funcionamento e modelos disponíveis para cada linha. PDF para impressão.',
       items: [
-        { id: 'general', title: 'Catálogo Geral', desc: 'As três linhas + serviços adicionais (corte a laser/plasma, fornos, racks).', pages: 12, size: '4 MB', file: '/catalogs/Trans-Fil-Catalogo-Geral-PT.pdf', color: '#3a86ff', img: '/img/catalog-general-pt.webp' },
+        { id: 'general', title: 'Catálogo Geral', desc: 'As quatro linhas e serviços adicionais (fornos, racks).', pages: 12, size: '4 MB', file: '/catalogs/Trans-Fil-Catalogo-Geral-PT.pdf', color: '#3a86ff', img: '/img/catalog-general-pt.webp' },
         { id: 'filtration', title: 'Filtragem', desc: 'Sistemas centralizados de tratamento e filtragem de fluidos de corte.', pages: 8, size: '3 MB', file: '/catalogs/Trans-Fil-Catalogo-Filtragem-PT.pdf', color: '#ff6b1a', img: '/img/catalog-filtration-pt.webp' },
         { id: 'washing', title: 'Lavagem', desc: 'Linhas automatizadas de lavagem e secagem de peças. Túnel, torre, cabine e especiais.', pages: 6, size: '2 MB', file: '/catalogs/Trans-Fil-Catalogo-Lavagem-PT.pdf', color: '#4ade80', img: '/img/catalog-washing-pt.webp' },
       ],
@@ -994,7 +994,7 @@ export const CONTENT: Record<Lang, Content> = {
       lead: 'Da primeira visita à sua planta ao suporte contínuo depois do start-up. Uma só equipe, um só responsável.',
       steps: [
         { n: '01', t: 'Estudo de processo', d: 'Levantamos seu processo produtivo e sua necessidade específica para projetar uma solução sob medida.' },
-        { n: '02', t: 'Engenharia', d: 'Projeto customizado estrutural, mecânico, elétrico, hidráulico e de segurança.' },
+        { n: '02', t: 'Engenharia', d: 'Projeto sob medida: estrutural, mecânico, elétrico, hidráulico e de segurança.' },
         { n: '03', t: 'Fabricação', d: 'Construção completa na nossa oficina de Córdoba. Materiais rastreáveis e testes a seco antes do embarque.' },
         { n: '04', t: 'Start-up', d: 'Instalação no local, ajuste de parâmetros e treinamento da equipe de operação e manutenção.' },
         { n: '05', t: 'Suporte', d: 'Peças de reposição, assistência técnica e melhorias contínuas. As máquinas Trans-Fil dos anos 90 ainda operam.' },
@@ -1014,10 +1014,10 @@ export const CONTENT: Record<Lang, Content> = {
     industries: {
       eyebrow: 'Setores',
       title: 'Onde se trabalha o metal,', title2: 'lá estamos.',
-      sub: 'Três décadas integrando equipamentos em siderúrgicas, montadoras, plantas de óleo e gás e fábricas de máquinas-ferramenta na Argentina e na região.',
+      sub: 'Quase quatro décadas integrando equipamentos em siderúrgicas, montadoras, plantas de óleo e gás e fábricas de máquinas-ferramenta na Argentina e na região.',
       tabs: [
         { id: 'steel', label: 'Siderurgia' },
-        { id: 'auto', label: 'Automotivo, Óleo & Linha Branca' },
+        { id: 'auto', label: 'Automotivo, Óleo & Gás e Linha Branca' },
         { id: 'tools', label: 'Máquinas-Ferramenta' },
       ],
       coverage: [

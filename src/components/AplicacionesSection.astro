@@ -69,62 +69,42 @@ const DEMO_HITS = [1, 4];
     <!-- 2. Dirty fluid → filtration → stable flow -->
     <FlowDiagram flow={c.flow} />
 
-    {/* 3. 4 application cards (2×2 grid). On mobile each card collapses:
-        head, title and the machine diagram stay visible, the three
-        symptom / solution / benefit blocks live inside .tf-app-collapse
-        and toggle via the script below (progressive enhancement). An
-        expression comment, not an HTML one, so the Spanish labels don't
-        ship inside the PT and EN pages. */}
-    <div class="tf-apps-grid">
-      <span class="tf-apps-glow" aria-hidden="true"></span>
-      {c.cards.map((card) => (
-        <article
+    {/* 3. Las cuatro aplicaciones, una fila por proceso. Cerrada muestra el
+        título y el beneficio; abierta, los tres textos y el diagrama. Es un
+        <details>: abre con clic, toque, Enter o Espacio y anda sin JS. La
+        primera arranca abierta para que se vea qué hay adentro (y no cuenta
+        en la medición, que hace Base.astro al abrirse). */}
+    <div class="tf-apps-list">
+      {c.cards.map((card, i) => (
+        <details
           id={`app-${card.code.toLowerCase()}`}
           class="tf-app"
           style="scroll-margin-top: calc(var(--header-h) + 24px);"
+          open={i === 0}
+          data-tf-seen={i === 0 ? '' : undefined}
         >
-          <div class="tf-app-toggle">
-            <header class="tf-app-head">
-              <span class="tf-app-rule" aria-hidden="true" />
-              <span class="tf-app-chev" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14">
-                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </header>
+          <summary class="tf-app-toggle">
             <h3 class="tf-app-title">{card.title}</h3>
-          </div>
+            <span class="tf-app-gain">{card.benefit}</span>
+            <span class="tf-app-plus" aria-hidden="true"></span>
+          </summary>
 
           <div class="tf-app-body">
-            <div class="tf-app-figure">
-              <MachineDiagram code={card.code} label={content.ui.diagram} caption={card.diagram} />
-            </div>
-
-            <div class="tf-app-collapse">
-              <div class="tf-app-block" style="--seq: 3">
-                <span class="tf-app-label" data-kind="problem">
-                  {content.ui.symptom}
-                </span>
+            <div class="tf-app-texts">
+              <div class="tf-app-block">
+                <span class="tf-app-label">{content.ui.symptom}</span>
                 <p class="tf-app-text">{card.problem}</p>
               </div>
-
-              <div class="tf-app-block" style="--seq: 4">
-                <span class="tf-app-label" data-kind="install">
-                  {content.ui.solution}
-                </span>
+              <div class="tf-app-block">
+                <span class="tf-app-label">{content.ui.solution}</span>
                 <p class="tf-app-text">{card.install}</p>
               </div>
-
-              <div class="tf-app-block is-benefit" style="--seq: 5">
-                <span class="tf-app-sweep" aria-hidden="true"></span>
-                <span class="tf-app-label" data-kind="benefit">
-                  {content.ui.benefit}
-                </span>
+              <div class="tf-app-block is-benefit">
+                <span class="tf-app-label">{content.ui.benefit}</span>
                 <p class="tf-app-text">{card.benefit}</p>
               </div>
-
               {card.link && (
-                <a class="tf-app-link" style="--seq: 6" href={pathFor(card.link.page, content.lang)} data-cta="ver_solucion">
+                <a class="tf-app-link" href={pathFor(card.link.page, content.lang)} data-cta="ver_solucion">
                   <span>{card.link.label}</span>
                   <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
                     <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -132,8 +112,11 @@ const DEMO_HITS = [1, 4];
                 </a>
               )}
             </div>
+            <div class="tf-app-figure">
+              <MachineDiagram code={card.code} label={content.ui.diagram} caption={card.diagram} />
+            </div>
           </div>
-        </article>
+        </details>
       ))}
     </div>
 
@@ -189,7 +172,7 @@ const DEMO_HITS = [1, 4];
 
 <style>
   /* ═══════════════════════════════════════════════════════════════════
-     Applications — diagnostic panel, flow figure and the A01–A04 cards.
+     Applications — diagnostic panel, flow figure and the four application rows.
      Everything here is scoped to this component so the ~500 lines of
      section-specific CSS don't ride along on the landing pages, which
      never render it. The shared blocks below it (custom / metrics / CTA)
@@ -208,7 +191,7 @@ const DEMO_HITS = [1, 4];
     flex-wrap: wrap;
     align-items: center;
     gap: 0 32px;
-    margin: -24px 0 clamp(36px, 4vw, 52px);
+    margin: 0;
     padding: 0 0 12px;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-body);
@@ -244,7 +227,7 @@ const DEMO_HITS = [1, 4];
     position: relative;
     overflow: hidden;
     border: 1px solid var(--line-strong);
-    padding: clamp(28px, 3.2vw, 44px);
+    padding: clamp(22px, 2.4vw, 34px) clamp(22px, 3.2vw, 44px);
     background:
       radial-gradient(120% 140% at 8% 0%, rgba(11, 95, 211, 0.09), transparent 58%),
       repeating-linear-gradient(to right, rgba(16, 20, 24, 0.035) 0 1px, transparent 1px 32px),
@@ -466,206 +449,139 @@ const DEMO_HITS = [1, 4];
   }
   .tf-apps-symptoms.is-active .tf-apps-symptoms-close { opacity: 1; transform: none; }
 
-  /* ── 3 · Application cards ───────────────────────────────────────── */
-  .tf-apps-grid {
-    position: relative;
+  /* ── 3 · Aplicaciones: filas que se abren ───────────────────────── */
+  .tf-apps-list { border-top: 1px solid var(--line-strong); }
+  .tf-app { border-bottom: 1px solid var(--line-strong); }
+  .tf-app-toggle {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  /* Cursor light — a barely-there blue lift that follows the pointer
-     across the card block. Opacity stays at 0 until JS says the pointer
-     is fine and the user hasn't asked for less motion. */
-  .tf-apps-glow {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.45s var(--ap-ease);
-    background: radial-gradient(
-      340px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(11, 95, 211, 0.055),
-      transparent 68%
-    );
-    mix-blend-mode: plus-lighter;
-  }
-  .tf-apps-grid.is-lit .tf-apps-glow { opacity: 1; }
-
-  .tf-app {
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-2);
-    padding: clamp(24px, 2.6vw, 36px);
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    transition: background 0.25s;
-  }
-  .tf-app::before {
-    /* Top-edge luminance break — the "metal seam" between cards. */
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(11, 95, 211, 0.35), transparent 45%);
-    opacity: 0;
-    transition: opacity 0.35s var(--ap-ease);
-  }
-  .tf-app:hover { background: var(--bg-3); }
-  .tf-app:hover::before { opacity: 1; }
-
-  .tf-app > * { position: relative; z-index: 1; }
-
-  /* Desktop: the toggle wrapper is a pass-through — head + title flow as
-     direct flex children of .tf-app. Mobile turns it into the tap target. */
-  .tf-app-toggle { display: contents; }
-  .tf-app-head {
-    display: flex;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 40px;
     align-items: center;
-    gap: 12px;
+    column-gap: clamp(20px, 3vw, 48px);
+    min-height: 76px;
+    padding: 14px 0;
+    cursor: pointer;
+    list-style: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
-  .tf-app-rule {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--accent) 0 34px, var(--line-strong) 34px);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.55s var(--ap-ease);
-  }
-  .tf-app-chev { display: none; }
+  .tf-app-toggle::-webkit-details-marker { display: none; }
+  .tf-app-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .tf-app-title {
     font-family: var(--font-display);
     font-stretch: var(--display-stretch);
     font-weight: 600;
-    font-size: clamp(22px, 1.8vw, 26px);
+    font-size: clamp(22px, 1.9vw, 28px);
+    line-height: 1.2;
     margin: 0;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.5s var(--ap-ease) 140ms, transform 0.5s var(--ap-ease) 140ms;
+    transition: color 0.2s;
   }
-  .tf-app.is-active .tf-app-title { opacity: 1; transform: none; }
-  .tf-app.is-active .tf-app-rule { transform: scaleX(1); }
+  .tf-app-gain {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--fg-3);
+    transition: opacity 0.2s;
+  }
+  /* Abierta, el beneficio ya está adentro: acá sobraría. */
+  .tf-app[open] .tf-app-gain { opacity: 0; }
+  .tf-app-plus {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--accent);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .tf-app-plus::before,
+  .tf-app-plus::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    margin: -1px 0 0 -7px;
+    background: currentColor;
+    transition: transform 0.3s var(--ap-ease);
+  }
+  .tf-app-plus::after { transform: rotate(90deg); }
+  .tf-app[open] .tf-app-plus::after { transform: none; }
+  .tf-app-toggle:hover .tf-app-title { color: var(--accent); }
+  .tf-app-toggle:hover .tf-app-plus,
+  .tf-app[open] .tf-app-plus {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: #fff;
+  }
 
-  /* Body grid: the diagram gets its own column at wide desktop and its
-     own row everywhere else. It is never positioned over the text. */
   .tf-app-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-    flex: 1;
+    grid-template-columns: minmax(0, 1fr) clamp(200px, 19vw, 280px);
+    gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+    padding: 4px 0 32px;
   }
-  .tf-app-figure {
-    min-width: 0;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.55s var(--ap-ease) 240ms, transform 0.55s var(--ap-ease) 240ms;
-  }
-  .tf-app.is-active .tf-app-figure { opacity: 1; transform: none; }
-  .tf-app-collapse {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  .tf-app-texts {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+    gap: 22px clamp(20px, 2.4vw, 40px);
+    align-items: start;
     min-width: 0;
   }
-
-  .tf-app-block {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 0.5s var(--ap-ease) calc(var(--seq, 3) * 90ms),
-      transform 0.5s var(--ap-ease) calc(var(--seq, 3) * 90ms);
-  }
-  .tf-app.is-active .tf-app-block { opacity: 1; transform: none; }
+  .tf-app-figure { min-width: 0; }
+  .tf-app-block { display: flex; flex-direction: column; gap: 6px; }
   .tf-app-label {
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     color: var(--fg-3);
   }
-  .tf-app-label[data-kind="benefit"] { color: var(--accent); }
+  .tf-app-block.is-benefit .tf-app-label { color: var(--accent); }
   .tf-app-text {
     margin: 0;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--fg-2);
   }
+  .tf-app-block.is-benefit .tf-app-text { color: var(--fg); font-weight: 500; }
 
-  /* The payoff block: deep blue bed, blue keyline, one sweep on entry. */
-  .tf-app-block.is-benefit {
-    margin-top: auto;
-    overflow: hidden;
-    padding: 14px 16px;
-    border-left: 2px solid var(--accent);
-    background:
-      linear-gradient(135deg, rgba(11, 95, 211, 0.14) 0%, rgba(11, 95, 211, 0.05) 42%, rgba(11, 95, 211, 0.09) 100%),
-      #f3f7fd;
-  }
-  .tf-app-block.is-benefit .tf-app-text { color: var(--fg); }
-  .tf-app-sweep {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 45%;
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
-    transform: translateX(-120%);
-  }
-  .tf-app.is-active .tf-app-sweep {
-    animation: tf-app-sweep 0.9s var(--ap-ease) 720ms 1;
-  }
-  @keyframes tf-app-sweep {
-    to { transform: translateX(260%); }
-  }
-
-  /* Deep link to the card's own landing page (A01 → /conformado). */
+  /* Link a la página propia de la aplicación (A01 → /conformado). */
   .tf-app-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    align-self: flex-start;
-    padding: 10px 14px;
+    justify-self: start;
+    grid-column: 1 / -1;
+    min-height: 44px;
+    padding: 10px 16px;
     border: 1px solid var(--line-strong);
     color: var(--fg);
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 600;
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 0.5s var(--ap-ease) calc(var(--seq, 6) * 90ms),
-      transform 0.5s var(--ap-ease) calc(var(--seq, 6) * 90ms),
-      background 0.2s,
-      border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s;
   }
-  .tf-app.is-active .tf-app-link { opacity: 1; transform: none; }
-  .tf-app-link:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
+  .tf-app-link:hover { border-color: var(--accent); background: var(--accent-soft); }
   .tf-app-link svg { transition: transform 0.2s; }
   .tf-app-link:hover svg { transform: translateX(3px); }
 
-  /* ── Responsive ──────────────────────────────────────────────────── */
-  /* Wide desktop only: the diagram takes its own column beside the text.
-     Below this the card is too narrow to split without squeezing the
-     paragraphs, so the diagram becomes a full-width viewport instead. */
-  @media (min-width: 1360px) {
-    .tf-app-body {
-      grid-template-columns: minmax(0, 1fr) 172px;
-      grid-template-areas: "text fig";
-      column-gap: 22px;
-      align-items: start;
+  /* Alto animado donde el navegador lo sabe hacer; en el resto abre de una. */
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tf-app { interpolate-size: allow-keywords; }
+      .tf-app::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), content-visibility 0.35s allow-discrete;
+      }
+      .tf-app[open]::details-content { block-size: auto; }
     }
-    .tf-app-figure { grid-area: fig; }
-    .tf-app-collapse { grid-area: text; }
   }
 
+  /* ── Responsive ──────────────────────────────────────────────────── */
   @media (max-width: 1080px) {
-    .tf-apps-symptoms-list { gap: 12px 24px; }
+    .tf-apps-symptoms-list { gap: 0 24px; }
+    .tf-app-texts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .tf-app-texts .tf-app-block:first-child { grid-column: 1 / -1; }
   }
 
   @media (max-width: 860px) {
@@ -683,7 +599,14 @@ const DEMO_HITS = [1, 4];
     /* Single column: only the actual last row loses its rule. */
     .tf-apps-symptoms-list li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
     .tf-apps-symptoms-list li:last-child { border-bottom: 0; }
-    .tf-apps-grid { grid-template-columns: 1fr; }
+    .tf-app-toggle { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 4px; }
+    .tf-app-plus { grid-column: 2; grid-row: 1 / span 2; }
+    .tf-app-gain { grid-column: 1; grid-row: 2; font-size: 15px; }
+    .tf-app[open] .tf-app-gain { display: none; }
+    .tf-app[open] .tf-app-plus { grid-row: 1; }
+    .tf-app-body { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px; }
+    .tf-app-texts { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .tf-app-figure { max-width: 340px; width: 100%; }
   }
 
   @media (max-width: 480px) {
@@ -696,47 +619,12 @@ const DEMO_HITS = [1, 4];
     .tf-apps-segs i { width: 6px; height: 11px; }
   }
 
-  /* Mobile: A01..A04 collapse. Head, title and the machine diagram stay
-     visible; the SÍNTOMA / SOLUCIÓN / BENEFICIO blocks toggle. JS sets
-     data-open. */
   @media (max-width: 640px) {
     .tf-apps-kicker {
       gap: 0 20px;
       font-size: 16px;
     }
     .tf-apps-kicker li { gap: 8px; }
-
-    .tf-app-toggle {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    .tf-app-toggle:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-    .tf-app-chev {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      color: var(--fg-3);
-      flex-shrink: 0;
-      transition: transform 0.25s ease, color 0.2s;
-    }
-    .tf-app-toggle:hover .tf-app-chev { color: var(--fg-2); }
-    .tf-app[data-open="true"] .tf-app-chev { transform: rotate(180deg); }
-    /* Snap rather than animate height — cheap and predictable on mobile. */
-    .tf-app[data-open="false"] .tf-app-collapse { display: none; }
-    .tf-app[data-open="false"] { gap: 14px; }
-    .tf-app[data-open="false"] .tf-app-toggle { gap: 10px; }
-  }
-  @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-    .tf-app-chev { transition: none; }
   }
 
   /* ── Reduced motion: everything lands on its final frame ─────────── */
@@ -745,18 +633,12 @@ const DEMO_HITS = [1, 4];
       .tf-apps-kicker li,
       .tf-apps-symptoms-list li,
       .tf-apps-symptoms-close,
-      .tf-apps-readout,
-      .tf-app-code,
-      .tf-app-title,
-      .tf-app-figure,
-      .tf-app-block,
-      .tf-app-link
+      .tf-apps-readout
     ) {
       opacity: 1;
       transform: none;
       transition: none;
     }
-    .tf-app-rule,
     .tf-apps-rule { transform: scaleX(1); transition: none; }
     .tf-apps-symptoms-list li[data-hit]::before {
       transform: scaleY(1);
@@ -768,31 +650,26 @@ const DEMO_HITS = [1, 4];
     }
     .tf-apps-symptoms.is-active .tf-apps-segs i[data-on] { animation: none; }
     .tf-apps-scan { display: none; }
-    .tf-app-sweep { display: none; }
     .tf-chk-tick { stroke-dashoffset: 0; }
     .tf-apps-symptoms li:not([data-hit]) .tf-chk-tick { opacity: 0; }
     .tf-apps-symptoms.is-active .tf-apps-scan,
-    .tf-apps-symptoms.is-active li[data-hit] .tf-chk-tick,
-    .tf-app.is-active .tf-app-sweep { animation: none; }
-    .tf-apps-glow { display: none; }
+    .tf-apps-symptoms.is-active li[data-hit] .tf-chk-tick { animation: none; }
+    .tf-app-plus::before,
+    .tf-app-plus::after { transition: none; }
   }
 </style>
 
 <script>
   /**
-   * Applications section: entry choreography, loop gating and the mobile
-   * collapse. All of it is progressive enhancement over server-rendered
-   * markup — no framework, one observer per job.
+   * Applications section: entry choreography and loop gating. All of it
+   * is progressive enhancement over server-rendered markup — no framework,
+   * one observer per job.
    *
-   * · `is-active` fires the one-shot entry sequences (panel scan, card
-   *   cascades). Added once, never removed.
+   * · `is-active` fires the one-shot entry sequences (panel scan).
+   *   Added once, never removed.
    * · `is-idle` pauses every mechanical loop while a diagram is off
    *   screen, so nothing animates where nobody is looking.
-   * · The cursor light only binds on fine pointers when the visitor
-   *   hasn't asked for reduced motion.
    */
-  import { track } from '../lib/track';
-
   type AppsWin = typeof window & {
     __tfAppsObs?: IntersectionObserver[];
     __tfAppsTimers?: number[];
@@ -810,12 +687,10 @@ const DEMO_HITS = [1, 4];
     const root = document.querySelector<HTMLElement>('.tf-apps');
     if (!root) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     // ── Entry: one class, once, per orchestrated block ───────────────
     const entries = [
       root,
-      ...root.querySelectorAll<HTMLElement>('.tf-apps-symptoms, .tf-flow, .tf-app'),
+      ...root.querySelectorAll<HTMLElement>('.tf-apps-symptoms, .tf-flow'),
     ];
     const activate = (el: Element) => el.classList.add('is-active');
     // "On screen right now, or already scrolled past" — the two cases a
@@ -870,69 +745,6 @@ const DEMO_HITS = [1, 4];
     } else {
       entries.forEach(activate);
     }
-
-    // ── Cursor light over the card block ────────────────────────────
-    const grid = root.querySelector<HTMLElement>('.tf-apps-grid');
-    if (grid && !reduced && window.matchMedia('(pointer: fine)').matches) {
-      let raf = 0;
-      grid.addEventListener(
-        'pointermove',
-        (e: PointerEvent) => {
-          if (raf) return;
-          raf = requestAnimationFrame(() => {
-            raf = 0;
-            const r = grid.getBoundingClientRect();
-            grid.style.setProperty('--mx', `${e.clientX - r.left}px`);
-            grid.style.setProperty('--my', `${e.clientY - r.top}px`);
-          });
-        },
-        { passive: true }
-      );
-      grid.addEventListener('pointerenter', () => grid.classList.add('is-lit'), { passive: true });
-      grid.addEventListener('pointerleave', () => grid.classList.remove('is-lit'), { passive: true });
-    }
-
-    // ── Mobile collapse ─────────────────────────────────────────────
-    const isMobile = window.matchMedia('(max-width: 640px)').matches;
-    root.querySelectorAll<HTMLElement>('.tf-app').forEach((article) => {
-      const toggle = article.querySelector<HTMLElement>('.tf-app-toggle');
-      const body = article.querySelector<HTMLElement>('.tf-app-collapse');
-      if (!toggle || !body) return;
-      if (!body.id) body.id = `${article.id}-body`;
-
-      if (isMobile && !article.dataset.collapsibleBound) {
-        article.dataset.collapsibleBound = '1';
-        article.dataset.open = 'false';
-        toggle.setAttribute('role', 'button');
-        toggle.setAttribute('tabindex', '0');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-controls', body.id);
-
-        const setOpen = (open: boolean) => {
-          article.dataset.open = String(open);
-          toggle.setAttribute('aria-expanded', String(open));
-          // Medición (docs/MEDICION.md): qué aplicación abre, una vez por
-          // tarjeta y por página.
-          if (open && !article.dataset.tfSeen) {
-            article.dataset.tfSeen = '1';
-            track('content_open', {
-              component: 'aplicacion',
-              item: article.id,
-              label: (article.querySelector('.tf-app-title')?.textContent ?? '').trim().slice(0, 100),
-            });
-          }
-        };
-        toggle.addEventListener('click', () => {
-          setOpen(article.dataset.open !== 'true');
-        });
-        toggle.addEventListener('keydown', (e: KeyboardEvent) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setOpen(article.dataset.open !== 'true');
-          }
-        });
-      }
-    });
   }
 
   document.addEventListener('astro:page-load', initApps);
