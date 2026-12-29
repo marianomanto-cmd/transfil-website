@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>cargando</title>
-<style>body{margin:0;background:#999;overflow:hidden}#r{display:flex;gap:10px}.c{overflow:hidden;position:relative;background:#fff;flex:none}iframe{border:0;transform-origin:0 0;position:absolute;left:0}</style><div id="r" aria-hidden="true"></div>
+<style>body{margin:0;background:#999;overflow:hidden}#r{display:flex;gap:10px}.c{overflow:hidden;position:relative;background:#fff;flex:none}iframe{border:0;transform-origin:0 0;position:absolute;left:0}</style><div id="host"></div>
 <script>
-const q=new URLSearchParams(location.search),s=+(q.get('s')||.5),H=innerHeight;let n=0;const P=q.get('v').split(',');window.INFO=[];
+const q=new URLSearchParams(location.search),s=+(q.get('s')||.5),H=innerHeight;let n=0;const r=document.createElement('div');r.style.cssText='display:flex;gap:10px';const sh=host.attachShadow({mode:'closed'});sh.innerHTML='<style>.c{overflow:hidden;position:relative;background:#fff;flex:none}iframe{border:0;transform-origin:0 0;position:absolute;left:0}</style>';sh.append(r);const P=q.get('v').split(',');window.INFO=[];
 P.forEach((v,k)=>{const [p,w,y]=v.split('@');const c=document.createElement('div');c.className='c';c.style.cssText=`width:${w*s}px;height:${H}px`;
 const f=document.createElement('iframe');f.width=w;f.height=900;f.style.transform=`scale(${s})`;f.style.top=(-y*s)+'px';f.src=p;c.append(f);r.append(c);
 f.onload=async()=>{const d=f.contentDocument;const st=d.createElement('style');st.textContent=`.tf-hero{min-height:900px!important}.tf-header{position:absolute!important}*,*::before,*::after{transition:none!important}.tf-wa-fab,.tf-backtop,vercel-live-feedback{display:none!important}.tf-section{opacity:1!important;transform:none!important}`;d.head.append(st);
