@@ -10,6 +10,7 @@ import ProcessSection from '../../components/ProcessSection.astro';
 import ServicesSection from '../../components/ServicesSection.astro';
 import { IndustriesSection } from '../../components/IndustriesSection';
 import HistorySection from '../../components/HistorySection.astro';
+import FaqSection from '../../components/FaqSection.astro';
 import { ContactSection } from '../../components/ContactSection';
 import Footer from '../../components/Footer.astro';
 import { WhatsAppFAB } from '../../components/WhatsAppFAB';
@@ -17,7 +18,7 @@ import { BackToTop } from '../../components/BackToTop';
 
 const content = CONTENT.pt;
 ---
-<Base lang="pt" content={content} page="home">
+<Base lang="pt" content={content} page="home" faqVisible>
   <Header lang="pt" nav={content.nav} langSwitch={content.langSwitch} client:load />
   <main id="main">
     <Hero
@@ -42,6 +43,7 @@ const content = CONTENT.pt;
       client:visible
     />
     <HistorySection content={content} />
+    <FaqSection eyebrow={content.ui.faqEyebrow} title={content.ui.faqHeading} items={content.faq} />
     <ContactSection
       contact={content.contact}
       lang={content.lang}

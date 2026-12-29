@@ -155,8 +155,8 @@ export type Content = {
   // fragments behind.
   ui: {
     skipToContent: string;
-    aboutHeading: string;
     faqHeading: string;
+    faqEyebrow: string;
     symptom: string;
     solution: string;
     benefit: string;
@@ -170,11 +170,9 @@ export type Content = {
     /** Unidad del conteo de páginas de los catálogos. */
     pages: string;
   };
-  // Long-form 'About' paragraph used for AI/LLM search consumption and
-  // surfaced as a visually-hidden section in <body> so it's indexed.
+  // Presentación de la empresa para los datos estructurados (Organization).
   about: string;
-  // FAQ entries powering the FAQPage JSON-LD. Question + answer that map
-  // to how users phrase queries to AI search.
+  // Preguntas que muestra el inicio, y su FAQPage.
   faq: { q: string; a: string }[];
 };
 
@@ -183,6 +181,9 @@ export const TF_CLIENTS = {
   auto: ['RENAULT', 'VOLKSWAGEN', 'IVECO', 'FIAT', 'TOYOTA', 'CHRYSLER', 'CORVEN', 'BREMBO', 'SACHS', 'MWM', 'PERTRAK', 'WEG', 'WEATHERFORD', 'DANA', 'ALLADIO'],
   tools: ['MEPROMAES', 'COMAU', 'EMAG', 'MORI SEIKI', 'OKUMA', 'MAZAK', 'DOOSAN', 'HAAS'],
 } as const;
+
+// Clientes de filtración para tubos, como figuran en el catálogo de filtración.
+export const TUBE_CLIENTS = ['GERDAU METALDOM', 'SIDERPERÚ', 'TUBOS ARGENTINOS', 'SIAT', 'MV ACEROS', 'CORTESTAMP', 'ZIKELI', 'SOLFER', 'ORTIZ', 'FERROTODO', 'ACOTEL'] as const;
 
 export const CONTENT: Record<Lang, Content> = {
   es: {
@@ -201,7 +202,7 @@ export const CONTENT: Record<Lang, Content> = {
     hero: {
       eyebrow: 'Maquinaria industrial · Córdoba, Argentina · Desde 1987',
       titleA: 'Procesos', titleB: 'que no', titleC: 'se detienen.',
-      sub: 'Diseño, fabricación y mantenimiento de maquinaria industrial especializada para la industria metalúrgica.',
+      sub: 'Fabricamos centrales de filtración, lavadoras de piezas y transportadores de viruta para la industria metalúrgica.',
       ctaPrimary: 'Contáctenos', ctaSecondary: 'Ver tecnologías',
       stat1: { v: '39', l: 'Años de operación' },
       stat2: { v: '120+', l: 'Clientes industriales' },
@@ -437,8 +438,8 @@ export const CONTENT: Record<Lang, Content> = {
     backToTop: 'Volver arriba',
     ui: {
       skipToContent: 'Saltar al contenido',
-      aboutHeading: 'Sobre Trans-Fil',
       faqHeading: 'Preguntas frecuentes',
+      faqEyebrow: 'Consultas',
       symptom: 'Síntoma',
       solution: 'Solución',
       benefit: 'Beneficio',
@@ -453,52 +454,28 @@ export const CONTENT: Record<Lang, Content> = {
     about: 'Trans-Fil S.R.L. es un fabricante argentino de maquinaria industrial especializada, fundado en 1987 en Córdoba. Diseña, fabrica y mantiene transportadores de viruta, sistemas de lavado industrial, equipos de filtración y tratamiento de fluidos refrigerantes, y maquinaria de corte láser y plasma. Su planta está en Francisco de Arteaga 2895, Córdoba, Argentina. Atiende a más de 120 clientes industriales en 14 países —Argentina, Brasil, Chile, Perú, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, México, Estados Unidos, República Dominicana, Puerto Rico y España— principalmente de los rubros siderúrgico, automotriz, oil & gas y máquinas-herramienta. Provee servicios complementarios de reparación, retrofitting, mantenimiento programado e ingeniería a medida.',
     faq: [
       {
-        q: '¿Qué es Trans-Fil?',
-        a: 'Trans-Fil S.R.L. es un fabricante argentino de maquinaria industrial fundado en 1987 en Córdoba. Diseña, fabrica y mantiene transportadores de viruta, sistemas de lavado industrial, filtración de fluidos y maquinaria de corte para los sectores siderúrgico, automotriz y de máquinas-herramienta.',
-      },
-      {
-        q: '¿Dónde está ubicada Trans-Fil?',
-        a: 'La planta de Trans-Fil está en Francisco de Arteaga 2895, Córdoba, Argentina (31°26′31″S · 64°15′07″W).',
-      },
-      {
-        q: '¿Desde cuándo opera Trans-Fil?',
-        a: 'Trans-Fil opera desde 1987, con más de 39 años diseñando y fabricando maquinaria industrial en el mismo taller de Córdoba.',
-      },
-      {
-        q: '¿Qué productos fabrica Trans-Fil?',
-        a: 'Trans-Fil fabrica cuatro líneas: (1) Transporte de viruta —en bisagra, raspador, magnético, banda o cadena plástica; (2) Lavado industrial —cabinas pasante, rotativas y de carga manual con filtración integrada y control PLC; (3) Tratamiento de fluidos —filtros de banda, separadores magnéticos, filtración avanzada con centrales presurizadas y recuperación de aceite; (4) Metalúrgica general —corte láser hasta 12,7 mm, corte plasma hasta 25,4 mm, plegado CNC hasta 3 m y producción de piezas en serie.',
-      },
-      {
-        q: '¿A qué países exporta Trans-Fil?',
-        a: 'Trans-Fil exporta a 14 países: Argentina, Brasil, Chile, Perú, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, México, Estados Unidos, República Dominicana, Puerto Rico y España.',
-      },
-      {
-        q: '¿Qué industrias atiende Trans-Fil?',
-        a: 'Trans-Fil atiende principalmente a la industria siderúrgica (Acindar, Aluar, Tenaris, Sidersa), automotriz, oil & gas y línea blanca (Renault, Volkswagen, Iveco, Fiat, Toyota, Brembo, Weatherford) y al sector de máquinas-herramienta (Mepromaes, Comau, Emag, Mori Seiki, Mazak, Doosan).',
-      },
-      {
-        q: '¿Trans-Fil ofrece servicios de corte láser y corte plasma?',
-        a: 'Sí. Trans-Fil presta servicios de corte láser de alta precisión para chapa hasta 12,7 mm (1/2 pulgada) y de corte plasma hasta 25,4 mm (1 pulgada), en acero al carbono, acero inoxidable y aluminio.',
-      },
-      {
-        q: '¿Trans-Fil hace mantenimiento y retrofitting de máquinas existentes?',
-        a: 'Sí. Trans-Fil ofrece reparación y reacondicionamiento de equipos propios y de terceros, retrofitting (modernización de PLC, automatización y eficiencia energética de máquinas existentes), mantenimiento preventivo y predictivo con visitas programadas, e ingeniería a medida desde el relevamiento en planta.',
+        q: '¿Qué fabrica Trans-Fil?',
+        a: 'Centrales de filtración de refrigerante, lavadoras industriales de piezas y transportadores de viruta, diseñados a medida para plantas siderúrgicas, automotrices, de oil & gas y de máquinas-herramienta. También presta servicios de corte láser hasta 12,7 mm, corte plasma hasta 25,4 mm, plegado CNC hasta 3 m y producción de piezas en serie. Trabaja desde 1987 en Córdoba, Argentina.',
       },
       {
         q: '¿Por qué se degrada el refrigerante de mecanizado?',
-        a: 'El refrigerante se degrada por la acumulación de finos metálicos, el aceite atrapado que proviene de guías y husillos, y el crecimiento bacteriano. El aceite atrapado es la causa principal: favorece las bacterias, baja el pH y genera olor. Removerlo y filtrar los finos multiplica la vida del fluido.',
+        a: 'Por la acumulación de finos metálicos, el aceite atrapado que llega de guías y husillos, y el crecimiento bacteriano. El aceite atrapado es la causa principal: favorece las bacterias, baja el pH y genera olor.',
       },
       {
-        q: '¿Cómo se extiende la vida del soluble?',
-        a: 'Con remoción de aceite atrapado (skimmers o separadores coalescentes) y filtración de partículas (filtros de banda y separadores magnéticos). En instalaciones con tratamiento adecuado, la vida del refrigerante suele multiplicarse de 2 a 4 veces, reduciendo el recambio y el costo de disposición de residuos.',
+        q: '¿Cómo se alarga la vida del soluble?',
+        a: 'Retirando el aceite atrapado, con skimmers o separadores coalescentes, y las partículas, con filtros de banda y separadores magnéticos. En instalaciones con tratamiento adecuado, el refrigerante suele durar de 2 a 4 veces más, con menos recambio y menos residuo para disponer.',
       },
       {
         q: '¿Cuándo conviene invertir en filtración de refrigerante?',
-        a: 'Cuando se cambia el soluble con frecuencia, las herramientas duran menos de lo esperado, hay daño en bombas o husillos, o se detiene la máquina para retirar viruta a mano. Un relevamiento en planta cuantifica el costo oculto y el retorno de la inversión.',
+        a: 'Cuando el soluble se cambia con frecuencia, las herramientas duran menos de lo esperado, fallan bombas o husillos, o hay que detener la máquina para sacar viruta a mano. Un relevamiento en planta cuantifica ese costo y el retorno de la inversión.',
       },
       {
-        q: '¿Cómo contactar a Trans-Fil?',
-        a: 'Por email a ventas@transfil.com.ar, por teléfono o WhatsApp al +54 9 3513 82-0321, o en la planta de Francisco de Arteaga 2895, Córdoba, Argentina. La empresa responde consultas técnicas en menos de 24 horas hábiles.',
+        q: '¿Trans-Fil repara y moderniza equipos de otras marcas?',
+        a: 'Sí. Repara y reacondiciona equipos propios y de terceros, moderniza máquinas existentes (PLC, automatización y eficiencia energética) y hace mantenimiento preventivo y predictivo con visitas programadas.',
+      },
+      {
+        q: '¿En qué países trabaja Trans-Fil?',
+        a: 'Tiene clientes en 14 países: Argentina, Brasil, Chile, Perú, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, México, Estados Unidos, República Dominicana, Puerto Rico y España.',
       },
     ],
   },
@@ -518,7 +495,7 @@ export const CONTENT: Record<Lang, Content> = {
     hero: {
       eyebrow: 'Industrial machinery · Córdoba, Argentina · Since 1987',
       titleA: 'Processes', titleB: 'that don\'t', titleC: 'stop.',
-      sub: 'Design, manufacturing and maintenance of specialized industrial machinery for the metalworking industry.',
+      sub: 'We build coolant filtration systems, parts washers and chip conveyors for the metalworking industry.',
       ctaPrimary: 'Get in touch', ctaSecondary: 'Explore technologies',
       stat1: { v: '39', l: 'Years of operation' },
       stat2: { v: '120+', l: 'Industrial clients' },
@@ -754,8 +731,8 @@ export const CONTENT: Record<Lang, Content> = {
     backToTop: 'Back to top',
     ui: {
       skipToContent: 'Skip to content',
-      aboutHeading: 'About Trans-Fil',
       faqHeading: 'Frequently asked questions',
+      faqEyebrow: 'Questions',
       symptom: 'Symptom',
       solution: 'Solution',
       benefit: 'Benefit',
@@ -770,52 +747,28 @@ export const CONTENT: Record<Lang, Content> = {
     about: 'Trans-Fil S.R.L. is an Argentine manufacturer of specialized industrial machinery, founded in 1987 in Córdoba. It designs, builds and maintains chip conveyors, industrial washing systems, coolant filtration and fluid treatment equipment, and laser and plasma cutting machinery. Its plant is located at Francisco de Arteaga 2895, Córdoba, Argentina. Trans-Fil serves over 120 industrial customers across 14 countries —Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, Mexico, United States, Dominican Republic, Puerto Rico and Spain— primarily in the steel, automotive, oil & gas and machine-tool sectors. The company also provides repairs, retrofitting, scheduled maintenance and custom engineering services.',
     faq: [
       {
-        q: 'What is Trans-Fil?',
-        a: 'Trans-Fil S.R.L. is an Argentine manufacturer of industrial machinery founded in 1987 in Córdoba. It designs, builds and maintains chip conveyors, industrial washing, fluid filtration and cutting machinery for the steel, automotive and machine-tool industries.',
-      },
-      {
-        q: 'Where is Trans-Fil located?',
-        a: 'The Trans-Fil plant is at Francisco de Arteaga 2895, Córdoba, Argentina (31°26′31″S · 64°15′07″W).',
-      },
-      {
-        q: 'How long has Trans-Fil been operating?',
-        a: 'Trans-Fil has been operating since 1987 — over 39 years designing and building industrial machinery from its plant in Córdoba.',
-      },
-      {
-        q: 'What products does Trans-Fil manufacture?',
-        a: 'Trans-Fil makes four product lines: (1) Chip transport — hinge, scraper, magnetic, belt or plastic-chain conveyors; (2) Industrial washing — pass-through, rotary and single-cabin washers with built-in filtration and PLC control; (3) Fluid treatment — belt filters, magnetic separators, pressurized advanced filtration and oil-recovery skimmers; (4) General metalwork — laser cutting up to 12.7 mm, plasma cutting up to 25.4 mm, CNC bending up to 3 m, and serial parts production.',
-      },
-      {
-        q: 'What countries does Trans-Fil serve?',
-        a: 'Trans-Fil exports to 14 countries: Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, Mexico, United States, Dominican Republic, Puerto Rico and Spain.',
-      },
-      {
-        q: 'What industries does Trans-Fil serve?',
-        a: 'Trans-Fil serves the steel industry (Acindar, Aluar, Tenaris, Sidersa), the automotive, oil & gas and appliance sectors (Renault, Volkswagen, Iveco, Fiat, Toyota, Brembo, Weatherford), and the machine-tool sector (Mepromaes, Comau, Emag, Mori Seiki, Mazak, Doosan).',
-      },
-      {
-        q: 'Does Trans-Fil offer laser and plasma cutting services?',
-        a: 'Yes. Trans-Fil offers high-precision laser cutting for sheet metal up to 12.7 mm (1/2 inch) and plasma cutting up to 25.4 mm (1 inch), in carbon steel, stainless steel and aluminum.',
-      },
-      {
-        q: 'Does Trans-Fil do maintenance and retrofitting of existing machines?',
-        a: 'Yes. Trans-Fil offers repairs and refurbishment of its own and third-party equipment, retrofitting (PLC modernization, automation and energy-efficiency upgrades on existing machines), preventive and predictive maintenance with scheduled plant visits, and custom engineering from on-site assessment.',
+        q: 'What does Trans-Fil manufacture?',
+        a: 'Coolant filtration systems, industrial parts washers and chip conveyors, custom-engineered for steel, automotive, oil & gas and machine-tool plants. It also provides laser cutting up to 12.7 mm (1/2 inch), plasma cutting up to 25.4 mm (1 inch), CNC bending up to 3 m and serial parts production. It has worked from Córdoba, Argentina, since 1987.',
       },
       {
         q: 'Why does machining coolant degrade?',
-        a: 'Coolant degrades from a build-up of metal fines, tramp oil from ways and spindles, and bacterial growth. Tramp oil is the main driver: it feeds the bacteria, lowers pH and generates odor. Removing it and filtering the fines multiplies fluid life.',
+        a: 'Because of metal fines, tramp oil coming from ways and spindles, and bacterial growth. Tramp oil is the main cause: it feeds bacteria, lowers the pH and creates odor.',
       },
       {
         q: 'How is coolant life extended?',
-        a: 'By removing tramp oil (skimmers or coalescing separators) and filtering particles (belt filters and magnetic separators). In installations with proper treatment, coolant life is typically multiplied 2 to 4 times, cutting replacement frequency and waste-disposal cost.',
+        a: 'By removing tramp oil, with skimmers or coalescing separators, and particles, with belt filters and magnetic separators. In installations with proper treatment, coolant typically lasts 2 to 4 times longer, with fewer changes and less waste to dispose of.',
       },
       {
         q: 'When is it worth investing in coolant filtration?',
-        a: 'When the coolant is changed often, tooling lasts less than expected, there is pump or spindle damage, or the machine is stopped to remove chips by hand. An on-site assessment quantifies the hidden cost and the return on investment.',
+        a: 'When coolant is changed often, tools wear out sooner than expected, pumps or spindles fail, or the machine has to stop to clear chips by hand. A plant survey quantifies that cost and the return on the investment.',
       },
       {
-        q: 'How can I contact Trans-Fil?',
-        a: 'Email ventas@transfil.com.ar, phone or WhatsApp +54 9 3513 82-0321, or visit the plant at Francisco de Arteaga 2895, Córdoba, Argentina. The company replies to technical inquiries within 24 business hours.',
+        q: 'Does Trans-Fil repair and upgrade equipment from other brands?',
+        a: 'Yes. It repairs and refurbishes its own and third-party equipment, upgrades existing machines (PLC, automation and energy efficiency) and provides preventive and predictive maintenance with scheduled visits.',
+      },
+      {
+        q: 'Which countries does Trans-Fil serve?',
+        a: 'It has clients in 14 countries: Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, Mexico, the United States, the Dominican Republic, Puerto Rico and Spain.',
       },
     ],
   },
@@ -835,7 +788,7 @@ export const CONTENT: Record<Lang, Content> = {
     hero: {
       eyebrow: 'Máquinas industriais · Córdoba, Argentina · Desde 1987',
       titleA: 'Processos', titleB: 'que não', titleC: 'param.',
-      sub: 'Projeto, fabricação e manutenção de máquinas industriais especializadas para a indústria metalmecânica.',
+      sub: 'Fabricamos centrais de filtragem, lavadoras de peças e transportadores de cavaco para a indústria metalmecânica.',
       ctaPrimary: 'Fale conosco', ctaSecondary: 'Ver tecnologias',
       stat1: { v: '39', l: 'Anos de operação' },
       stat2: { v: '120+', l: 'Clientes industriais' },
@@ -1071,8 +1024,8 @@ export const CONTENT: Record<Lang, Content> = {
     backToTop: 'Voltar ao topo',
     ui: {
       skipToContent: 'Ir para o conteúdo',
-      aboutHeading: 'Sobre a Trans-Fil',
       faqHeading: 'Perguntas frequentes',
+      faqEyebrow: 'Dúvidas',
       symptom: 'Sintoma',
       solution: 'Solução',
       benefit: 'Benefício',
@@ -1087,52 +1040,28 @@ export const CONTENT: Record<Lang, Content> = {
     about: 'A Trans-Fil S.R.L. é uma fabricante argentina de máquinas industriais especializadas, fundada em 1987 em Córdoba. Projeta, fabrica e mantém transportadores de cavaco, sistemas de lavagem industrial, equipamentos de filtragem e tratamento de fluidos de corte, e máquinas de corte a laser e plasma. Sua planta fica em Francisco de Arteaga 2895, Córdoba, Argentina. Atende mais de 120 clientes industriais em 14 países —Argentina, Brasil, Chile, Peru, Bolívia, Paraguai, Uruguai, Colômbia, Equador, México, Estados Unidos, República Dominicana, Porto Rico e Espanha— principalmente dos setores siderúrgico, automotivo, óleo e gás e de máquinas-ferramenta. Presta ainda serviços complementares de reparo, retrofit, manutenção programada e engenharia sob medida.',
     faq: [
       {
-        q: 'O que é a Trans-Fil?',
-        a: 'A Trans-Fil S.R.L. é uma fabricante argentina de máquinas industriais fundada em 1987 em Córdoba. Projeta, fabrica e mantém transportadores de cavaco, sistemas de lavagem industrial, filtragem de fluidos e máquinas de corte para os setores siderúrgico, automotivo e de máquinas-ferramenta.',
-      },
-      {
-        q: 'Onde fica a Trans-Fil?',
-        a: 'A planta da Trans-Fil fica em Francisco de Arteaga 2895, Córdoba, Argentina (31°26′31″S · 64°15′07″W).',
-      },
-      {
-        q: 'Desde quando a Trans-Fil opera?',
-        a: 'A Trans-Fil opera desde 1987, com mais de 39 anos projetando e fabricando máquinas industriais na mesma oficina de Córdoba.',
-      },
-      {
-        q: 'Que produtos a Trans-Fil fabrica?',
-        a: 'A Trans-Fil fabrica quatro linhas: (1) Transporte de cavaco —esteira articulada, raspador, magnético, correia ou corrente plástica; (2) Lavagem industrial —cabines de passagem contínua, rotativas e de carga manual, com filtragem integrada e controle CLP; (3) Tratamento de fluidos —filtros de esteira, separadores magnéticos, filtragem avançada com centrais pressurizadas e recuperação de óleo; (4) Metalurgia geral —corte a laser até 12,7 mm, corte plasma até 25,4 mm, dobra CNC até 3 m e produção de peças em série.',
-      },
-      {
-        q: 'Para quais países a Trans-Fil exporta?',
-        a: 'A Trans-Fil exporta para 14 países: Argentina, Brasil, Chile, Peru, Bolívia, Paraguai, Uruguai, Colômbia, Equador, México, Estados Unidos, República Dominicana, Porto Rico e Espanha.',
-      },
-      {
-        q: 'Que setores a Trans-Fil atende?',
-        a: 'A Trans-Fil atende principalmente a indústria siderúrgica (Acindar, Aluar, Tenaris, Sidersa), os setores automotivo, óleo e gás e linha branca (Renault, Volkswagen, Iveco, Fiat, Toyota, Brembo, Weatherford) e o setor de máquinas-ferramenta (Mepromaes, Comau, Emag, Mori Seiki, Mazak, Doosan).',
-      },
-      {
-        q: 'A Trans-Fil presta serviços de corte a laser e corte plasma?',
-        a: 'Sim. A Trans-Fil presta serviços de corte a laser de alta precisão para chapas de até 12,7 mm (1/2 polegada) e de corte plasma até 25,4 mm (1 polegada), em aço-carbono, aço inoxidável e alumínio.',
-      },
-      {
-        q: 'A Trans-Fil faz manutenção e retrofit de máquinas existentes?',
-        a: 'Sim. A Trans-Fil oferece reparo e recondicionamento de equipamentos próprios e de terceiros, retrofit (modernização de CLP, automação e eficiência energética de máquinas existentes), manutenção preventiva e preditiva com visitas programadas, e engenharia sob medida a partir do levantamento em planta.',
+        q: 'O que a Trans-Fil fabrica?',
+        a: 'Centrais de filtragem de fluido de corte, lavadoras industriais de peças e transportadores de cavaco, projetados sob medida para plantas siderúrgicas, automotivas, de óleo e gás e de máquinas-ferramenta. Também presta serviços de corte a laser até 12,7 mm, corte plasma até 25,4 mm, dobra CNC até 3 m e produção de peças em série. Trabalha desde 1987 em Córdoba, Argentina.',
       },
       {
         q: 'Por que o fluido de corte se degrada?',
-        a: 'O fluido de corte se degrada pelo acúmulo de finos metálicos, pelo óleo tramp que vem de barramentos e eixos-árvore, e pelo crescimento bacteriano. O óleo tramp é a causa principal: alimenta as bactérias, baixa o pH e gera odor. Removê-lo e filtrar os finos multiplica a vida do fluido.',
+        a: 'Pelo acúmulo de finos metálicos, pelo óleo tramp que vem de guias e eixos-árvore e pelo crescimento bacteriano. O óleo tramp é a causa principal: favorece as bactérias, baixa o pH e gera odor.',
       },
       {
         q: 'Como se prolonga a vida do solúvel?',
-        a: 'Com remoção de óleo tramp (skimmers ou separadores coalescentes) e filtragem de partículas (filtros de esteira e separadores magnéticos). Em instalações com tratamento adequado, a vida do fluido costuma se multiplicar de 2 a 4 vezes, reduzindo a troca e o custo de destinação de resíduos.',
+        a: 'Retirando o óleo tramp, com skimmers ou separadores coalescentes, e as partículas, com filtros de esteira e separadores magnéticos. Em instalações com tratamento adequado, o fluido costuma durar de 2 a 4 vezes mais, com menos trocas e menos resíduo para descartar.',
       },
       {
         q: 'Quando vale a pena investir em filtragem de fluido de corte?',
-        a: 'Quando o solúvel é trocado com frequência, as ferramentas duram menos do que o esperado, há dano em bombas ou eixos-árvore, ou a máquina é parada para retirar cavaco na mão. Um levantamento em planta quantifica o custo oculto e o retorno do investimento.',
+        a: 'Quando o solúvel é trocado com frequência, as ferramentas duram menos do que o esperado, bombas ou eixos-árvore falham, ou é preciso parar a máquina para retirar cavaco à mão. Um levantamento em planta quantifica esse custo e o retorno do investimento.',
       },
       {
-        q: 'Como entrar em contato com a Trans-Fil?',
-        a: 'Por e-mail em ventas@transfil.com.ar, por telefone ou WhatsApp no +54 9 3513 82-0321, ou na planta de Francisco de Arteaga 2895, Córdoba, Argentina. A empresa responde consultas técnicas em menos de 24 horas úteis.',
+        q: 'A Trans-Fil repara e moderniza equipamentos de outras marcas?',
+        a: 'Sim. Repara e recondiciona equipamentos próprios e de terceiros, moderniza máquinas existentes (CLP, automação e eficiência energética) e faz manutenção preventiva e preditiva com visitas programadas.',
+      },
+      {
+        q: 'Em quais países a Trans-Fil trabalha?',
+        a: 'Tem clientes em 14 países: Argentina, Brasil, Chile, Peru, Bolívia, Paraguai, Uruguai, Colômbia, Equador, México, Estados Unidos, República Dominicana, Porto Rico e Espanha.',
       },
     ],
   },

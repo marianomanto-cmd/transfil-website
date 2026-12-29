@@ -1,0 +1,75 @@
+---
+// Preguntas frecuentes a la vista: el inicio y las landings usan esta misma
+// sección. Son <details>: abren sin JS y Base.astro mide cada apertura. El
+// FAQPage de los datos estructurados sale de las mismas preguntas (Base).
+interface Props {
+  eyebrow: string;
+  title: string;
+  items: { q: string; a: string }[];
+  num?: string;
+}
+const { eyebrow, title, items, num } = Astro.props;
+---
+<section id="faq" class="tf-section">
+  <header class="tf-section-head" data-num={num}>
+    <div class="tf-eyebrow">{eyebrow}</div>
+    <h2 class="tf-h2">{title}</h2>
+  </header>
+  <div class="tf-lp-faq">
+    {items.map((f) => (
+      <details class="tf-lp-faq-item">
+        <summary>
+          <span>{f.q}</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* ── 06 FAQ ──────────────────────────────────────────────────── */
+  .tf-lp-faq {
+    max-width: 860px;
+    border-top: 1px solid var(--line);
+  }
+  .tf-lp-faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+  .tf-lp-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
+    font-size: clamp(17px, 1.3vw, 19px);
+    touch-action: manipulation;
+  }
+  .tf-lp-faq-item summary::-webkit-details-marker { display: none; }
+  .tf-lp-faq-item summary:hover { color: var(--accent); }
+  .tf-lp-faq-item summary svg {
+    flex: none;
+    color: var(--fg-3);
+    transition: transform 0.2s;
+  }
+  .tf-lp-faq-item[open] summary svg { transform: rotate(180deg); }
+  .tf-lp-faq-item p {
+    margin: 0;
+    padding: 0 40px 24px 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--fg-2);
+    max-width: 70ch;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tf-lp-faq-item summary svg { transition: none; }
+  }
+</style>

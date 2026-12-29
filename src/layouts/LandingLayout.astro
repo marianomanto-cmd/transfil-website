@@ -8,7 +8,7 @@
 // arranges it. To add /lavado, /transporte or /hornos, add the dict entry
 // and three thin pages — no changes here.
 import Base from './Base.astro';
-import { TF_CLIENTS, type Content, type Lang } from '../i18n/content';
+import { TF_CLIENTS, TUBE_CLIENTS, type Content, type Lang } from '../i18n/content';
 import type { LandingContent } from '../i18n/landings';
 import { SITE, pathFor, urlFor } from '../i18n/routes';
 import { Header } from '../components/Header';
@@ -16,6 +16,7 @@ import { ContactSection } from '../components/ContactSection';
 import Footer from '../components/Footer.astro';
 import CentralTour from '../components/CentralTour.astro';
 import PlantDiagram from '../components/PlantDiagram.astro';
+import FaqSection from '../components/FaqSection.astro';
 import { WhatsAppFAB } from '../components/WhatsAppFAB';
 import { BackToTop } from '../components/BackToTop';
 import { srcSet } from '../lib/img';
@@ -32,7 +33,11 @@ const canonical = urlFor(l.page, lang);
 const waHref = `https://wa.me/5493513820321?text=${encodeURIComponent(l.whatsapp)}`;
 
 // Names already published on the home — no invented references, no logos.
-const proofNames = [...TF_CLIENTS.steel, ...TF_CLIENTS.auto.slice(0, 6)];
+// En conformado, los de tubos (los del catálogo de filtración) y los de acero.
+const proofNames =
+  l.page === 'conformado'
+    ? [...TUBE_CLIENTS, ...TF_CLIENTS.steel]
+    : [...TF_CLIENTS.steel, ...TF_CLIENTS.auto.slice(0, 6)];
 
 // Foto con la que se comparte cada landing: la de su propio equipo.
 const SHARE: Record<LandingContent['page'], { src: string; width: number; height: number }> = {
@@ -276,6 +281,29 @@ const navItems = [
         ))}
       </div>
 
+      {l.models && (
+        <div class="tf-lp-models">
+          <h3 class="tf-lp-stage-title">{l.models.title}</h3>
+          <table>
+            <thead>
+              <tr>{l.models.head.map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {l.models.rows.map(([model, ...cells]) => (
+                <tr>
+                  <th scope="row">{model}</th>
+                  {cells.map((c) => <td>{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            {l.models.note}{' '}
+            <a href={l.models.catalog.href} target="_blank" rel="noopener" data-cta="catalogo_filtracion">{l.models.catalog.label}</a>
+          </p>
+        </div>
+      )}
+
       {l.machineDiagram && <PlantDiagram copy={l.machineDiagram} />}
     </section>
 
@@ -325,25 +353,7 @@ const navItems = [
     />
 
     <!-- ── 06 FAQ (its own FAQPage schema, built in Base) ────────── -->
-    <section id="faq" class="tf-section">
-      <header class="tf-section-head" data-num="06">
-        <div class="tf-eyebrow">{l.faq.eyebrow}</div>
-        <h2 class="tf-h2">{l.faq.title}</h2>
-      </header>
-      <div class="tf-lp-faq">
-        {l.faq.items.map((f) => (
-          <details class="tf-lp-faq-item">
-            <summary>
-              <span>{f.q}</span>
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </section>
+    <FaqSection eyebrow={l.faq.eyebrow} title={l.faq.title} items={l.faq.items} num="06" />
 
     <!-- ── Closing line ──────────────────────────────────────────── -->
     <section class="tf-lp-closing">
@@ -613,6 +623,37 @@ const navItems = [
     color: var(--fg-2);
   }
 
+  /* ── Modelos ─────────────────────────────────────────────────── */
+  .tf-lp-models {
+    max-width: 860px;
+    margin-bottom: clamp(48px, 6vw, 80px);
+  }
+  .tf-lp-models table {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tf-lp-models th,
+  .tf-lp-models td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--line-strong);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+    color: var(--fg-2);
+  }
+  .tf-lp-models thead th { font-size: 15px; color: var(--fg-3); }
+  .tf-lp-models tbody th { font-weight: 600; color: var(--fg); white-space: nowrap; }
+  .tf-lp-models p {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg-2);
+  }
+  .tf-lp-models a { color: var(--accent); text-underline-offset: 3px; }
+
   /* ── 03 Why here ─────────────────────────────────────────────── */
   .tf-lp-why {
     list-style: none;
@@ -658,48 +699,6 @@ const navItems = [
     border: 1px solid var(--line);
     color: var(--fg-2);
     font-size: 15px;
-  }
-
-  /* ── 06 FAQ ──────────────────────────────────────────────────── */
-  .tf-lp-faq {
-    max-width: 860px;
-    border-top: 1px solid var(--line);
-  }
-  .tf-lp-faq-item {
-    border-bottom: 1px solid var(--line);
-  }
-  .tf-lp-faq-item summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 20px 0;
-    cursor: pointer;
-    list-style: none;
-    font-family: var(--font-display);
-    font-stretch: var(--display-stretch);
-    font-weight: 600;
-    font-size: clamp(17px, 1.3vw, 19px);
-    touch-action: manipulation;
-  }
-  .tf-lp-faq-item summary::-webkit-details-marker { display: none; }
-  .tf-lp-faq-item summary:hover { color: var(--accent); }
-  .tf-lp-faq-item summary svg {
-    flex: none;
-    color: var(--fg-3);
-    transition: transform 0.2s;
-  }
-  .tf-lp-faq-item[open] summary svg { transform: rotate(180deg); }
-  .tf-lp-faq-item p {
-    margin: 0;
-    padding: 0 40px 24px 0;
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--fg-2);
-    max-width: 70ch;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tf-lp-faq-item summary svg { transition: none; }
   }
 
   /* ── Closing ─────────────────────────────────────────────────── */

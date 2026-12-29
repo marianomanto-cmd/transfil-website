@@ -543,7 +543,7 @@ export function ContactSection({
           <div className="tf-contact-block">
             <div className="tf-contact-h">{c.addressLabel}</div>
             <p className="tf-contact-addr">{c.addr}</p>
-            <p className="tf-contact-coord">31°24′17″S, 64°11′31″W</p>
+            <p className="tf-contact-coord">31°26′31″S, 64°15′07″W</p>
           </div>
           <div className="tf-contact-map">
             <iframe
