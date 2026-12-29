@@ -3309,7 +3309,7 @@ p { text-wrap: pretty; }
 /* ── Tab — small description row below tabs ──────────────────── */
 .tf-industries-meta {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: baseline;
   margin-bottom: 16px;
   flex-wrap: wrap;
