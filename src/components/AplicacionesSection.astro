@@ -706,23 +706,18 @@ const DEMO_HITS = [1, 4];
   .tf-app-link:hover svg { transform: translateX(3px); }
 
   /* ── Responsive ──────────────────────────────────────────────────── */
-  /* Wide desktop only: the diagram takes its own column beside the text,
-     wide enough for the 3D clip to be read. Below this the card is too
-     narrow to split without squeezing the paragraphs, so the diagram
-     becomes a full-width viewport instead. */
+  /* Wide desktop only: the diagram takes its own column beside the text.
+     Below this the card is too narrow to split without squeezing the
+     paragraphs, so the diagram becomes a full-width viewport instead. */
   @media (min-width: 1360px) {
     .tf-app-body {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
+      grid-template-columns: minmax(0, 1fr) 172px;
       grid-template-areas: "text fig";
       column-gap: 22px;
       align-items: start;
     }
     .tf-app-figure { grid-area: fig; }
     .tf-app-collapse { grid-area: text; }
-  }
-  /* With more room the clip is already big enough: give the text the rest. */
-  @media (min-width: 1600px) {
-    .tf-app-body { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); }
   }
 
   @media (max-width: 1080px) {

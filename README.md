@@ -75,9 +75,8 @@ src/
     Hero.tsx                  workshop video bg + display headline + stats
     TechSection.tsx           bento grid of 4 tech groups × 4 bullets
     AplicacionesSection.astro diagnostic panel + A01–A04 cards + metrics + CTA
-    FlowDiagram.astro         dirty fluid → filtration station → stable flow (three rendered loops)
-    MachineDiagram.astro      the A01–A04 process loop of each application card
-    LoopClip.astro            short silent loop + still first frame, loaded only near the viewport
+    FlowDiagram.astro         dirty fluid → filtration cassette → stable flow
+    MachineDiagram.astro      the four A01–A04 process microdiagrams
     CentralTour.astro         rendered video walkthrough of the filtration station, by chapter
     PlantDiagram.astro        machine diagram of the whole plant: rendered layers + live labels
     ProcessSection.astro      5 step cards over darkened workshop bg
@@ -199,19 +198,17 @@ State (active tech / selected bullet per tech) is managed in React and persists 
 
 0. **Kicker rail** — `FILTRACIÓN · RECUPERACIÓN · VIDA ÚTIL` under the section head (from `applications.kicker`, localized).
 1. **Diagnostic panel** — instrument housing (blueprint grid, corner ticks, localized blue glow) around the 6 symptoms as indexed rows `01`–`06` in a 2-col grid (1-col on mobile). On entry a blue scan sweeps the panel once, the divider draws, the rows stagger in, and the two demonstration rows light up: accent bar, lit bed, filled box and a tick that draws itself. The `UMBRAL` readout is a bordered block with a six-segment gauge (two lit) next to `02 / 06`. That count is the threshold the closing line states ("two or more"), *not* a claim about the reader's plant — the framing, the label and the gauge are all deliberate about that.
-2. **Flow figure** (`FlowDiagram.astro`) — three rendered loops side by side (stacked below 900px). `01` and `03` are the same stretch of pipe seen up close, first loaded with chips, fines and oil, then clear and steady. `02` is a cutaway station with its three stages: magnetic drum (ferrous fines), band filter (solids, dumped into the cart) and skimmer disc (oil).
-3. **Four application cards** (`A01–A04`) in a 2×2 grid — each carries `SÍNTOMA`, `SOLUCIÓN`, `BENEFICIO` and its own process loop (`MachineDiagram.astro`: rolls + tube, lathe + chips, wheel + coolant, tunnel + spray). All four read the same way: the machine that dirties the fluid on top, what holds the dirt back in the middle (taken from that card's `SOLUCIÓN`), the clean tank and the blue return pipe below. Brown is dirty fluid and solids, blue is clean fluid. The `BENEFICIO` block gets a left accent border, a deep blue bed and one light sweep on entry. A card with a `link` in `content.ts` also renders a "Ver solución" button, in all three locales.
-
-   The loops are 3 s, 24 fps, silent, without text, so one file serves the three languages. `LoopClip.astro` shows the first frame as a lazy image and requests the video only when the figure is about to enter the viewport. **Source:** `tools/process-loops/` (Blender through the `bpy` Python package); see its README to re-render.
+2. **Flow figure** (`FlowDiagram.astro`) — contaminated fluid (blue + industrial brown, scattered heights) → an isometric filtration cassette → recovered fluid (blue only, collapsed onto the centreline). Inside the cassette blue passes through three stages while brown is caught at the plates and settles into the bed. Pure HTML/CSS/SVG: no WebGL, no canvas, no per-particle JS. Each rail particle is a full-width track element whose single `translateX(100%)` keyframe resolves against the rail width, with a negative `animation-delay` that spreads the particles at t=0 *and* doubles as the static position under reduced motion.
+3. **Four application cards** (`A01–A04`) in a 2×2 grid — each carries `SÍNTOMA`, `SOLUCIÓN`, `BENEFICIO` and its own process microdiagram (`MachineDiagram.astro`: rolls + tube, lathe + chips, wheel + coolant, tunnel + spray). The four share one visual language (graphite structure, grey technical lines, blue for flow, brown for contamination, same viewBox / stroke weights / blueprint grid). The `BENEFICIO` block gets a left accent border, a deep blue bed and one light sweep on entry. A card with a `link` in `content.ts` (today only `A01` → `/conformado`) also renders a "Ver solución" button, in all three locales.
 4. **Custom-design editorial block** — branded TRANS-FIL conveyor photo as a heavily-shadowed backdrop on the right 65%; on mobile it covers the whole block at lower opacity behind a near-solid overlay.
 5. **Metrics strip** — 5 numeric callouts with an italic caveat.
 6. **Closing CTA banner** — single primary button pointing at `#contact`.
 
-**Layout rule for the diagrams:** the process loop always gets its own grid cell — its own column (about half the card) beside the text at ≥1360px, its own full-width row directly under the title below that. It is never absolutely positioned over the copy, at any width.
+**Layout rule for the diagrams:** the microdiagram always gets its own grid cell — its own column beside the text at ≥1360px, its own full-width row directly under the title below that. It is never absolutely positioned over the copy, at any width.
 
 **Motion orchestration:** one inline `<script>` on `astro:page-load`, no framework, no animation library.
-- `is-active` fires the one-shot entry sequences (panel scan, flow figure, per-card cascade `rule → code → title → symptom → solution → benefit`). Added once per block, never removed.
-- `is-idle` pauses the flow figure's arrows while it is off screen, and `LoopClip` pauses each video; scrolled away, the section runs zero animations.
+- `is-active` fires the one-shot entry sequences (panel scan, flow assembly, per-card cascade `rule → code → title → symptom → solution → benefit`). Added once per block, never removed.
+- `is-idle` pauses **every** mechanical loop while a figure is off screen; scrolled away, the section runs zero animations.
 - The cursor light over the card grid (`--mx` / `--my` on `.tf-apps-grid`, rAF-throttled `pointermove`) only binds on fine pointers when the visitor hasn't asked for reduced motion.
 - The safety net that reveals a block whose observer never reported is deliberately limited to what is already on screen — revealing the whole section on a timer would burn every entry sequence before the visitor scrolled down to it.
 
@@ -292,7 +289,7 @@ The form is accessibility-correct: `role=alert` on field errors, `aria-required`
 - **Counter SSR**: `useCountUp` renders the final value in HTML; client rewinds + animates on intersect. JS-off readers don't see "0 años de operación". Patterns like `24/7` short-circuit so the literal text renders.
 - **View Transitions**: `<ClientRouter />` keeps the document alive across ES ↔ EN swaps.
 - **Applications CSS is component-scoped**: the section's ~600 lines live in `AplicacionesSection.astro` / `FlowDiagram.astro` / `MachineDiagram.astro` rather than `global.css`, so the campaign landings — which never render it — stop downloading them (`global.css` −4 KB, and the landing bundle no longer carries the flow/diagram rules at all).
-- **Nothing animates off-screen**: the seven process loops of the applications section are requested when they are about to enter the viewport (never with Save-Data on) and paused when they leave it.
+- **Nothing animates off-screen**: an IntersectionObserver puts `is-idle` on the flow figure and each machine diagram when it leaves the viewport, which pauses every loop. Measured: 97 running animations with the section in view, 0 once it scrolls away. The pause rules need `!important` because the entry rules re-declare the `animation` shorthand, which resets `animation-play-state`.
 - **Assets re-encoded** (see commits `eda68b8`, `5cb3ba0`, `a2f682a`):
   - **Videos** — total cut from 12 MB → 4.6 MB. `t02-magnetic-separator` trimmed 18s → 10s loop at CRF 31 (2.9 MB → 1.4 MB); `t04-laser-cutting` / `t04-plasma-cutting` downscaled to 540p + 25 fps + CRF 33 (744/625 KB → 375/311 KB); hero-desktop downscaled 1080p → 720p (2.7 MB → 1.2 MB). All videos run `-c:v libx264 -preset slower -an -movflags +faststart`.
   - **Images** — 18 largest webp files re-encoded at `cwebp -q 78 -m 6`; total -19% on those, no perceptible loss after the heavy shadowing/darkening overlays the site applies.
@@ -319,7 +316,7 @@ The form is accessibility-correct: `role=alert` on field errors, `aria-required`
   - the home hero never loads its video (the poster stands in),
   - the machine diagram drops its moving flow; the arrowheads still give the direction,
   - the 3D filtration station stops its flow and its rotating parts, and the camera snaps to each stage instead of flying there; the cutaway, the focus frame and the arrowheads carry what the motion carried,
-  - the whole applications section holds its final frame: no scan, no cursor light, and the process loops never load their video — the still first frame already shows dirty → retained → clean.
+  - the whole applications section holds its final frame: no scan, no rotations, no particle loops, no cursor light. The flow figure swaps its moving particles for a parked set (`.tf-fl-still`) so the dirty → filtered → clean story still reads as a static drawing. Verified at 0 running animations.
 - `font-variant-numeric: tabular-nums + slashed-zero` on stats, years, codes, coords.
 - `data-active` scroll-spy on nav links via `IntersectionObserver` (includes the new `#applications` id).
 - **Header burger**: 44×44, `type="button"`, `aria-expanded`, `aria-controls` wired to `id="tf-mobile-nav"`. The mobile drawer itself is a focus-trapped `role="dialog"` / `aria-modal="true"` region — Escape closes and returns focus to the burger; body scroll is locked while open.
