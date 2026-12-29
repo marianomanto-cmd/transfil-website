@@ -286,7 +286,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Dimensionado a medida', d: 'La central se dimensiona sobre la pileta, el caudal y el espacio disponible de cada instalación.' },
           { t: 'Integración con el proceso', d: 'La misma ingeniería que provee transporte de viruta y lavado de piezas: un único interlocutor técnico.' },
           { t: 'Continuidad de servicio', d: 'Equipos instalados en la década del 90 continúan en operación, con soporte y repuestos vigentes.' },
-          { t: '36 años · 14 países', d: 'Desde 1989 en el mismo taller, con más de 120 clientes industriales en 14 países.' },
+          { t: '39 años · 14 países', d: 'Desde 1987 en el mismo taller, con más de 120 clientes industriales en 14 países.' },
         ],
       },
       proof: {
@@ -368,7 +368,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       hero: {
         eyebrow: '[ Process filtration · Tube forming · ERW / HFW / Roll forming / Drawing ]',
         h1: 'Contaminated fluid shortens tooling life and drives up scrap.',
-        sub: 'Centralized filtration for tube-forming lines: magnetic separation, solids filtration and tramp-oil recovery. Engineered and manufactured in-house by Trans-Fil since 1989. A plant survey precedes every technical proposal.',
+        sub: 'Centralized filtration for tube-forming lines: magnetic separation, solids filtration and tramp-oil recovery. Engineered and manufactured in-house by Trans-Fil since 1987. A plant survey precedes every technical proposal.',
         ctaPrimary: 'Request a plant survey',
         ctaSecondary: 'WhatsApp',
         media: HERO_MEDIA,
@@ -474,7 +474,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Sized to the installation', d: 'The station is sized around the existing tank, the flow rate and the floor space available at each site.' },
           { t: 'On-site commissioning', d: 'Trans-Fil technicians travel to your plant for installation and commissioning. After start-up, the same engineering team supports you remotely.' },
           { t: 'Integration with the process', d: 'The same engineering team that supplies chip conveying and parts washing: a single technical point of contact.' },
-          { t: '36 years · 14 countries', d: 'Since 1989, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
+          { t: '39 years · 14 countries', d: 'Since 1987, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
         ],
       },
       proof: {
@@ -670,7 +670,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Dimensionamento sob medida', d: 'A central é dimensionada sobre o tanque, a vazão e o espaço disponível de cada instalação.' },
           { t: 'Integração com o processo', d: 'A mesma engenharia que fornece transporte de cavaco e lavagem de peças: um único interlocutor técnico.' },
           { t: 'Continuidade de serviço', d: 'Equipamentos instalados na década de 1990 seguem em operação, com suporte e peças de reposição vigentes.' },
-          { t: '36 anos · 14 países', d: 'Desde 1989 na mesma oficina, com mais de 120 clientes industriais em 14 países.' },
+          { t: '39 anos · 14 países', d: 'Desde 1987 na mesma oficina, com mais de 120 clientes industriais em 14 países.' },
         ],
       },
       proof: {
@@ -816,7 +816,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Sobre la máquina existente', d: 'Altura de descarga, bandeja y tanque se relevan en planta, y cada equipo se valida con diseño 3D antes de fabricarlo.' },
           { t: 'Fabricación propia', d: 'Ingeniería, corte, plegado, montaje y tablero en nuestra planta de Córdoba: una sola empresa responde por el sistema completo.' },
           { t: 'Para operar 24/7', d: 'Construcción robusta para operación continua, con repuestos y asistencia técnica. Equipos instalados en los años 90 siguen en marcha.' },
-          { t: '36 años · 14 países', d: 'Desde 1989, con más de 120 clientes industriales en 14 países, en automotriz, máquinas-herramienta y siderurgia.' },
+          { t: '39 años · 14 países', d: 'Desde 1987, con más de 120 clientes industriales en 14 países, en automotriz, máquinas-herramienta y siderurgia.' },
         ],
       },
       proof: {
@@ -897,7 +897,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       hero: {
         eyebrow: '[ CNC machining · Lathes · Machining centers · Grinding ]',
         h1: 'Chip buildup and dirty coolant stop the machine and wear out the tooling.',
-        sub: 'Chip conveyors and coolant filtration for CNC lathes and machining centers, engineered as one system: chips leave the machine and coolant comes back clean. Designed and built in-house by Trans-Fil since 1989. A plant survey precedes every technical proposal.',
+        sub: 'Chip conveyors and coolant filtration for CNC lathes and machining centers, engineered as one system: chips leave the machine and coolant comes back clean. Designed and built in-house by Trans-Fil since 1987. A plant survey precedes every technical proposal.',
         ctaPrimary: 'Request a plant survey',
         ctaSecondary: 'WhatsApp',
         media: HERO_MEDIA,
@@ -961,7 +961,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Fits existing machines', d: 'Discharge height, chip pan and tank are measured on site, and every unit is validated in 3D before it is built.' },
           { t: 'Built to your electrical standard', d: 'Control panels are designed for 480 V / 60 Hz, or your plant’s own supply, and built to the electrical standard you specify.' },
           { t: 'On-site commissioning', d: 'Trans-Fil technicians travel to your plant for installation and commissioning. After start-up, the same engineering team supports you remotely.' },
-          { t: '36 years · 14 countries', d: 'Since 1989, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
+          { t: '39 years · 14 countries', d: 'Since 1987, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
         ],
       },
       proof: {
@@ -1106,7 +1106,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Sobre a máquina existente', d: 'Altura de descarga, bandeja e tanque são medidos na planta, e cada equipamento é validado em 3D antes da fabricação.' },
           { t: 'Fabricação própria', d: 'Engenharia, corte, dobra, montagem e painel na nossa planta de Córdoba, Argentina: uma única empresa responde pelo sistema completo.' },
           { t: 'Para operar 24/7', d: 'Construção robusta para operação contínua, com peças de reposição e assistência técnica. Equipamentos instalados nos anos 90 seguem em operação.' },
-          { t: '36 anos · 14 países', d: 'Desde 1989, com mais de 120 clientes industriais em 14 países, incluindo projetos no Brasil.' },
+          { t: '39 anos · 14 países', d: 'Desde 1987, com mais de 120 clientes industriais em 14 países, incluindo projetos no Brasil.' },
         ],
       },
       proof: {
