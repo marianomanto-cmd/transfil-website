@@ -114,8 +114,10 @@ Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, M
 - **General catalog (PT):** /catalogs/Trans-Fil-Catalogo-Geral-PT.pdf · 12 pages · 4 MB
 - **Filtration (ES):** /catalogs/Trans-Fil-Catalogo-Filtracion-ES.pdf · 8 pages · 3 MB
 - **Filtration (EN):** /catalogs/Trans-Fil-Catalog-Filtration-EN.pdf · 8 pages · 3 MB
-- **Washing (ES):** /catalogs/Trans-Fil-Catalogo-Lavado-ES.pdf · 6 pages · 3 MB
-- **Washing (EN):** /catalogs/Trans-Fil-Catalog-Washing-EN.pdf · 6 pages · 5 MB
+- **Filtration (PT):** /catalogs/Trans-Fil-Catalogo-Filtragem-PT.pdf · 8 pages · 3 MB
+- **Washing (ES):** /catalogs/Trans-Fil-Catalogo-Lavado-ES.pdf · 6 pages · 2 MB
+- **Washing (EN):** /catalogs/Trans-Fil-Catalog-Washing-EN.pdf · 6 pages · 2 MB
+- **Washing (PT):** /catalogs/Trans-Fil-Catalogo-Lavagem-PT.pdf · 6 pages · 2 MB
 
 ## Production applications (where the equipment goes)
 

@@ -131,7 +131,7 @@ public/
   img/                   logo-mark.png, bullet thumbnails, catalog covers, service photos, og-image.jpg
   images/                process section background
   video/                 hero loop + autoplay clips referenced by Tech bullets
-  catalogs/              the 7 catalog PDFs (3 ES + 3 EN + general PT)
+  catalogs/              the 9 catalog PDFs (3 per language: ES, EN, PT)
 docs/
   LANDINGS.md            locales + the landing pattern + roadmap + recipe
   contacto-email.md      Resend setup, DNS records, RESEND_API_KEY
@@ -148,7 +148,7 @@ Chrome labels that used to be inline `lang === 'es' ? … : …` ternaries insid
 
 `src/i18n/routes.ts` owns the URL layer: `LOCALES`, `LOCALE_META` (html lang / og:locale / hreflang / prefix / schema language) and `PAGE_PATHS` (`home` and `conformado` × 3 locales). The language switcher, the hreflang block, canonicals, the logo link, the footer deep-links and the sitemap all read from it.
 
-The general catalog exists in ES, EN and PT. PT filtration and washing still point at the English PDFs; `catalogs.note` renders the caveat under the section subtitle.
+All three catalogs exist in ES, EN and PT. `catalogs.note` (optional) renders a caveat under the section subtitle.
 
 To change wording, image paths, country lists, milestones, contact info or FAQ entries, edit `content.ts` only. Adding a locale is documented step by step in [`docs/LANDINGS.md`](docs/LANDINGS.md).
 
@@ -264,7 +264,7 @@ Clicking a card opens an in-page PDF viewer (`CatalogViewer` — `iframe` with `
 
 Where an iframe'd PDF doesn't work, the card opens the file in a new tab instead: when `navigator.pdfViewerEnabled === false` (Chrome on Android draws an empty box) and on any viewport ≤640px, where the browser's own viewer beats a phone-width frame.
 
-The 7 PDFs (3 ES + 3 EN + general PT) live under `public/catalogs/`. The filtration and washing ones were recompressed via `gs -dPDFSETTINGS=/ebook`; the general catalog (December 2026 edition, ~4 MB per language) is exported at its final size.
+The 9 PDFs (3 per language) live under `public/catalogs/`. They are the December 2026 edition, exported at their final size: general ~4 MB, filtration ~3 MB, washing ~2 MB.
 
 ## Services section
 
