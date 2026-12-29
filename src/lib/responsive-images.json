@@ -135,6 +135,14 @@
       800
     ]
   },
+  "/img/t01-hinged-conveyor.webp": {
+    "w": 1540,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
   "/img/t02-band-filters.webp": {
     "w": 1344,
     "variants": [
