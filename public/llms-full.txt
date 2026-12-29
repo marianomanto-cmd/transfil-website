@@ -6,11 +6,11 @@ This document mirrors the human-facing pages with all factual content laid out a
 
 - **Name:** Trans-Fil S.R.L.
 - **Type:** Argentine manufacturer of specialized industrial machinery
-- **Founded:** 1989
+- **Founded:** 1987
 - **Headquarters:** Francisco de Arteaga 2895, Córdoba, Argentina
 - **Geo:** −31.4036°, −64.1924°
 - **Languages served:** Spanish (es-AR), English (en-US), Brazilian Portuguese (pt-BR)
-- **Years of operation:** 36+
+- **Years of operation:** 39+
 - **Industrial clients:** 120+
 - **Countries served:** 14
 - **Workshop status:** 24/7 active
@@ -92,10 +92,11 @@ Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, M
 
 ## History milestones
 
-- **1989** — Founded. Workshop opens in Córdoba focused on industrial filtration.
+- **1987** — Founded. Workshop opens in Córdoba focused on industrial filtration.
+- **1996** — Brazil. Start of operations.
 - **1998** — First automotive line. Integration into Renault Argentina plant.
-- **2007** — Tenaris line. Conveyor design for seamless tube line.
-- **2015** — Regional expansion. Projects in Brazil, Chile, Peru and Mexico.
+- **2007** — Clients in Argentina. Equipment in steel, automotive and machine-tool plants.
+- **2015** — Regional expansion. Projects in Chile, Peru and Mexico.
 - **2024** — New facility. Manufacturing capacity expansion at Francisco de Arteaga 2895.
 
 ## Contact
