@@ -13,6 +13,13 @@
       480
     ]
   },
+  "/img/catalog-filtration-pt.webp": {
+    "w": 800,
+    "variants": [
+      240,
+      480
+    ]
+  },
   "/img/catalog-filtration.webp": {
     "w": 800,
     "variants": [
@@ -42,6 +49,13 @@
     ]
   },
   "/img/catalog-washing-en.webp": {
+    "w": 800,
+    "variants": [
+      240,
+      480
+    ]
+  },
+  "/img/catalog-washing-pt.webp": {
     "w": 800,
     "variants": [
       240,
