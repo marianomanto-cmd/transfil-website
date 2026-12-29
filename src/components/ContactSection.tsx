@@ -310,13 +310,16 @@ export function ContactSection({
   };
 
   // Primer contacto con el formulario: una vez por montaje. También anota
-  // el último campo que tocó, para form_abandon.
+  // el último campo que tocó, para form_abandon. El evento sale como
+  // lead_form_start y GTM lo manda a GA4 como form_start: con el nombre
+  // form_start se duplicaba, porque la etiqueta de Google Ads, una vez
+  // cargada, emite el suyo con ese mismo nombre (docs/MEDICION.md §2).
   const onFormFocus = (e: React.FocusEvent<HTMLFormElement>) => {
     const fid = (e.target as HTMLElement).id;
     if (fid && fid !== 'tf-website') lastField.current = fid.replace(/^tf-/, '');
     if (started.current) return;
     started.current = true;
-    track('form_start');
+    track('lead_form_start');
   };
 
   // Abandono: empezó el formulario y se va (cierra, recarga o navega con
