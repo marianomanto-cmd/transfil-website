@@ -225,7 +225,7 @@ button { font-family: var(--font-body); }
 }
 .tf-logo-mark { color: var(--fg); display: flex; }
 .tf-logo-text { display: flex; flex-direction: column; line-height: 1; }
-.tf-logo-word { display: block; height: 11px; width: auto; }
+.tf-logo-word { display: block; height: 11px; width: 77.9px; }
 .tf-logo-text em {
   font-family: var(--font-body);
   font-size: 12.5px;
@@ -524,6 +524,7 @@ button { font-family: var(--font-body); }
   gap: 10px;
 }
 .tf-stat:last-child { border-right: 0; }
+.tf-stat + .tf-stat { padding-left: 24px; }
 .tf-stat dd { margin: 0; }
 .tf-stat-v {
   font-family: var(--font-display);
@@ -1211,18 +1212,6 @@ button { font-family: var(--font-body); }
      very low blue bloom gets the same read and keeps the animation. */
   color: #f1f4fd;
   text-shadow: 0 0 32px rgba(58, 134, 255, 0.11);
-}
-.tf-apps-sec .tf-eyebrow {
-  position: relative;
-  padding-bottom: 6px;
-}
-.tf-apps-sec .tf-eyebrow::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: 0.55;
 }
 
 /* 3 — Custom-design editorial block.
@@ -2488,6 +2477,7 @@ button { font-family: var(--font-body); }
   
   .tf-hero-stats { grid-template-columns: repeat(2, 1fr); }
   .tf-stat:nth-child(2) { border-right: 0; }
+  .tf-stat:nth-child(odd) { padding-left: 0; }
   .tf-stat { padding-top: 24px; }
   .tf-stat:nth-child(n+3) { padding-top: 24px; border-top: 1px solid var(--line); margin-top: 24px; }
 
@@ -2570,6 +2560,7 @@ button { font-family: var(--font-body); }
 /* Extra-small phones: stats stack to one big column instead of cramped 2 */
 @media (max-width: 400px) {
   .tf-hero-stats { grid-template-columns: 1fr; }
+  .tf-stat + .tf-stat { padding-left: 0; }
   .tf-stat { border-right: 0 !important; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
   .tf-stat:first-child { border-top: 0; margin-top: 0; padding-top: 24px; }
 }
@@ -2777,21 +2768,6 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
 .tf-nav a[data-active="true"]::after { transform: scaleX(1); }
 
 /* ── Eyebrow leading bracket — small accent dash that draws in ──── */
-.tf-section .tf-eyebrow {
-  position: relative;
-  padding-left: 24px;
-}
-.tf-section .tf-eyebrow::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 0;
-  height: 1px;
-  background: var(--accent);
-  transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
-}
-.tf-section.is-visible .tf-eyebrow::before { width: 16px; }
 
 /* ── Header — logo subtle hover ──────────────────────────────────── */
 .tf-logo .tf-logo-mark img {
@@ -3427,20 +3403,6 @@ p { text-wrap: pretty; }
 }
 
 /* ── Hero meta tick refinements ───────────────────────────────── */
-.tf-hero-meta .tf-mono:first-child {
-  position: relative;
-  padding-left: 16px;
-}
-.tf-hero-meta .tf-mono:first-child::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--accent);
-  transform: translateY(-50%) rotate(45deg);
-}
 
 /* ── Tab — small description row below tabs ──────────────────── */
 .tf-industries-meta {
@@ -4312,6 +4274,7 @@ body::after { display: none !important; }
 .tf-hero .tf-display-accent {
   color: #fff;
   font-style: normal;
+  font-weight: 600;
 }
 .tf-hero-sub {
   color: #fff;

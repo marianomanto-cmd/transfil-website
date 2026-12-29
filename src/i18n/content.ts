@@ -147,7 +147,7 @@ export type Content = {
     addressLabel: string;
   };
   footer: { tag: string; rights: string; built: string };
-  chips: { established: string; argentina: string; iso: string };
+  chips: { established: string; iso: string };
   workshopActive: string;
   whatsappMessage: string;
   langSwitch: { es: string; en: string; pt: string };
@@ -210,7 +210,7 @@ export const CONTENT: Record<Lang, Content> = {
     },
     capabilities: {
       eyebrow: 'Capacidades',
-      title: 'Cuatro líneas. Una sola ingeniería.',
+      title: 'Cuatro líneas. Una\u00a0sola\u00a0ingeniería.',
       sub: 'Cada equipo se diseña sobre el proceso productivo real y se integra al flujo existente sin interrumpirlo.',
     },
     tech: [
@@ -430,7 +430,7 @@ export const CONTENT: Record<Lang, Content> = {
       addressLabel: 'Dirección',
     },
     footer: { tag: 'Maquinaria industrial especializada', rights: 'Todos los derechos reservados.', built: 'Trans-Fil S.R.L.' },
-    chips: { established: 'Desde 1987', argentina: 'Córdoba, Argentina', iso: 'ISO 9001' },
+    chips: { established: 'Desde 1987 en Córdoba, Argentina', iso: 'ISO 9001' },
     workshopActive: 'Taller activo',
     whatsappMessage: 'Hola, los contacto desde el sitio web de Trans-Fil.',
     langSwitch: { es: 'ES', en: 'EN', pt: 'PT' },
@@ -527,7 +527,7 @@ export const CONTENT: Record<Lang, Content> = {
     },
     capabilities: {
       eyebrow: 'Capabilities',
-      title: 'Four product lines. One engineering team.',
+      title: 'Four product lines. One\u00a0engineering\u00a0team.',
       sub: 'Each unit is engineered around the actual production process and slots into the existing line without disrupting it.',
     },
     tech: [
@@ -747,7 +747,7 @@ export const CONTENT: Record<Lang, Content> = {
       addressLabel: 'Address',
     },
     footer: { tag: 'Specialized industrial machinery', rights: 'All rights reserved.', built: 'Trans-Fil S.R.L.' },
-    chips: { established: 'Since 1987', argentina: 'Córdoba, Argentina', iso: 'ISO 9001' },
+    chips: { established: 'Since 1987 in Córdoba, Argentina', iso: 'ISO 9001' },
     workshopActive: 'Plant active',
     whatsappMessage: 'Hi, I\'m contacting you from the Trans-Fil website.',
     langSwitch: { es: 'ES', en: 'EN', pt: 'PT' },
@@ -844,7 +844,7 @@ export const CONTENT: Record<Lang, Content> = {
     },
     capabilities: {
       eyebrow: 'Capacidades',
-      title: 'Quatro linhas. Uma só engenharia.',
+      title: 'Quatro linhas. Uma\u00a0só\u00a0engenharia.',
       sub: 'Cada equipamento é projetado sobre o processo produtivo real e entra no fluxo existente sem interrompê-lo.',
     },
     tech: [
@@ -1064,7 +1064,7 @@ export const CONTENT: Record<Lang, Content> = {
       addressLabel: 'Endereço',
     },
     footer: { tag: 'Máquinas industriais especializadas', rights: 'Todos os direitos reservados.', built: 'Trans-Fil S.R.L.' },
-    chips: { established: 'Desde 1987', argentina: 'Córdoba, Argentina', iso: 'ISO 9001' },
+    chips: { established: 'Desde 1987 em Córdoba, Argentina', iso: 'ISO 9001' },
     workshopActive: 'Oficina ativa',
     whatsappMessage: 'Olá, contato vocês pelo site da Trans-Fil.',
     langSwitch: { es: 'ES', en: 'EN', pt: 'PT' },
