@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>cargando</title>
+<style>body{margin:0;background:#999;overflow:hidden}#r{display:flex;gap:10px}.c{overflow:hidden;position:relative;background:#fff;flex:none}iframe{border:0;transform-origin:0 0;position:absolute;left:0}</style><div id="r"></div>
+<script>
+const q=new URLSearchParams(location.search),s=+(q.get('s')||.5),H=innerHeight;let n=0;const P=q.get('v').split(',');window.INFO=[];
+P.forEach((v,k)=>{const [p,w,y]=v.split('@');const c=document.createElement('div');c.className='c';c.style.cssText=`width:${w*s}px;height:${H}px`;
+const f=document.createElement('iframe');f.width=w;f.height=900;f.style.transform=`scale(${s})`;f.style.top=(-y*s)+'px';f.src=p;c.append(f);r.append(c);
+f.onload=async()=>{const d=f.contentDocument;const st=d.createElement('style');st.textContent=`.tf-hero{min-height:900px!important}.tf-header{position:absolute!important}*,*::before,*::after{transition:none!important}.tf-wa-fab,.tf-backtop,vercel-live-feedback{display:none!important}.tf-section{opacity:1!important;transform:none!important}`;d.head.append(st);
+await d.fonts.ready;f.height=d.documentElement.scrollHeight;await new Promise(r=>setTimeout(r,1500));
+if(q.get('open'))d.querySelectorAll('.tf-tech-acc-head,.tf-tech-bento-cover-toggle,.tf-app-toggle,summary').forEach((e,i)=>{if(!q.get('n')||q.get('n')==i)e.click()});
+d.querySelectorAll('.tf-section,.section-proceso').forEach(e=>e.classList.add('is-visible'));d.querySelectorAll('.tf-apps,.tf-apps-symptoms,.tf-flow,.tf-app,.tf-md').forEach(e=>e.classList.add('is-active'));
+d.querySelectorAll('img[loading=lazy]').forEach(e=>e.loading='eager');await new Promise(r=>setTimeout(r,2500));f.height=d.documentElement.scrollHeight;
+const W=d.documentElement.clientWidth,bad=new Set,small=new Map;d.querySelectorAll('body *').forEach(e=>{if(e.closest('.tf-sr-only,.tf-marquee,svg,script,style,.tf-hero-bg,.tf-lp-hero-bg'))return;const b=e.getBoundingClientRect();if(!b.width)return;const cs=d.defaultView.getComputedStyle(e);if(b.right>W+1||b.left<-1)bad.add((e.className||e.tagName)+' '+Math.round(b.right));
+const own=[...e.childNodes].some(x=>x.nodeType==3&&x.textContent.trim());if(own){const z=parseFloat(cs.fontSize);if(z<14)small.set(e.className||e.tagName,z);if(e.scrollWidth>e.clientWidth+2&&cs.display!='inline')bad.add('texto '+(e.className||e.tagName)+' '+e.textContent.slice(0,20));if(!/Archivo/.test(cs.fontFamily))bad.add('fuente '+e.className)}});
+const m={p,w,alto:+f.height,scrollW:d.documentElement.scrollWidth,ids:[...d.querySelectorAll('main section[id],main .tf-lp-hero')].map(e=>e.id+':'+Math.round(e.getBoundingClientRect().top)).join(' '),bad:[...bad].slice(0,25),small:[...small]};INFO[k]=m;
+if(++n==P.length){const pre=document.createElement('pre');pre.id='info';pre.style.cssText='position:absolute;left:0;top:0;opacity:0;margin:0;font-size:1px';pre.textContent=JSON.stringify(INFO);document.body.append(pre);document.title='listo'}}});
+</script>
