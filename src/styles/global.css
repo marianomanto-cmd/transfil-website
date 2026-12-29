@@ -4185,8 +4185,9 @@ main section[id] { scroll-margin-top: var(--header-h); }
   .tf-radar-label.is-hq { font-size: 6.3px; }
 }
 
-/* La ficha de páginas va a la derecha: a la izquierda tapaba el logo de la tapa. */
-.tf-catalog-cover-tag { justify-content: flex-end; }
+/* La ficha de páginas va abajo a la derecha: arriba tapaba el logo de la tapa
+   (en tablet, también desde la derecha). */
+.tf-catalog-cover-tag { justify-content: flex-end; top: auto; bottom: 0; }
 
 /* ── Inicio: aire entre secciones ────────────────────────────────────
    Un solo margen arriba y abajo para todas las secciones del inicio, y uno
@@ -4220,8 +4221,10 @@ main section[id] { scroll-margin-top: var(--header-h); }
   }
 }
 
-/* ── Final de página: el botón flotante no tapa la última línea ───── */
+/* ── Final de página: los botones flotantes no tapan la última línea ──
+   Aire abajo para el de contacto y a la derecha para el de volver arriba. */
 .tf-footer { padding-bottom: calc(clamp(16px, 3vw, 32px) + 44px + 20px); }
+.tf-footer-bot { padding-right: 56px; }
 
 /* ── Teléfonos muy angostos (menos de 360 px) ────────────────────────
    Con los tres idiomas arriba, el botón del menú quedaba cortado: ahí el
