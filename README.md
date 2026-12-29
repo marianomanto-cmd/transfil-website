@@ -252,17 +252,15 @@ The form is accessibility-correct: `role=alert` on field errors, `aria-required`
 ## SEO
 
 - **Canonical**: every page emits a self-referential `<link rel="canonical">`.
-- **hreflang**: ES, EN, PT and `x-default` (→ ES), reciprocal across pages and sitemap, generated from `src/i18n/routes.ts`.
-- **OG / Twitter**: `/img/og-image.jpg` (1200×630, ~94 KB) with TRANS-FIL conveyor branding, per-locale `og:image:alt`.
-- **Meta description**: trimmed to ≤155 chars per locale; `keywords` removed (Google ignores, Bing penalises).
-- **JSON-LD x3** in `Base.astro`:
-  - `Organization` + `LocalBusiness` combined schema — workshop address, geo coordinates (−31.4036, −64.1924), `inLanguage`, E.164 telephone, `areaServed` as 14 `Country` objects.
-  - `Service @graph` — one node per service S01–S04, attributed back to the org via `@id`.
-  - `FAQPage` — the 12 Q&As from `content.faq` per locale (3 of them about coolant degradation / soluble life / when to invest in filtration are direct surface for AI search engines). Landings override it with their own FAQ and add `WebPage` + `Service` + `BreadcrumbList`.
-- **Visually-hidden About + FAQ** in `<body>` — `.tf-sr-only` block that mirrors the JSON-LD in plain text so crawlers can extract facts without parsing JSON-LD.
+- **hreflang**: `es`, `en`, `pt` (language only: each version serves every country that speaks it) and `x-default` (→ ES), reciprocal across pages and sitemap, generated from `altLang` in `src/i18n/routes.ts`. The language switcher keeps the regional tag (`es-AR`…).
+- **Titles and descriptions**: what the page offers first, brand last; titles ≤ 67 characters, descriptions ≤ 160. No `keywords`.
+- **OG / Twitter**: home `/img/og-image.jpg` (1200×630); each landing shares a photo of its own equipment (`SHARE` in `LandingLayout.astro`).
+- **JSON-LD** in `Base.astro`, on every page: `WebSite`; `Organization` + `LocalBusiness` (one identity, one `@id`: address, coordinates of the plant −31.4420, −64.2520, phone, email, LinkedIn, 14 countries, the four lines as offers); one `Service` per S01–S04. Landings add `WebPage`, `Service`, `BreadcrumbList`, `FAQPage` and, on `/conformado`, `VideoObject` (update `uploadDate` and `duration` in `LandingLayout.astro` when the video changes).
+- **FAQPage only where the questions are visible** (`faqVisible`). Google's structured-data guidelines forbid marking up content the visitor can't see. FAQ rich results no longer exist (May 2026); the markup only describes the page.
+- **Visually-hidden About + FAQ**: only on the homes, after the content. The landings show their own FAQ, so they don't repeat it.
 - **404**: `noindex` via a `noindex` prop on `<Base>`.
-- **Sitemap**: 6 URLs (3 homes + 3 landings), each with the three `xhtml:link` alternates and a `<lastmod>` per build. The `serialize` hook also normalises trailing slashes so every `<loc>` matches the page's own canonical (locale roots keep the slash, landings don't).
-- **robots.txt**: allow-all + points at `https://www.transfil.com.ar/sitemap-index.xml`. `/sitemap.xml` used to 404; it now 301s to the index.
+- **Sitemap** (`astro.config.mjs`): 9 pages with their three languages + `x-default`, plus the 9 catalog PDFs, which no link reaches (they open from a button). `lastmod` comes from `UPDATED`, by hand: change the date when a page's content changes, not on every build, because Google ignores dates that aren't true. A new landing goes in `PAGES` and `UPDATED` too.
+- **robots.txt**: allow-all, AI crawlers included (GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended), + the sitemap. `/sitemap.xml` 301s to the index.
 - **Redirects**: declared in `astro.config.mjs` and emitted by the Vercel adapter as real 301s in `.vercel/output/config.json` (no meta-refresh HTML).
 - **Deep links from footer**: each tech and service in the footer links to its own anchor (`#tech-conveyors`, `#service-s01`, …); the targets carry `scroll-margin-top: calc(var(--header-h) + 24px)` so the sticky header doesn't cover them.
 - **Image alt + dims**: tech tile photos, video labels and catalog covers carry descriptive `alt` / `aria-label` text, plus `width`/`height` attributes where the source is known (anti-CLS).
@@ -272,7 +270,7 @@ The form is accessibility-correct: `role=alert` on field errors, `aria-required`
 - `/llms.txt` — short site summary per the llmstxt.org proposal (product lines, services, contact).
 - `/llms-full.txt` — the full fact dump (all four product lines with bullets, the four production applications A01–A04 as symptom → installation → benefit, services, industries, countries, history, contact, catalog file paths). Source of truth for AI agents fetching the site outside the rendered HTML.
 - Both side-files are hand-maintained: when `applications.cards` or the product-line copy changes in `src/i18n/content.ts`, update them in the same commit — nothing generates them.
-- The FAQPage schema (12 Q&As) and the `.tf-sr-only` About + FAQ block in `<body>` cover the same ground for crawlers that don't fetch the side-files.
+- Google Search ignores these files and OpenAI, Anthropic and Perplexity don't document using them: they are a courtesy, not a ranking lever. What counts is the text in the page's HTML.
 
 ## Performance
 

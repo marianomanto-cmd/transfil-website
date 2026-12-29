@@ -1,10 +1,10 @@
 # Trans-Fil
 
-> Argentine manufacturer of specialized industrial machinery, founded in 1987 in Córdoba. Designs, builds and maintains chip conveyors, industrial washing systems, fluid filtration equipment and laser/plasma cutting machinery for the steel, automotive and machine-tool sectors. Exports to 14 countries.
+> Argentine manufacturer of coolant filtration systems, industrial parts washers and chip conveyors, founded in 1987 in Córdoba. Designs, builds and maintains custom equipment for the steel, automotive, oil & gas and machine-tool sectors, with clients in 14 countries. Also provides laser and plasma cutting, CNC bending and serial metal parts.
 
-Trans-Fil S.R.L. operates from Francisco de Arteaga 2895, Córdoba, Argentina (−31.4036, −64.1924). Over 120 industrial clients in Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, Mexico, United States, Dominican Republic, Puerto Rico and Spain.
+Trans-Fil S.R.L. operates from Francisco de Arteaga 2895, Córdoba, Argentina (−31.4420, −64.2520). Over 120 industrial clients in Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, Mexico, United States, Dominican Republic, Puerto Rico and Spain.
 
-The site is trilingual (Spanish at `/`, English at `/en/`, Brazilian Portuguese at `/pt/`). All factual data also exposed as JSON-LD: Organization + LocalBusiness in the page `<head>`, plus Service entries (S01–S04) and a FAQPage with 12 Q&As per locale.
+The site is trilingual (Spanish at `/`, English at `/en/`, Brazilian Portuguese at `/pt/`). Structured data (JSON-LD) on every page: WebSite, Organization + LocalBusiness and Service entries; the application pages add WebPage, Service, FAQPage and BreadcrumbList.
 
 ## Product lines
 
@@ -40,6 +40,7 @@ Typical results: coolant life 2–4×, coolant-change frequency −50/70%, tool 
 ## Application landings
 
 - **Tube-forming coolant filtration** — centralized filtration + magnetic separation + tramp-oil recovery for ERW / HFW tube mills, roll forming and drawing lines. Plant survey before quoting. `/conformado` (ES) · `/en/conformado` (EN) · `/pt/conformado` (PT).
+- **Chip conveyors and coolant filtration for CNC machining** — chip conveyor at the machine or centralized line, magnetic separator, belt filter and way-oil skimmer, engineered as one system. `/mecanizado` (ES) · `/en/machining` (EN) · `/pt/usinagem` (PT).
 
 ## Resources
 
