@@ -14,7 +14,6 @@ import '../styles/global.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import groteskLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
-import ThreeImportMap from '../components/ThreeImportMap.astro';
 import type { Content, Lang } from '../i18n/content';
 import {
   SITE,
@@ -185,9 +184,6 @@ const faqJsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    {/* Primero de todo: tiene que preceder a cualquier <script type="module">. */}
-    <ThreeImportMap />
 
     {/* Medición — ver docs/MEDICION.md. Va ANTES de GTM: deja página e idioma
         en el dataLayer para que la configuración de GA4 ya los tenga al

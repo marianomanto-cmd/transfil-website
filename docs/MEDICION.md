@@ -42,8 +42,8 @@ landings y 404), no solo para `/conformado`.
   UTM y los click IDs con que llega cada visita, como último contacto y,
   si no había, como primero. Duran 90 días. El formulario los manda al
   mail de ventas aunque la URL ya no los tenga (§8).
-- Los componentes React usan `track()` de `src/lib/track.ts`; los scripts de
-  `/public/js` (los 3D) llaman a `window.tfTrack` directo.
+- Los componentes React y el diagrama de máquinas usan `track()` de
+  `src/lib/track.ts`.
 - Las navegaciones internas las cuenta GA4 solo, con la medición mejorada
   (§3, *Páginas vistas*).
 

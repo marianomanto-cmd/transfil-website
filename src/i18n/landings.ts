@@ -83,10 +83,11 @@ export type LandingContent = {
     poster: string;
     chapters: { t: number; code: string; label: string }[];
   };
-  /** Copy for the 3D machine diagram that closes the section. Every string
-      is on screen, so all three locales carry their own. The `\n` in `tags`
-      is the label's line break — keep it in every translation. Optional,
-      like `centralTour`: it draws a tube-forming plant. */
+  /** Copy for the machine diagram that closes the section. Equipment names
+      follow page 4 of the published filtration catalogue in each language.
+      The `\n` in `tags` is the label's line break — keep it in every
+      translation. Optional, like `centralTour`: it draws a tube-forming
+      plant. */
   machineDiagram?: {
     caption: string;
     /** Same idea as `centralTour.hint`: one variant per pointer type. */
@@ -94,8 +95,8 @@ export type LandingContent = {
     /** Screen-reader description of the whole installation. */
     alt: string;
     eq: {
-      back: string; centrifuge: string; line: string;
-      appl: string; central: string; tower: string;
+      line: string; back: string; attenuator: string;
+      central: string; appl: string; tower: string;
     };
     tags: { lp: string; hp: string };
     circuits: { name: string; sub: string }[];
@@ -257,24 +258,24 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       machineDiagram: {
         caption: 'Diagrama de máquinas / Operación de conformado de tubos',
         hint: {
-          pointer: 'Arrastre para orbitar · rueda para acercar · clic en un circuito para aislarlo',
-          touch: 'Toque un circuito para aislarlo · dos dedos para orbitar',
+          pointer: 'Haga clic en un circuito para verlo solo',
+          touch: 'Toque un circuito para verlo solo',
         },
-        alt: 'Diagrama tridimensional de una operación de conformado de tubos con filtración Trans-Fil: la línea de conformado devuelve el soluble a filtrar al back de transferencia, que lo impulsa a la centrífuga montada sobre la central de filtración; de la central salen el soluble filtrado de baja presión hacia las estaciones de conformado y el soluble doble filtrado de alta presión hacia el aplicador protectivo y el calibrado, y un circuito de agua la conecta con la torre de enfriamiento.',
+        alt: 'Diagrama de una operación de conformado de tubos con filtración Trans-Fil. El soluble usado vuelve de cada estación de la línea al back de transferencia, que lo impulsa al atenuador de la central de filtración. La central lo devuelve filtrado: en baja presión a las estaciones de la línea y, doble filtrado, en alta presión al impeder, en la soldadura. Un circuito de agua une el intercambiador de la central con la torre de enfriamiento. El aplicador de protectivo trabaja sobre el tubo, después del conformado.',
         eq: {
-          back: 'Back de Transferencia',
-          centrifuge: 'Centrífuga',
           line: 'Línea de conformado',
-          appl: 'Aplicador protectivo',
+          back: 'Back de transferencia',
+          attenuator: 'Atenuador',
           central: 'Central de filtración',
+          appl: 'Aplicador de protectivo',
           tower: 'Torre de enfriamiento',
         },
         tags: { lp: 'Soluble filtrado\nBaja presión', hp: 'Soluble doble filtrado\nAlta presión' },
         circuits: [
-          { name: 'Soluble a filtrar', sub: 'Retorno de cada estación a la central' },
-          { name: 'Soluble filtrado — baja presión', sub: 'Caño grueso, caudal lento — riega las estaciones de conformado' },
-          { name: 'Soluble doble filtrado — alta presión', sub: 'Caño fino, caudal rápido — aplicador protectivo y calibrado' },
-          { name: 'Agua de enfriamiento', sub: 'Circuito central ↔ torre' },
+          { name: 'Soluble a filtrar', sub: 'De cada estación al back de transferencia y de ahí a la central' },
+          { name: 'Soluble filtrado, baja presión', sub: 'Caño grueso, caudal lento: riega las estaciones de la línea' },
+          { name: 'Soluble doble filtrado, alta presión', sub: 'Caño fino, caudal rápido: alimenta el impeder, en la soldadura' },
+          { name: 'Agua de enfriamiento', sub: 'Circuito entre la torre y el intercambiador de la central' },
         ],
       },
       why: {
@@ -445,24 +446,24 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       machineDiagram: {
         caption: 'Machine diagram / Tube forming operation',
         hint: {
-          pointer: 'Drag to orbit · scroll to zoom · click a circuit to isolate it',
-          touch: 'Tap a circuit to isolate it · two fingers to orbit',
+          pointer: 'Click a circuit to see it on its own',
+          touch: 'Tap a circuit to see it on its own',
         },
-        alt: 'Three-dimensional diagram of a tube-forming operation with Trans-Fil filtration: the forming line returns coolant to the transfer back, which pumps it to the centrifuge mounted on the central filtration station; the station feeds low-pressure filtered coolant to the forming stations and high-pressure double-filtered coolant to the protective applicator and the sizing section, and a water loop connects it to the cooling tower.',
+        alt: 'Diagram of a tube-forming operation with Trans-Fil filtration. Used coolant returns from every station of the line to the transfer tank, which pumps it to the damper on the central filtration station. The station sends it back filtered: at low pressure to the stations of the line and, double-filtered, at high pressure to the impeder, at the weld. A water loop connects the heat exchanger of the station to the cooling tower. The protective coating applicator works on the tube, after forming.',
         eq: {
-          back: 'Transfer back',
-          centrifuge: 'Centrifuge',
           line: 'Forming line',
-          appl: 'Protective applicator',
+          back: 'Transfer tank',
+          attenuator: 'Damper',
           central: 'Central filtration station',
+          appl: 'Protective coating applicator',
           tower: 'Cooling tower',
         },
         tags: { lp: 'Filtered coolant\nLow pressure', hp: 'Double-filtered coolant\nHigh pressure' },
         circuits: [
-          { name: 'Coolant to filter', sub: 'Return from every station to the central unit' },
-          { name: 'Filtered coolant — low pressure', sub: 'Wide pipe, slow flow — floods the forming stations' },
-          { name: 'Double-filtered coolant — high pressure', sub: 'Narrow pipe, fast flow — applicator and sizing section' },
-          { name: 'Cooling water', sub: 'Central unit ↔ tower loop' },
+          { name: 'Coolant to be filtered', sub: 'From every station to the transfer tank, then to the central station' },
+          { name: 'Filtered coolant, low pressure', sub: 'Wide pipe, slow flow: floods the stations of the line' },
+          { name: 'Double-filtered coolant, high pressure', sub: 'Narrow pipe, fast flow: feeds the impeder, at the weld' },
+          { name: 'Cooling water', sub: 'Loop between the tower and the station’s heat exchanger' },
         ],
       },
       why: {
@@ -641,24 +642,24 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       machineDiagram: {
         caption: 'Diagrama de máquinas / Operação de conformação de tubos',
         hint: {
-          pointer: 'Arraste para orbitar · role para aproximar · clique em um circuito para isolá-lo',
-          touch: 'Toque em um circuito para isolá-lo · dois dedos para orbitar',
+          pointer: 'Clique em um circuito para vê-lo sozinho',
+          touch: 'Toque em um circuito para vê-lo sozinho',
         },
-        alt: 'Diagrama tridimensional de uma operação de conformação de tubos com filtragem Trans-Fil: a linha de conformação devolve o fluido a filtrar ao back de transferência, que o bombeia para a centrífuga montada sobre a central de filtragem; da central saem o fluido filtrado de baixa pressão para as estações de conformação e o fluido duplamente filtrado de alta pressão para o aplicador protetor e a calibragem, e um circuito de água a conecta à torre de resfriamento.',
+        alt: 'Diagrama de uma operação de conformação de tubos com filtragem Trans-Fil. O fluido usado volta de cada estação da linha ao tanque de transferência, que o bombeia para o atenuador da central de filtragem. A central o devolve filtrado: em baixa pressão às estações da linha e, duplamente filtrado, em alta pressão ao impeder, na solda. Um circuito de água liga o trocador de calor da central à torre de resfriamento. O aplicador de protetivo trabalha sobre o tubo, depois da conformação.',
         eq: {
-          back: 'Back de transferência',
-          centrifuge: 'Centrífuga',
           line: 'Linha de conformação',
-          appl: 'Aplicador protetor',
+          back: 'Tanque de transferência',
+          attenuator: 'Atenuador',
           central: 'Central de filtragem',
+          appl: 'Aplicador de protetivo',
           tower: 'Torre de resfriamento',
         },
         tags: { lp: 'Fluido filtrado\nBaixa pressão', hp: 'Fluido duplamente filtrado\nAlta pressão' },
         circuits: [
-          { name: 'Fluido a filtrar', sub: 'Retorno de cada estação à central' },
-          { name: 'Fluido filtrado — baixa pressão', sub: 'Tubo grosso, vazão lenta — rega as estações de conformação' },
-          { name: 'Fluido duplamente filtrado — alta pressão', sub: 'Tubo fino, vazão rápida — aplicador protetor e calibragem' },
-          { name: 'Água de resfriamento', sub: 'Circuito central ↔ torre' },
+          { name: 'Fluido a filtrar', sub: 'De cada estação ao tanque de transferência e dali à central' },
+          { name: 'Fluido filtrado, baixa pressão', sub: 'Tubo grosso, vazão lenta: rega as estações da linha' },
+          { name: 'Fluido duplamente filtrado, alta pressão', sub: 'Tubo fino, vazão rápida: alimenta o impeder, na solda' },
+          { name: 'Água de resfriamento', sub: 'Circuito entre a torre e o trocador de calor da central' },
         ],
       },
       why: {

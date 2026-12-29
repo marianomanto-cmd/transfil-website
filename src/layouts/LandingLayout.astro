@@ -15,7 +15,7 @@ import { Header } from '../components/Header';
 import { ContactSection } from '../components/ContactSection';
 import Footer from '../components/Footer.astro';
 import CentralTour from '../components/CentralTour.astro';
-import SystemDiagram3D from '../components/SystemDiagram3D.astro';
+import PlantDiagram from '../components/PlantDiagram.astro';
 import { WhatsAppFAB } from '../components/WhatsAppFAB';
 import { BackToTop } from '../components/BackToTop';
 import { srcSet } from '../lib/img';
@@ -265,7 +265,7 @@ const navItems = [
         ))}
       </div>
 
-      {l.machineDiagram && <SystemDiagram3D copy={l.machineDiagram} />}
+      {l.machineDiagram && <PlantDiagram copy={l.machineDiagram} />}
     </section>
 
     <!-- ── 03 Why here ───────────────────────────────────────────── -->

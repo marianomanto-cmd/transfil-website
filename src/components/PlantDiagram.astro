@@ -1,0 +1,361 @@
+---
+/**
+ * Diagrama de máquinas — cierra la sección 02 (El sistema) en /conformado.
+ *
+ * La planta completa de una operación de conformado de tubos y cómo se
+ * conecta con la central: es la versión web de la pág. 4 del catálogo de
+ * filtración («La central, integrada a la línea»), que es la referencia de
+ * equipos, conexiones y nombres.
+ *
+ * Qué lo compone, de atrás hacia adelante:
+ *   1. un render de los equipos, sin cañerías ni texto;
+ *   2. un render por circuito, con fondo transparente y ya recortado por lo
+ *      que lo tapa, para poder aislar uno sin volver a dibujar nada;
+ *   3. un SVG con el flujo animado y las puntas de flecha;
+ *   4. los rótulos, en HTML: se traducen, se seleccionan y no pesan.
+ *
+ * Hay dos encuadres (`ancho` y `alto`): en teléfonos el dibujo va más
+ * cerrado, con caños más gruesos, y los rótulos pasan a números que se leen
+ * en la lista de abajo. Los renders y `plant-diagram.json` salen de
+ * tools/plant-diagram/ — no editar el JSON a mano.
+ */
+import data from '../lib/plant-diagram.json';
+
+interface Props {
+  /** Copy ya localizado (landings.ts → machineDiagram). */
+  copy: {
+    caption: string;
+    hint: { pointer: string; touch: string };
+    alt: string;
+    eq: { line: string; back: string; attenuator: string; central: string; appl: string; tower: string };
+    tags: { lp: string; hp: string };
+    circuits: { name: string; sub: string }[];
+  };
+}
+const { copy } = Astro.props;
+
+type View = 'ancho' | 'alto';
+const VIEWS: View[] = ['ancho', 'alto'];
+type Anchor = keyof (typeof data)['ancho']['anchors'];
+
+/** Equipos en el orden del recorrido del soluble; el número es el de la
+    lista en teléfonos. `at` = centro del rótulo en % del cuadro ancho;
+    `m` = corrimiento del número respecto del equipo en el cuadro alto. */
+const EQ: { n: number; a: Anchor; t: string; at: [number, number]; m: [number, number] }[] = [
+  { n: 1, a: 'linea', t: copy.eq.line, at: [11, 16], m: [-4.5, -9] },
+  { n: 2, a: 'back', t: copy.eq.back, at: [9.5, 34], m: [-9, -3] },
+  { n: 3, a: 'atenuador', t: copy.eq.attenuator, at: [51.8, 54.6], m: [9, -1] },
+  { n: 4, a: 'central', t: copy.eq.central, at: [40, 93], m: [0, 0] },
+  { n: 5, a: 'aplicador', t: copy.eq.appl, at: [80, 13], m: [6.5, -6] },
+  { n: 6, a: 'torre', t: copy.eq.tower, at: [10, 92], m: [0, 0] },
+];
+const TAGS: { c: number; a: Anchor; t: string; at: [number, number] }[] = [
+  { c: 2, a: 'lp', t: copy.tags.lp, at: [29, 7.5] },
+  { c: 3, a: 'hp', t: copy.tags.hp, at: [57, 8] },
+];
+
+const src = (v: View, layer: string) =>
+  v === 'ancho'
+    ? { src: `/img/planta-ancho-${layer}-1600.webp`, srcset: `/img/planta-ancho-${layer}-1600.webp 1600w, /img/planta-ancho-${layer}.webp 2400w`, sizes: '(max-width: 1840px) 92vw, 1760px' }
+    : { src: `/img/planta-alto-${layer}.webp` };
+
+const pct = (n: number) => `${n}%`;
+---
+
+<div class="tf-plant" data-plant>
+  <div class="tf-plant-cap">
+    <span>{copy.caption}</span>
+    <span class="tf-plant-hint" data-when="pointer">{copy.hint.pointer}</span>
+    <span class="tf-plant-hint" data-when="touch">{copy.hint.touch}</span>
+  </div>
+
+  <div class="tf-plant-frame" role="img" aria-label={copy.alt}>
+    {VIEWS.map((v) => {
+      const d = data[v];
+      const s = d.arrow;
+      return (
+        <div class="tf-plant-view" data-view={v} style={`aspect-ratio:${d.w}/${d.h};--p:${d.period}px`}>
+          <img {...src(v, 'base')} width={d.w} height={d.h} alt="" loading="lazy" decoding="async" />
+          {[1, 2, 3, 4].map((c) => (
+            <img {...src(v, `c${c}`)} data-c={c} width={d.w} height={d.h} alt="" loading="lazy" decoding="async" />
+          ))}
+          <svg viewBox={`0 0 ${d.w} ${d.h}`} aria-hidden="true">
+            {[1, 2, 3, 4].map((c) => (
+              <g data-c={c}>
+                {d.flows.filter((f) => f.c === c).map((f) => (
+                  <path class="fl" d={f.d} stroke-width={f.w} style={`--o:${f.o}px`} />
+                ))}
+                {d.arrows.filter((a) => a.c === c).map((a) => (
+                  <path
+                    class="ar"
+                    d={`M${1.25 * s} 0L${-0.85 * s} ${-s}L${-0.85 * s} ${s}Z`}
+                    stroke-width={s * 0.34}
+                    transform={`translate(${a.x} ${a.y}) rotate(${a.a})`}
+                  />
+                ))}
+              </g>
+            ))}
+            {v === 'ancho' && (
+              <g class="ld">
+                {[...EQ, ...TAGS].map((e) => {
+                  const [x, y] = d.anchors[e.a];
+                  const p = [(x * d.w) / 100, (y * d.h) / 100, (e.at[0] * d.w) / 100, (e.at[1] * d.h) / 100];
+                  return (
+                    <g data-c={'c' in e ? e.c : undefined}>
+                      <path class="h" d={`M${p[0]} ${p[1]}L${p[2]} ${p[3]}`} />
+                      <path d={`M${p[0]} ${p[1]}L${p[2]} ${p[3]}`} />
+                      <circle cx={p[0]} cy={p[1]} r="8" />
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+          </svg>
+          {v === 'ancho'
+            ? (
+              <Fragment>
+                {EQ.map((e) => <b style={`left:${pct(e.at[0])};top:${pct(e.at[1])}`}>{e.t}</b>)}
+                {TAGS.map((t) => (
+                  <b data-c={t.c} style={`left:${pct(t.at[0])};top:${pct(t.at[1])}`}>
+                    {t.t.split('\n').map((l) => <span>{l}</span>)}
+                  </b>
+                ))}
+              </Fragment>
+            )
+            : EQ.map((e) => {
+              const [x, y] = d.anchors[e.a];
+              return <i style={`left:${pct(x + e.m[0])};top:${pct(y + e.m[1])}`}>{e.n}</i>;
+            })}
+        </div>
+      );
+    })}
+  </div>
+
+  {/* Teléfonos: nombre de cada número del dibujo. */}
+  <ol class="tf-plant-eq">
+    {EQ.map((e) => <li><i aria-hidden="true">{e.n}</i>{e.t}</li>)}
+  </ol>
+
+  <div class="tf-plant-legend" role="group" aria-label={copy.caption}>
+    {copy.circuits.map((c, i) => (
+      <button type="button" data-c={i + 1} aria-pressed="false">
+        <span class="nm">{c.name}</span>
+        <span class="sb">{c.sub}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { track } from '../lib/track';
+
+  /** La leyenda es el control: pasar el mouse muestra un circuito, el clic
+      lo deja fijo y otro clic lo suelta. */
+  const boot = () => {
+    document.querySelectorAll<HTMLElement>('[data-plant]').forEach((root) => {
+      if (root.dataset.on) return;
+      root.dataset.on = '1';
+      const buttons = [...root.querySelectorAll<HTMLButtonElement>('.tf-plant-legend button')];
+      let pinned = '';
+      const paint = (c: string) => {
+        if (c) root.dataset.iso = c;
+        else delete root.dataset.iso;
+      };
+      buttons.forEach((b) => {
+        const c = b.dataset.c ?? '';
+        b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paint(c); });
+        b.addEventListener('pointerleave', () => paint(pinned));
+        b.addEventListener('click', () => {
+          pinned = pinned === c ? '' : c;
+          buttons.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.c === pinned)));
+          paint(pinned);
+          // Medición (docs/MEDICION.md): qué circuito aisló o soltó.
+          track('diagram_interaction', {
+            diagram: 'maquinas',
+            item: `circuito-${c}`,
+            state: pinned ? 'aislado' : 'todos',
+          });
+        });
+      });
+      // El flujo sólo corre con el dibujo a la vista.
+      new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-live', e.isIntersecting)))
+        .observe(root);
+    });
+  };
+  document.addEventListener('astro:page-load', boot);
+</script>
+
+<style>
+  .tf-plant {
+    --c1: #8a4a14;
+    --c2: #0a94d6;
+    --c3: #14368f;
+    --c4: #1d8446;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    /* Mismo tope que el video de la central (CentralTour). */
+    max-width: 1760px;
+    margin-inline: auto;
+  }
+  [data-c='1'] { --c: var(--c1); }
+  [data-c='2'] { --c: var(--c2); }
+  [data-c='3'] { --c: var(--c3); }
+  [data-c='4'] { --c: var(--c4); }
+
+  .tf-plant-cap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .tf-plant-hint { color: var(--fg-4); text-transform: none; letter-spacing: 0.04em; }
+  .tf-plant-hint[data-when='touch'] { display: none; }
+  @media (hover: none) {
+    .tf-plant-hint[data-when='pointer'] { display: none; }
+    .tf-plant-hint[data-when='touch'] { display: inline; }
+  }
+
+  .tf-plant-frame {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #ffffff 0%, #f1f4f7 100%);
+    overflow: hidden;
+  }
+  .tf-plant-view { position: relative; }
+  .tf-plant-view[data-view='alto'] { display: none; }
+  .tf-plant-view > img,
+  .tf-plant-view > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .tf-plant-view [data-c] { transition: opacity 0.3s ease; }
+
+  .fl {
+    fill: none;
+    stroke: #fff;
+    stroke-opacity: 0.82;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: calc(var(--p) * 0.2) calc(var(--p) * 0.8);
+    stroke-dashoffset: var(--o);
+    animation: tf-plant-flow 2.6s linear infinite paused;
+  }
+  /* Alta presión: caño fino, caudal rápido. */
+  [data-c='3'] > .fl { animation-duration: 1.1s; }
+  .is-live .fl { animation-play-state: running; }
+  @keyframes tf-plant-flow {
+    to { stroke-dashoffset: calc(var(--o) - var(--p)); }
+  }
+  /* Sin animación quedan las puntas de flecha, que ya dicen el sentido. */
+  @media (prefers-reduced-motion: reduce) {
+    .fl { display: none; }
+  }
+  .ar { fill: var(--c); stroke: #fff; stroke-linejoin: round; paint-order: stroke; }
+
+  .ld path { fill: none; stroke: var(--fg); stroke-width: 2.2; }
+  .ld path.h { stroke: #fff; stroke-width: 6; stroke-opacity: 0.85; }
+  .ld circle { fill: #fff; stroke: var(--fg); stroke-width: 3.4; }
+
+  .tf-plant-view > b {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: clamp(11.5px, 1.05vw, 16px);
+    line-height: 1.3;
+    color: var(--fg);
+    background: #fff;
+    border-radius: 3px;
+    padding: 0.5em 0.8em;
+    box-shadow: 0 4px 14px rgba(16, 20, 24, 0.14);
+  }
+  .tf-plant-view > b[data-c] { border-left: 4px solid var(--c); }
+  .tf-plant-view > b span + span { font-weight: 500; color: var(--fg-3); }
+
+  .tf-plant i {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--fg);
+    color: #fff;
+    font: 600 11.5px/1 var(--font-body);
+  }
+  .tf-plant-view > i {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  /* Un circuito aislado: los otros quedan apenas marcados. */
+  [data-iso] .tf-plant-view [data-c] { opacity: 0.1; }
+  [data-iso='1'] .tf-plant-view [data-c='1'],
+  [data-iso='2'] .tf-plant-view [data-c='2'],
+  [data-iso='3'] .tf-plant-view [data-c='3'],
+  [data-iso='4'] .tf-plant-view [data-c='4'] { opacity: 1; }
+
+  .tf-plant-legend {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .tf-plant-legend button {
+    appearance: none;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: var(--bg);
+    border: 0;
+    border-top: 4px solid var(--c);
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    transition: background 0.25s;
+  }
+  .tf-plant-legend button:hover { background: var(--bg-2); }
+  .tf-plant-legend button[aria-pressed='true'] { background: var(--bg-3); }
+  .tf-plant-legend button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .nm { font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--fg); }
+  .sb { font-size: 12.5px; line-height: 1.45; color: var(--fg-3); }
+
+  .tf-plant-eq { display: none; }
+
+  @media (max-width: 860px) {
+    /* A sangre: en un teléfono cada píxel de dibujo cuenta. */
+    .tf-plant-frame { margin-inline: calc(var(--pad-x) * -1); border-inline: 0; }
+    .tf-plant-view[data-view='ancho'] { display: none; }
+    .tf-plant-view[data-view='alto'] { display: block; }
+    .tf-plant-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1.3;
+      color: var(--fg-2);
+    }
+    .tf-plant-eq li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .tf-plant-eq i { flex: 0 0 auto; }
+    .tf-plant-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
