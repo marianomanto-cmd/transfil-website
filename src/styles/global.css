@@ -4458,3 +4458,6 @@ main section[id] { scroll-margin-top: var(--header-h); }
   .tf-radar-label:not(.is-hq) { display: none; }
   .tf-radar-label.is-hq { font-size: 6.3px; }
 }
+
+/* La ficha de páginas va a la derecha: a la izquierda tapaba el logo de la tapa. */
+.tf-catalog-cover-tag { justify-content: flex-end; }
