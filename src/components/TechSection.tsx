@@ -19,7 +19,9 @@ const WIDE = '(min-width: 1081px)';
 // fluidos la portada es la foto de los filtros de banda: la general muestra
 // material acopiado detrás del equipo.
 const FRAMING: Record<string, { src?: string; tall: string; slim: string; wide: string }> = {
-  conveyors: { tall: '50% 50%', slim: '46% 50%', wide: '50% 60%' },
+  // Transportador de viruta propio (foto de Trans-Fil), con el fondo del
+  // taller desenfocado.
+  conveyors: { src: '/img/t01-hinged-conveyor.webp', tall: '24% 50%', slim: '30% 50%', wide: '50% 12%' },
   washing: { tall: '65% 50%', slim: '62% 50%', wide: '50% 62%' },
   filtration: { src: '/img/t02-band-filters.webp', tall: '26% 50%', slim: '25% 50%', wide: '50% 40%' },
   // Foto de Rizky Nuriman en Unsplash (Ws8SCmDS9mw), licencia Unsplash: uso
