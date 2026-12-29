@@ -30,7 +30,7 @@ const { flow } = Astro.props;
       <span class="tf-mono tf-flow-step">01</span>
       <span class="tf-flow-label">{flow.dirty}</span>
     </div>
-    <div class="tf-flow-view" data-area="ir" data-kind="pipe"><LoopClip name="flow-dirty" w={840} h={600} /></div>
+    <div class="tf-flow-view" data-area="ir" data-kind="pipe"><LoopClip name="flow-dirty" w={720} h={514} /></div>
     <p class="tf-flow-legend" data-area="il">
       <span class="tf-flow-note"><span class="tf-flow-key" data-k="dirty"></span>{flow.fluid}</span>
       <span class="tf-flow-note"><span class="tf-flow-key" data-k="solids"></span>{flow.solids}</span>
@@ -44,7 +44,7 @@ const { flow } = Astro.props;
       <span class="tf-flow-label">{flow.filter}</span>
       <span class="tf-mono tf-flow-stages">{flow.stages}</span>
     </div>
-    <div class="tf-flow-view" data-area="mo" data-kind="module"><LoopClip name="flow-filter" w={1200} h={675} /></div>
+    <div class="tf-flow-view" data-area="mo" data-kind="module"><LoopClip name="flow-filter" w={1040} h={584} /></div>
     <p class="tf-flow-legend" data-area="mf">
       <span class="tf-flow-note"><span class="tf-flow-key" data-k="solids"></span>{flow.retained}</span>
       <span class="tf-flow-note"><span class="tf-flow-key" data-k="clean"></span>{flow.separation}</span>
@@ -57,7 +57,7 @@ const { flow } = Astro.props;
       <span class="tf-mono tf-flow-step">03</span>
       <span class="tf-flow-label">{flow.clean}</span>
     </div>
-    <div class="tf-flow-view" data-area="or" data-kind="pipe"><LoopClip name="flow-clean" w={840} h={600} /></div>
+    <div class="tf-flow-view" data-area="or" data-kind="pipe"><LoopClip name="flow-clean" w={720} h={514} /></div>
     <p class="tf-flow-legend" data-area="ol">
       <span class="tf-flow-note"><span class="tf-flow-key" data-k="clean"></span>{flow.fluid}</span>
     </p>

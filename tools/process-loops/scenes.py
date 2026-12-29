@@ -265,9 +265,9 @@ def a04():
         a,b=min(x,x+s*t),max(x,x+s*t); box('cabina-lado',a,b,-H,H,2.44,zt,'stain',.003); box('cabina-lado',a,b,.30,H,1.48,2.44,'stain',.003); box('cabina-lado',a,b,-H,H,1.46,1.76,'stain',.003)
         box('canto',a-.002,b+.002,-H-.006,-H,2.44,zt,'white',0); box('canto',a-.002,b+.002,-H-.006,-H,1.46,1.76,'white',0)
     # cinta
-    P=.68; pt=P/8; n=int(5.8/pt); V=[box('malla',-pt*.36,pt*.36,-.27,.27,-.010,.010,'steel',.003) for i in range(n)]
-    Fn(lambda t:[o.__setattr__('location',(-3.2+i*pt+P*t,0,zb-.012)) for i,o in enumerate(V)])
-    for y in (-.30,.29): box('cinta-larg',-2.5,2.5,y-.012,y+.012,zb-.075,zb-.0,'gl',.004)
+    P=.68; pt=P/8; n=int(12/pt); V=[box('malla',-pt*.36,pt*.36,-.27,.27,-.010,.010,'steel',.003) for i in range(n)]
+    Fn(lambda t:[o.__setattr__('location',(-6+i*pt+P*t,0,zb-.012)) for i,o in enumerate(V)])
+    for y in (-.30,.29): box('cinta-larg',-6,6,y-.012,y+.012,zb-.075,zb-.0,'gl',.004)
     for x in np.arange(-1.9,2,.34): cyl('cinta-rod',.026,-.29,.29,'g2','y',(x,0,zb-.05),seg=18)
     # material: suciedad que desaparece al avanzar en el túnel (x del mundo)
     m=mat('pz','#c9ced3',.28,1); nt=m.node_tree; b=nt.nodes['Principled BSDF']; geo=nt.nodes.new('ShaderNodeNewGeometry'); sx=nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Position'],sx.inputs[0]); tc=nt.nodes.new('ShaderNodeTexCoord'); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=9; no.inputs['Detail'].default_value=5; nt.links.new(tc.outputs['Object'],no.inputs['Vector'])
@@ -275,10 +275,10 @@ def a04():
     mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[6].default_value=srgb('#c9ced3'); mx.inputs[7].default_value=srgb('#5a3716'); nt.links.new(st.outputs[0],mx.inputs[0]); nt.links.new(mx.outputs[2],b.inputs['Base Color'])
     iv=nt.nodes.new('ShaderNodeMath'); iv.operation='SUBTRACT'; iv.inputs[0].default_value=1; nt.links.new(st.outputs[0],iv.inputs[1]); nt.links.new(iv.outputs[0],b.inputs['Metallic']); rg=nt.nodes.new('ShaderNodeMapRange'); rg.inputs[3].default_value=.24; rg.inputs[4].default_value=.42; nt.links.new(st.outputs[0],rg.inputs[0]); nt.links.new(rg.outputs[0],b.inputs['Roughness'])
     E=[]
-    for k in range(8):
+    for k in range(16):
         e=D.objects.new('pieza',None); lib.COL.objects.link(e); E.append(e)
         for o in pieza(): o.parent=e; o.scale=(1.12,)*3 if 0 else (1,)*3
-    Fn(lambda t:[e.__setattr__('location',(-3.06+k*P+P*t,0,zb)) for k,e in enumerate(E)])
+    Fn(lambda t:[e.__setattr__('location',(-5.78+k*P+P*t,0,zb)) for k,e in enumerate(E)])
     # spray arriba y abajo
     xr=1.72; flowpipe('retorno',[(1.15,.36,.30),(xr,.36,.30),(xr,.36,3.14),(.62,.36,3.14),(.62,.0,3.14)],.045,R=.12); flange((1.175,.36,.30),'x',.045,'blue',6,s=.8); flowpipe('colector',[(.66,.0,3.14),(-.70,.0,3.14)],.045,R=.1)
     for i,x in enumerate((-.60,.0,.60)):
