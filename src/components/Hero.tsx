@@ -137,7 +137,7 @@ export function Hero({ hero: c, chips, workshopActive }: Props) {
       </div>
       <div className="tf-hero-meta">
         <span className="tf-hero-meta-line">
-          {chips.established}, {chips.argentina}
+          {chips.established}
         </span>
         <span className="tf-hero-status">
           <i className="tf-dot" /> {workshopActive}
