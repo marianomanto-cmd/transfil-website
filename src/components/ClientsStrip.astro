@@ -1,0 +1,42 @@
+---
+// Clientes a la vista apenas entra el visitante: los mismos nombres que ya
+// están en Industrias (TF_CLIENTS), quietos y en una sola fila.
+import type { Lang } from '../i18n/content';
+
+const NAMES = ['ACINDAR', 'TENARIS', 'ALUAR', 'RENAULT', 'VOLKSWAGEN', 'TOYOTA', 'IVECO', 'FIAT'];
+const LABEL: Record<Lang, string> = {
+  es: 'Algunos de nuestros clientes',
+  en: 'Some of our clients',
+  pt: 'Alguns dos nossos clientes',
+};
+const { lang } = Astro.props as { lang: Lang };
+---
+<div class="tf-clients" data-track-zone="clients">
+  <p id="tf-clients-label">{LABEL[lang]}</p>
+  <ul aria-labelledby="tf-clients-label">
+    {NAMES.map((name) => <li>{name}</li>)}
+  </ul>
+</div>
+<style>
+  .tf-clients {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3vw, 56px);
+    padding: 0 var(--pad-x);
+    min-height: 104px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .tf-clients p { margin: 0; flex: none; max-width: 8.5em; font-size: 15px; line-height: 1.35; color: var(--fg-2); }
+  .tf-clients ul { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+  .tf-clients li { font-family: var(--font-display); font-weight: 600; font-size: clamp(16px, 1.45vw, 23px); line-height: 1.2; color: #4a525c; white-space: nowrap; }
+  @media (max-width: 1080px) {
+    .tf-clients { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 22px 24px; }
+    .tf-clients p { max-width: none; }
+    .tf-clients ul { width: 100%; display: grid; grid-template-columns: repeat(4, auto); }
+  }
+  @media (max-width: 640px) {
+    .tf-clients ul { grid-template-columns: repeat(2, 1fr); gap: 12px 24px; }
+    .tf-clients li { font-size: 18px; }
+  }
+</style>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { CONTENT } from '../../i18n/content';
 import { Header } from '../../components/Header';
 import { Hero } from '../../components/Hero';
+import ClientsStrip from '../../components/ClientsStrip.astro';
 import { TechSection } from '../../components/TechSection';
 import AplicacionesSection from '../../components/AplicacionesSection.astro';
 import { CatalogsSection } from '../../components/CatalogsSection';
@@ -26,6 +27,7 @@ const content = CONTENT.pt;
       workshopActive={content.workshopActive}
       client:load
     />
+    <ClientsStrip lang="pt" />
     <TechSection capabilities={content.capabilities} tech={content.tech} client:visible />
     <AplicacionesSection content={content} />
     <CatalogsSection

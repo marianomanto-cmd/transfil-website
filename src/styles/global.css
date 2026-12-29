@@ -4385,3 +4385,17 @@ main section[id] { scroll-margin-top: var(--header-h); }
   .tf-wa-fab.is-form { padding: 12px 16px; border-radius: 999px; }
   .tf-wa-fab.is-form span { display: inline; }
 }
+
+/* Primera pantalla: en computadora entran el título, los botones, los
+   números y los clientes sin bajar. Solo cambia el aire entre bloques. */
+@media (min-width: 1081px) {
+  .tf-hero { min-height: calc(100svh - 104px); padding-top: calc(var(--header-h) + 36px); padding-bottom: 28px; }
+  .tf-hero-meta { margin-bottom: clamp(24px, 4vh, 72px); }
+  .tf-hero-type { justify-content: space-between; }
+  .tf-hero .tf-display { margin-bottom: clamp(20px, 3.4vh, 64px); }
+  .tf-hero-bot { margin-bottom: clamp(24px, 3.6vh, 72px); }
+  .tf-hero-stats { padding-top: 8px; }
+  .tf-hero .tf-stat { padding-top: 16px; }
+  .tf-hero .tf-stat dt { margin-bottom: 8px; }
+  .tf-hero .tf-hero-scroll { display: none; }
+}
