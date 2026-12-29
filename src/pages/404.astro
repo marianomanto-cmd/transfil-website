@@ -19,21 +19,21 @@ const OTHER_LABEL: Record<Lang, string> = {
 const COPY: Record<Lang, { tag: string; title: string; sub: string; cta: string; doc: string }> = {
   es: {
     doc: 'Página no encontrada (404) · Trans-Fil',
-    tag: '[ 404 — Página no encontrada ]',
+    tag: 'Error 404',
     title: 'No encontramos esa ruta.',
     sub: 'Es posible que la página haya sido movida o que la dirección esté mal escrita. Volvé al inicio para seguir explorando Trans-Fil.',
     cta: 'Volver al inicio',
   },
   en: {
     doc: 'Page not found (404) · Trans-Fil',
-    tag: '[ 404 — Page not found ]',
+    tag: 'Error 404',
     title: "We couldn't find that page.",
     sub: 'The page may have moved or the URL may be mistyped. Head back to the home page to keep exploring Trans-Fil.',
     cta: 'Back to home',
   },
   pt: {
     doc: 'Página não encontrada (404) · Trans-Fil',
-    tag: '[ 404 — Página não encontrada ]',
+    tag: 'Erro 404',
     title: 'Não encontramos essa página.',
     sub: 'A página pode ter sido movida ou o endereço pode estar errado. Volte ao início para continuar explorando a Trans-Fil.',
     cta: 'Voltar ao início',
@@ -50,7 +50,7 @@ const others = (Object.keys(COPY) as Lang[]).filter((l) => l !== lang);
 ---
 <Base lang={lang} content={content} pathname="/404" noindex meta={{ title: copy.doc }}>
   <main id="main" class="tf-404" data-track-zone="404">
-    <span class="tf-mono tf-404-code">{copy.tag}</span>
+    <span class="tf-404-code">{copy.tag}</span>
     <h1 class="tf-404-title">{copy.title}</h1>
     <p class="tf-404-sub">{copy.sub}</p>
     <div class="tf-404-actions">
@@ -80,21 +80,19 @@ const others = (Object.keys(COPY) as Lang[]).filter((l) => l !== lang);
   }
   .tf-404-code {
     color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 15px;
   }
   .tf-404-title {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
     font-size: clamp(40px, 7vw, 88px);
     line-height: 1;
-    letter-spacing: -0.025em;
     margin: 0;
     text-wrap: balance;
   }
   .tf-404-sub {
-    font-size: clamp(15px, 1.2vw, 18px);
+    font-size: clamp(17px, 1.25vw, 19px);
     color: var(--fg-2);
     line-height: 1.55;
     max-width: 56ch;

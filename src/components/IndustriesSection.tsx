@@ -70,7 +70,7 @@ export function IndustriesSection({ industries: c, lang, ui }: Props) {
           <ul className="tf-coverage-list" aria-hidden="true">
             {c.coverage.map((name) => (
               <li key={name} className="tf-coverage-list-item">
-                <span className="tf-mono">→</span> {name}
+                {name}
               </li>
             ))}
           </ul>
@@ -95,18 +95,15 @@ export function IndustriesSection({ industries: c, lang, ui }: Props) {
               onClick={() => pickTab(t)}
             >
               <span>{t.label}</span>
-              <span className="tf-tab-count tf-mono">{String(count).padStart(2, '0')}</span>
+              <span className="tf-tab-count">{count}</span>
             </button>
           );
         })}
       </div>
       <div className="tf-industries-meta">
-        <span className="tf-industries-count">
-          <b>{String(items.length).padStart(2, '0')}</b> · {c.tabs.find((t) => t.id === tab)?.label}
-        </span>
         <button
           type="button"
-          className="tf-mono tf-marquee-toggle"
+          className="tf-marquee-toggle"
           onClick={() => setPaused((p) => !p)}
         >
           <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">

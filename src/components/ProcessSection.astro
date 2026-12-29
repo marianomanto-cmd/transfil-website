@@ -19,7 +19,7 @@ const c = content.process;
     {c.steps.map((s) => (
       <li class="node">
         <div class="node-head">
-          <span class="node-num">{s.n}</span>
+          <span class="node-num">{Number(s.n)}</span>
           <span class="node-dot" aria-hidden="true"></span>
         </div>
         <h3 class="node-title">{s.t}</h3>
@@ -54,7 +54,7 @@ const c = content.process;
     background-size: cover;
     background-position: center;
     color: var(--tf-text);
-    font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: var(--font-body);
     padding: 96px 8vw 80px;
     min-height: 720px;
   }
@@ -87,8 +87,7 @@ const c = content.process;
   }
 
   .section-proceso .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.3em;
+    font-size: 15px;
     color: var(--tf-text-2);
     font-weight: 500;
     display: inline-flex;
@@ -107,15 +106,15 @@ const c = content.process;
     font-size: clamp(28px, 4.2vw, 52px);
     line-height: 1.08;
     font-weight: 600;
-    letter-spacing: -0.02em;
     margin: 0 0 22px;
     max-width: 880px;
     font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
     color: var(--fg);
   }
 
   .section-proceso .lead {
-    font-size: clamp(15px, 1.2vw, 18px);
+    font-size: clamp(17px, 1.25vw, 19px);
     line-height: 1.6;
     color: var(--tf-text-2);
     max-width: 580px;
@@ -147,8 +146,7 @@ const c = content.process;
     margin-bottom: 18px;
   }
   .section-proceso .node-num {
-    font-size: 11px;
-    letter-spacing: 0.22em;
+    font-size: 14px;
     color: var(--tf-accent);
     font-weight: 600;
   }
@@ -159,14 +157,14 @@ const c = content.process;
     background: var(--tf-accent);
   }
   .section-proceso .node-title {
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
     margin: 0 0 10px;
     color: var(--fg);
     line-height: 1.25;
   }
   .section-proceso .node-desc {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.55;
     color: var(--tf-text-3);
     margin: 0;

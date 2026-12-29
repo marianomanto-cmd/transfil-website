@@ -73,6 +73,8 @@ export type Content = {
       title: string;
       items: string[];
       close: string;
+    /** Unidad del conteo de páginas de los catálogos. */
+    pages: string;
       /** Mono label over the demonstrative "02 / 06" readout — it names the
           threshold stated in `close`, not an answer the visitor gave. */
       threshold: string;
@@ -207,7 +209,7 @@ export const CONTENT: Record<Lang, Content> = {
       stat4: { v: '24/7', l: 'Soporte de planta' },
     },
     capabilities: {
-      eyebrow: '[ 02 — Capacidades ]',
+      eyebrow: 'Capacidades',
       title: 'Cuatro líneas. Una sola ingeniería.',
       sub: 'Cada equipo se diseña sobre el proceso productivo real y se integra al flujo existente sin interrumpirlo.',
     },
@@ -258,7 +260,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
     ],
     applications: {
-      eyebrow: '[ 03 — Aplicaciones ]',
+      eyebrow: 'Aplicaciones',
       title: 'El costo que no se ve.',
       intro: 'Muchas plantas descartan el refrigerante cuando se ensucia — después de que ya desgastó las herramientas, dañó la bomba y frenó la línea. La filtración, el transporte de viruta y el lavado no son accesorios: protegen los activos que ya pagó.',
       kicker: ['Filtración', 'Recuperación', 'Vida útil'],
@@ -279,7 +281,7 @@ export const CONTENT: Record<Lang, Content> = {
         dirty: 'Fluido sucio',
         filter: 'Filtración',
         clean: 'Flujo estable',
-        stages: '03 etapas',
+        stages: '3 etapas',
         fluid: 'fluido',
         solids: 'sólidos',
         retained: 'sólidos retenidos',
@@ -293,7 +295,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Rodillos + tubo',
           problem: 'El lubricante se carga de finos metálicos y aceite atrapado. El fluido degradado lubrica peor y acelera el desgaste de rodillos y matrices; aparecen marcas en la superficie del tubo y aumenta el scrap.',
           install: 'Filtración centralizada + separación magnética + recuperación de aceite.',
-          benefit: 'Protege el herramental de conformado · multiplica la vida del fluido.',
+          benefit: 'Protege el herramental de conformado, multiplica la vida del fluido.',
           link: { page: 'conformado', label: 'Ver solución' },
         },
         {
@@ -302,7 +304,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Torno + viruta',
           problem: 'La viruta se acumula y los finos recirculan en el refrigerante; el aceite de guías lo contamina. El resultado: desgaste de herramienta, daño en bombas y husillos, y paros para limpiar a mano.',
           install: 'Transporte de viruta centralizado + filtro de banda + separador magnético.',
-          benefit: 'Más vida de herramienta · menos paros · refrigerante limpio.',
+          benefit: 'Más vida de herramienta, menos paros, refrigerante limpio.',
           link: { page: 'mecanizado', label: 'Ver solución' },
         },
         {
@@ -311,7 +313,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Muela + refrigeración',
           problem: 'La viruta abrasiva fina es casi invisible, pero arruina el acabado y desgasta la muela si no se retira del fluido. La tolerancia se vuelve inestable lote a lote.',
           install: 'Filtración fina (banda o papel) + separación magnética de alta eficiencia.',
-          benefit: 'Acabado estable · más vida de muela · refrigerante claro.',
+          benefit: 'Acabado estable, más vida de muela, refrigerante claro.',
         },
         {
           code: 'A04',
@@ -319,7 +321,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Túnel + spray',
           problem: 'Las piezas llegan con aceite y viruta al ensamble, la soldadura o el pintado. El lavado manual es inconsistente y se vuelve un cuello de botella en la línea.',
           install: 'Lavadora industrial (pasante, rotativa o cabina) con filtración integrada y control PLC.',
-          benefit: 'Limpieza repetible · más throughput · baño de mayor vida.',
+          benefit: 'Limpieza repetible, más throughput, baño de mayor vida.',
         },
       ],
       custom: {
@@ -342,7 +344,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
     },
     catalogs: {
-      eyebrow: '[ 04 — Descargas ]',
+      eyebrow: 'Descargas',
       title: 'Descargue nuestros catálogos.',
       sub: 'Especificaciones, esquemas de funcionamiento y modelos disponibles para cada línea. PDF imprimible.',
       items: [
@@ -353,7 +355,7 @@ export const CONTENT: Record<Lang, Content> = {
       cta: 'Ver catálogo',
     },
     process: {
-      eyebrow: 'PROCESO',
+      eyebrow: 'Proceso',
       title: 'Diseñamos, fabricamos y acompañamos cada equipo.',
       lead: 'De la primera visita a tu planta al soporte continuo después de la puesta en marcha. Un solo equipo, un solo responsable.',
       steps: [
@@ -365,7 +367,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     services: {
-      eyebrow: '[ 05 — Servicios ]',
+      eyebrow: 'Servicios',
       title: 'Más allá de la entrega.',
       sub: 'Una máquina industrial dura décadas si recibe la atención adecuada. Acompañamos cada equipo durante toda su vida útil.',
       items: [
@@ -376,7 +378,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     industries: {
-      eyebrow: '[ 06 — Industrias ]',
+      eyebrow: 'Industrias',
       title: 'Donde se trabaja el metal,', title2: 'ahí estamos.',
       sub: 'Tres décadas integrando equipos en plantas siderúrgicas, automotrices, de oil & gas y de máquinas-herramienta en Argentina y la región.',
       tabs: [
@@ -394,7 +396,7 @@ export const CONTENT: Record<Lang, Content> = {
       play: 'Reanudar',
     },
     history: {
-      eyebrow: '[ 07 — Historia ]',
+      eyebrow: 'Historia',
       title: 'Desde 1987, en el mismo taller.',
       body: 'Trans-Fil nació en Córdoba como un taller especializado en filtración de refrigerantes para la industria metalúrgica. Tres generaciones después, continuamos diseñando cada máquina con la misma dedicación inicial.',
       milestones: [
@@ -407,7 +409,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     contact: {
-      eyebrow: '[ 08 — Contacto ]',
+      eyebrow: 'Contacto',
       title: 'Cuéntenos sobre su proceso.',
       sub: 'Un asesor técnico responderá en menos de 24h hábiles. Si lo prefiere, escríbanos directamente.',
       form: {
@@ -428,8 +430,8 @@ export const CONTENT: Record<Lang, Content> = {
       addressLabel: 'Dirección',
     },
     footer: { tag: 'Maquinaria industrial especializada', rights: 'Todos los derechos reservados.', built: 'Trans-Fil S.R.L.' },
-    chips: { established: 'EST. 1987', argentina: 'CÓRDOBA · ARGENTINA', iso: 'ISO 9001' },
-    workshopActive: 'Taller · Activo',
+    chips: { established: 'Desde 1987', argentina: 'Córdoba, Argentina', iso: 'ISO 9001' },
+    workshopActive: 'Taller activo',
     whatsappMessage: 'Hola, los contacto desde el sitio web de Trans-Fil.',
     langSwitch: { es: 'ES', en: 'EN', pt: 'PT' },
     backToTop: 'Volver arriba',
@@ -437,14 +439,15 @@ export const CONTENT: Record<Lang, Content> = {
       skipToContent: 'Saltar al contenido',
       aboutHeading: 'Sobre Trans-Fil',
       faqHeading: 'Preguntas frecuentes',
-      symptom: 'SÍNTOMA',
-      solution: 'SOLUCIÓN',
-      benefit: 'BENEFICIO',
+      symptom: 'Síntoma',
+      solution: 'Solución',
+      benefit: 'Beneficio',
       diagram: 'Diagrama',
       metricsTitle: 'Resultados típicos de la inversión',
       download: 'Descargar',
       close: 'Cerrar',
-      coverage: 'COBERTURA',
+      pages: 'páginas',
+      coverage: 'Cobertura',
       countriesReached: 'Países alcanzados',
     },
     about: 'Trans-Fil S.R.L. es un fabricante argentino de maquinaria industrial especializada, fundado en 1987 en Córdoba. Diseña, fabrica y mantiene transportadores de viruta, sistemas de lavado industrial, equipos de filtración y tratamiento de fluidos refrigerantes, y maquinaria de corte láser y plasma. Su planta está en Francisco de Arteaga 2895, Córdoba, Argentina. Atiende a más de 120 clientes industriales en 14 países —Argentina, Brasil, Chile, Perú, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, México, Estados Unidos, República Dominicana, Puerto Rico y España— principalmente de los rubros siderúrgico, automotriz, oil & gas y máquinas-herramienta. Provee servicios complementarios de reparación, retrofitting, mantenimiento programado e ingeniería a medida.',
@@ -523,7 +526,7 @@ export const CONTENT: Record<Lang, Content> = {
       stat4: { v: '24/7', l: 'Plant support' },
     },
     capabilities: {
-      eyebrow: '[ 02 — Capabilities ]',
+      eyebrow: 'Capabilities',
       title: 'Four product lines. One engineering team.',
       sub: 'Each unit is engineered around the actual production process and slots into the existing line without disrupting it.',
     },
@@ -574,7 +577,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
     ],
     applications: {
-      eyebrow: '[ 03 — Applications ]',
+      eyebrow: 'Applications',
       title: 'The cost you don\'t see.',
       intro: 'Many plants discard coolant once it gets dirty — after it has already worn the tooling, damaged the pump and stopped the line. Filtration, chip transport and washing aren\'t accessories: they protect the assets you\'ve already paid for.',
       kicker: ['Filtration', 'Recovery', 'Service life'],
@@ -595,7 +598,7 @@ export const CONTENT: Record<Lang, Content> = {
         dirty: 'Dirty fluid',
         filter: 'Filtration',
         clean: 'Stable flow',
-        stages: '03 stages',
+        stages: '3 stages',
         fluid: 'fluid',
         solids: 'solids',
         retained: 'solids retained',
@@ -609,7 +612,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Rolls + tube',
           problem: 'The lubricant loads up with metal fines and tramp oil. The degraded fluid lubricates worse and accelerates roll and die wear; marks appear on the tube surface and scrap climbs.',
           install: 'Centralized filtration + magnetic separation + oil recovery.',
-          benefit: 'Protects forming tooling · multiplies fluid life.',
+          benefit: 'Protects forming tooling, multiplies fluid life.',
           link: { page: 'conformado', label: 'See the solution' },
         },
         {
@@ -618,7 +621,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Lathe + chips',
           problem: 'Chips build up and the fines recirculate in the coolant; way-lube contaminates it further. The result: tool wear, damage to pumps and spindles, and stoppages to clean by hand.',
           install: 'Centralized chip transport + belt filter + magnetic separator.',
-          benefit: 'Longer tool life · fewer stoppages · clean coolant.',
+          benefit: 'Longer tool life, fewer stoppages, clean coolant.',
           link: { page: 'mecanizado', label: 'See the solution' },
         },
         {
@@ -627,7 +630,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Wheel + coolant',
           problem: 'Fine abrasive swarf is nearly invisible, but it ruins the finish and wears the wheel if it isn\'t taken out of the fluid. Tolerance drifts batch to batch.',
           install: 'Fine filtration (belt or paper) + high-efficiency magnetic separation.',
-          benefit: 'Stable finish · longer wheel life · clear coolant.',
+          benefit: 'Stable finish, longer wheel life, clear coolant.',
         },
         {
           code: 'A04',
@@ -635,7 +638,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Tunnel + spray',
           problem: 'Parts reach assembly, welding or paint with oil and chips still on them. Manual washing is inconsistent and becomes a bottleneck on the line.',
           install: 'Industrial washer (pass-through, rotary or cabinet) with integrated filtration and PLC control.',
-          benefit: 'Repeatable cleanliness · higher throughput · longer bath life.',
+          benefit: 'Repeatable cleanliness, higher throughput, longer bath life.',
         },
       ],
       custom: {
@@ -658,7 +661,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
     },
     catalogs: {
-      eyebrow: '[ 04 — Downloads ]',
+      eyebrow: 'Downloads',
       title: 'Download our catalogs.',
       sub: 'Specifications, operating diagrams and available models for each line. Printable PDF.',
       items: [
@@ -669,7 +672,7 @@ export const CONTENT: Record<Lang, Content> = {
       cta: 'View catalog',
     },
     process: {
-      eyebrow: 'PROCESS',
+      eyebrow: 'Process',
       title: 'We design, build and support every machine.',
       lead: 'From the first plant visit to continuous support after commissioning. One team, one point of accountability.',
       steps: [
@@ -681,7 +684,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     services: {
-      eyebrow: '[ 05 — Services ]',
+      eyebrow: 'Services',
       title: 'Beyond the delivery.',
       sub: 'Industrial machinery lasts decades when properly cared for. We support every unit throughout its working life.',
       items: [
@@ -692,7 +695,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     industries: {
-      eyebrow: '[ 06 — Industries ]',
+      eyebrow: 'Industries',
       title: 'Wherever metal is worked,', title2: 'we\'re there.',
       sub: 'Three decades integrating equipment in steel mills, automotive plants, oil & gas facilities and machine-tool factories in 14 countries, from Argentina to the United States.',
       tabs: [
@@ -710,7 +713,7 @@ export const CONTENT: Record<Lang, Content> = {
       play: 'Play',
     },
     history: {
-      eyebrow: '[ 07 — History ]',
+      eyebrow: 'History',
       title: 'Since 1987, from the same plant.',
       body: 'Trans-Fil started in Córdoba as a company specialized in coolant filtration for the metalworking industry. Three generations later, we still design every machine as if it were the first.',
       milestones: [
@@ -723,7 +726,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     contact: {
-      eyebrow: '[ 08 — Contact ]',
+      eyebrow: 'Contact',
       title: 'Tell us about your process.',
       sub: 'A technical advisor will respond in under 24 business hours. Or write us directly.',
       form: {
@@ -744,8 +747,8 @@ export const CONTENT: Record<Lang, Content> = {
       addressLabel: 'Address',
     },
     footer: { tag: 'Specialized industrial machinery', rights: 'All rights reserved.', built: 'Trans-Fil S.R.L.' },
-    chips: { established: 'EST. 1987', argentina: 'CÓRDOBA · ARGENTINA', iso: 'ISO 9001' },
-    workshopActive: 'Plant · Active',
+    chips: { established: 'Since 1987', argentina: 'Córdoba, Argentina', iso: 'ISO 9001' },
+    workshopActive: 'Plant active',
     whatsappMessage: 'Hi, I\'m contacting you from the Trans-Fil website.',
     langSwitch: { es: 'ES', en: 'EN', pt: 'PT' },
     backToTop: 'Back to top',
@@ -753,14 +756,15 @@ export const CONTENT: Record<Lang, Content> = {
       skipToContent: 'Skip to content',
       aboutHeading: 'About Trans-Fil',
       faqHeading: 'Frequently asked questions',
-      symptom: 'SYMPTOM',
-      solution: 'SOLUTION',
-      benefit: 'BENEFIT',
+      symptom: 'Symptom',
+      solution: 'Solution',
+      benefit: 'Benefit',
       diagram: 'Machine diagram',
       metricsTitle: 'Typical investment results',
       download: 'Download',
       close: 'Close',
-      coverage: 'COVERAGE',
+      pages: 'pages',
+      coverage: 'Coverage',
       countriesReached: 'Countries reached',
     },
     about: 'Trans-Fil S.R.L. is an Argentine manufacturer of specialized industrial machinery, founded in 1987 in Córdoba. It designs, builds and maintains chip conveyors, industrial washing systems, coolant filtration and fluid treatment equipment, and laser and plasma cutting machinery. Its plant is located at Francisco de Arteaga 2895, Córdoba, Argentina. Trans-Fil serves over 120 industrial customers across 14 countries —Argentina, Brazil, Chile, Peru, Bolivia, Paraguay, Uruguay, Colombia, Ecuador, Mexico, United States, Dominican Republic, Puerto Rico and Spain— primarily in the steel, automotive, oil & gas and machine-tool sectors. The company also provides repairs, retrofitting, scheduled maintenance and custom engineering services.',
@@ -839,7 +843,7 @@ export const CONTENT: Record<Lang, Content> = {
       stat4: { v: '24/7', l: 'Suporte em planta' },
     },
     capabilities: {
-      eyebrow: '[ 02 — Capacidades ]',
+      eyebrow: 'Capacidades',
       title: 'Quatro linhas. Uma só engenharia.',
       sub: 'Cada equipamento é projetado sobre o processo produtivo real e entra no fluxo existente sem interrompê-lo.',
     },
@@ -890,7 +894,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
     ],
     applications: {
-      eyebrow: '[ 03 — Aplicações ]',
+      eyebrow: 'Aplicações',
       title: 'O custo que não se vê.',
       intro: 'Muitas plantas descartam o fluido de corte quando ele suja — depois de já ter desgastado as ferramentas, danificado a bomba e parado a linha. Filtragem, transporte de cavaco e lavagem não são acessórios: protegem os ativos que você já pagou.',
       kicker: ['Filtragem', 'Recuperação', 'Vida útil'],
@@ -911,7 +915,7 @@ export const CONTENT: Record<Lang, Content> = {
         dirty: 'Fluido sujo',
         filter: 'Filtragem',
         clean: 'Fluxo estável',
-        stages: '03 etapas',
+        stages: '3 etapas',
         fluid: 'fluido',
         solids: 'sólidos',
         retained: 'sólidos retidos',
@@ -925,7 +929,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Roletes + tubo',
           problem: 'O lubrificante se carrega de finos metálicos e óleo tramp. O fluido degradado lubrifica pior e acelera o desgaste de roletes e matrizes; aparecem marcas na superfície do tubo e a sucata aumenta.',
           install: 'Filtragem centralizada + separação magnética + recuperação de óleo.',
-          benefit: 'Protege o ferramental de conformação · multiplica a vida do fluido.',
+          benefit: 'Protege o ferramental de conformação, multiplica a vida do fluido.',
           link: { page: 'conformado', label: 'Ver a solução' },
         },
         {
@@ -934,7 +938,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Torno + cavaco',
           problem: 'O cavaco se acumula e os finos recirculam no fluido de corte; o óleo de barramento o contamina. O resultado: desgaste de ferramenta, dano em bombas e eixos-árvore, e paradas para limpeza manual.',
           install: 'Transporte de cavaco centralizado + filtro de esteira + separador magnético.',
-          benefit: 'Mais vida de ferramenta · menos paradas · fluido limpo.',
+          benefit: 'Mais vida de ferramenta, menos paradas, fluido limpo.',
           link: { page: 'mecanizado', label: 'Ver a solução' },
         },
         {
@@ -943,7 +947,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Rebolo + refrigeração',
           problem: 'O cavaco abrasivo fino é quase invisível, mas arruína o acabamento e desgasta o rebolo se não for retirado do fluido. A tolerância fica instável de lote a lote.',
           install: 'Filtragem fina (esteira ou papel) + separação magnética de alta eficiência.',
-          benefit: 'Acabamento estável · mais vida de rebolo · fluido limpo.',
+          benefit: 'Acabamento estável, mais vida de rebolo, fluido limpo.',
         },
         {
           code: 'A04',
@@ -951,7 +955,7 @@ export const CONTENT: Record<Lang, Content> = {
       diagram: 'Túnel + spray',
           problem: 'As peças chegam com óleo e cavaco à montagem, à solda ou à pintura. A lavagem manual é inconsistente e vira gargalo na linha.',
           install: 'Lavadora industrial (passagem contínua, rotativa ou cabine) com filtragem integrada e controle CLP.',
-          benefit: 'Limpeza repetível · mais throughput · banho de maior vida.',
+          benefit: 'Limpeza repetível, mais throughput, banho de maior vida.',
         },
       ],
       custom: {
@@ -974,7 +978,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
     },
     catalogs: {
-      eyebrow: '[ 04 — Downloads ]',
+      eyebrow: 'Downloads',
       title: 'Baixe nossos catálogos.',
       sub: 'Especificações, esquemas de funcionamento e modelos disponíveis para cada linha. PDF para impressão.',
       items: [
@@ -985,7 +989,7 @@ export const CONTENT: Record<Lang, Content> = {
       cta: 'Ver catálogo',
     },
     process: {
-      eyebrow: 'PROCESSO',
+      eyebrow: 'Processo',
       title: 'Projetamos, fabricamos e acompanhamos cada equipamento.',
       lead: 'Da primeira visita à sua planta ao suporte contínuo depois do start-up. Uma só equipe, um só responsável.',
       steps: [
@@ -997,7 +1001,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     services: {
-      eyebrow: '[ 05 — Serviços ]',
+      eyebrow: 'Serviços',
       title: 'Além da entrega.',
       sub: 'Uma máquina industrial dura décadas se receber a atenção adequada. Acompanhamos cada equipamento durante toda a vida útil.',
       items: [
@@ -1008,7 +1012,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     industries: {
-      eyebrow: '[ 06 — Setores ]',
+      eyebrow: 'Setores',
       title: 'Onde se trabalha o metal,', title2: 'lá estamos.',
       sub: 'Três décadas integrando equipamentos em siderúrgicas, montadoras, plantas de óleo e gás e fábricas de máquinas-ferramenta na Argentina e na região.',
       tabs: [
@@ -1026,7 +1030,7 @@ export const CONTENT: Record<Lang, Content> = {
       play: 'Retomar',
     },
     history: {
-      eyebrow: '[ 07 — História ]',
+      eyebrow: 'História',
       title: 'Desde 1987, na mesma oficina.',
       body: 'A Trans-Fil nasceu em Córdoba como uma oficina especializada em filtragem de fluidos de corte para a indústria metalmecânica. Três gerações depois, seguimos projetando cada máquina com a mesma dedicação inicial.',
       milestones: [
@@ -1039,7 +1043,7 @@ export const CONTENT: Record<Lang, Content> = {
       ],
     },
     contact: {
-      eyebrow: '[ 08 — Contato ]',
+      eyebrow: 'Contato',
       title: 'Conte para nós sobre o seu processo.',
       sub: 'Um consultor técnico responde em menos de 24 h úteis. Se preferir, fale direto com a gente.',
       form: {
@@ -1060,8 +1064,8 @@ export const CONTENT: Record<Lang, Content> = {
       addressLabel: 'Endereço',
     },
     footer: { tag: 'Máquinas industriais especializadas', rights: 'Todos os direitos reservados.', built: 'Trans-Fil S.R.L.' },
-    chips: { established: 'EST. 1987', argentina: 'CÓRDOBA · ARGENTINA', iso: 'ISO 9001' },
-    workshopActive: 'Oficina · Ativa',
+    chips: { established: 'Desde 1987', argentina: 'Córdoba, Argentina', iso: 'ISO 9001' },
+    workshopActive: 'Oficina ativa',
     whatsappMessage: 'Olá, contato vocês pelo site da Trans-Fil.',
     langSwitch: { es: 'ES', en: 'EN', pt: 'PT' },
     backToTop: 'Voltar ao topo',
@@ -1069,14 +1073,15 @@ export const CONTENT: Record<Lang, Content> = {
       skipToContent: 'Ir para o conteúdo',
       aboutHeading: 'Sobre a Trans-Fil',
       faqHeading: 'Perguntas frequentes',
-      symptom: 'SINTOMA',
-      solution: 'SOLUÇÃO',
-      benefit: 'BENEFÍCIO',
+      symptom: 'Sintoma',
+      solution: 'Solução',
+      benefit: 'Benefício',
       diagram: 'Diagrama',
       metricsTitle: 'Resultados típicos do investimento',
       download: 'Baixar',
       close: 'Fechar',
-      coverage: 'COBERTURA',
+      pages: 'páginas',
+      coverage: 'Cobertura',
       countriesReached: 'Países atendidos',
     },
     about: 'A Trans-Fil S.R.L. é uma fabricante argentina de máquinas industriais especializadas, fundada em 1987 em Córdoba. Projeta, fabrica e mantém transportadores de cavaco, sistemas de lavagem industrial, equipamentos de filtragem e tratamento de fluidos de corte, e máquinas de corte a laser e plasma. Sua planta fica em Francisco de Arteaga 2895, Córdoba, Argentina. Atende mais de 120 clientes industriais em 14 países —Argentina, Brasil, Chile, Peru, Bolívia, Paraguai, Uruguai, Colômbia, Equador, México, Estados Unidos, República Dominicana, Porto Rico e Espanha— principalmente dos setores siderúrgico, automotivo, óleo e gás e de máquinas-ferramenta. Presta ainda serviços complementares de reparo, retrofit, manutenção programada e engenharia sob medida.',

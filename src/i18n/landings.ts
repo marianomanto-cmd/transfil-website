@@ -179,7 +179,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       },
       nav: { system: 'El sistema', why: 'Por qué Trans-Fil', faq: 'Consultas', contact: 'Relevamiento' },
       hero: {
-        eyebrow: '[ Filtración de proceso · Conformado de tubos · ERW / HFW / Perfilado / Trefilado ]',
+        eyebrow: 'Filtración de proceso para conformado de tubos: ERW, HFW, perfilado y trefilado',
         h1: 'El fluido contaminado reduce la vida útil del herramental y aumenta el scrap.',
         sub: 'Filtración centralizada para líneas de conformado de tubos: separación magnética, filtrado de sólidos y recuperación de aceite. Fabricación propia en Córdoba. Realizamos un relevamiento en planta antes de presentar la propuesta técnica.',
         ctaPrimary: 'Solicitar relevamiento en planta',
@@ -195,7 +195,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         note: 'Rangos típicos en instalaciones con tratamiento adecuado. Los valores de cada línea se determinan durante el relevamiento en planta.',
       },
       problem: {
-        eyebrow: '[ 01 — El problema ]',
+        eyebrow: 'El problema',
         title: 'El estado del fluido determina la vida útil del herramental.',
         symptom:
           'El lubricante de la formadora acumula finos metálicos y aceite atrapado. El fluido degradado pierde capacidad lubricante y acelera el desgaste de rodillos y matrices: aparecen marcas en la superficie del tubo, se incrementa el scrap y aumenta la frecuencia de recambio de soluble, con el consiguiente costo de disposición.',
@@ -205,7 +205,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           'Protege el herramental de conformado, prolonga varias veces la vida útil del fluido y reduce las paradas programadas por recambio de soluble.',
       },
       system: {
-        eyebrow: '[ 02 — El sistema ]',
+        eyebrow: 'El sistema',
         title: 'Tres etapas de filtración y una central de proceso.',
         intro:
           'Cada etapa remueve un contaminante distinto. Instaladas en serie sobre la pileta de la línea, el fluido que retorna a la formadora no arrastra finos ferrosos, sólidos ni aceite atrapado.',
@@ -237,7 +237,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       centralTour: {
-        eyebrow: 'Recorrido 3D · 1 min 21 s',
+        eyebrow: 'Recorrido 3D, 1 min 21 s',
         hint: {
           pointer: 'Elija un capítulo para ir directo a esa etapa',
           touch: 'Pantalla completa para leer los rótulos',
@@ -279,7 +279,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       why: {
-        eyebrow: '[ 03 — Por qué Trans-Fil ]',
+        eyebrow: 'Por qué Trans-Fil',
         title: 'Fabricación propia en Córdoba y servicio en la región.',
         items: [
           { t: 'Fabricación propia', d: 'Taller propio en Córdoba: ingeniería, corte, plegado, armado y tablero se ejecutan en la misma planta.' },
@@ -287,16 +287,16 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Dimensionado a medida', d: 'La central se dimensiona sobre la pileta, el caudal y el espacio disponible de cada instalación.' },
           { t: 'Integración con el proceso', d: 'La misma ingeniería que provee transporte de viruta y lavado de piezas: un único interlocutor técnico.' },
           { t: 'Continuidad de servicio', d: 'Equipos instalados en la década del 90 continúan en operación, con soporte y repuestos vigentes.' },
-          { t: '39 años · 14 países', d: 'Desde 1987 en el mismo taller, con más de 120 clientes industriales en 14 países.' },
+          { t: '39 años, 14 países', d: 'Desde 1987 en el mismo taller, con más de 120 clientes industriales en 14 países.' },
         ],
       },
       proof: {
-        eyebrow: '[ 04 — Antecedentes ]',
+        eyebrow: 'Antecedentes',
         title: 'Plantas que operan con equipos Trans-Fil.',
         sub: 'Siderurgia, tubos, automotriz y máquinas-herramienta en Argentina y la región.',
       },
       form: {
-        eyebrow: '[ 05 — Relevamiento ]',
+        eyebrow: 'Relevamiento',
         title: 'El relevamiento en planta precede a la propuesta.',
         sub: 'Indíquenos de qué línea se trata y qué fluido utiliza. Un asesor técnico responde en menos de 24 horas hábiles con el siguiente paso concreto.',
         lineTypeLabel: 'Tipo de línea',
@@ -309,7 +309,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         successWa: 'Abrir WhatsApp',
       },
       faq: {
-        eyebrow: '[ 06 — Consultas frecuentes ]',
+        eyebrow: 'Consultas frecuentes',
         title: 'Consultas habituales previas al relevamiento.',
         items: [
           {
@@ -367,7 +367,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       },
       nav: { system: 'The system', why: 'Why Trans-Fil', faq: 'FAQ', contact: 'Plant survey' },
       hero: {
-        eyebrow: '[ Process filtration · Tube forming · ERW / HFW / Roll forming / Drawing ]',
+        eyebrow: 'Process filtration for tube forming: ERW, HFW, roll forming and drawing',
         h1: 'Contaminated fluid shortens tooling life and drives up scrap.',
         sub: 'Centralized filtration for tube-forming lines: magnetic separation, solids filtration and tramp-oil recovery. Engineered and manufactured in-house by Trans-Fil since 1987. A plant survey precedes every technical proposal.',
         ctaPrimary: 'Request a plant survey',
@@ -383,7 +383,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         note: 'Typical ranges in installations with adequate treatment. Figures for each line are established during the plant survey.',
       },
       problem: {
-        eyebrow: '[ 01 — The problem ]',
+        eyebrow: 'The problem',
         title: 'Fluid condition determines tooling service life.',
         symptom:
           'Mill lubricant accumulates metal fines and tramp oil. The degraded fluid loses lubricating capacity and accelerates roll and die wear: marks appear on the tube surface, scrap increases and coolant is replaced more frequently, with the associated disposal cost.',
@@ -393,7 +393,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           'Protects forming tooling, extends fluid service life several times over and reduces scheduled downtime for coolant changes.',
       },
       system: {
-        eyebrow: '[ 02 — The system ]',
+        eyebrow: 'The system',
         title: 'Three filtration stages and one process station.',
         intro:
           'Each stage removes a different contaminant. Installed in series on the line’s tank, the fluid returning to the mill carries no ferrous fines, solids or tramp oil.',
@@ -425,7 +425,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       centralTour: {
-        eyebrow: '3D walkthrough · 1 min 21 s',
+        eyebrow: '3D walkthrough, 1 min 21 s',
         hint: {
           pointer: 'Pick a chapter to jump to that stage',
           touch: 'Go full screen to read the labels',
@@ -467,7 +467,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       why: {
-        eyebrow: '[ 03 — Why Trans-Fil ]',
+        eyebrow: 'Why Trans-Fil',
         title: 'Engineered and built in-house. Installed and commissioned at your plant.',
         items: [
           { t: 'In-house manufacturing', d: 'Engineering, cutting, bending, assembly and control panels are all done at our own plant in Córdoba, Argentina. One company is responsible for the complete system.' },
@@ -475,16 +475,16 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Sized to the installation', d: 'The station is sized around the existing tank, the flow rate and the floor space available at each site.' },
           { t: 'On-site commissioning', d: 'Trans-Fil technicians travel to your plant for installation and commissioning. After start-up, the same engineering team supports you remotely.' },
           { t: 'Integration with the process', d: 'The same engineering team that supplies chip conveying and parts washing: a single technical point of contact.' },
-          { t: '39 years · 14 countries', d: 'Since 1987, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
+          { t: '39 years, 14 countries', d: 'Since 1987, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
         ],
       },
       proof: {
-        eyebrow: '[ 04 — Track record ]',
+        eyebrow: 'Track record',
         title: 'Plants operating with Trans-Fil equipment.',
         sub: 'Steel, tube, automotive and machine-tool plants in 14 countries.',
       },
       form: {
-        eyebrow: '[ 05 — Plant survey ]',
+        eyebrow: 'Plant survey',
         title: 'The plant survey precedes the proposal.',
         sub: 'Tell us which line is involved and which fluid it runs. A technical advisor replies within 24 business hours with a defined next step.',
         lineTypeLabel: 'Line type',
@@ -497,7 +497,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         successWa: 'Open WhatsApp',
       },
       faq: {
-        eyebrow: '[ 06 — Frequently asked ]',
+        eyebrow: 'Frequently asked',
         title: 'Questions we are commonly asked before the survey.',
         items: [
           {
@@ -563,7 +563,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       },
       nav: { system: 'O sistema', why: 'Por que a Trans-Fil', faq: 'Dúvidas', contact: 'Levantamento' },
       hero: {
-        eyebrow: '[ Filtragem de processo · Conformação de tubos · ERW / HFW / Perfilação / Trefilação ]',
+        eyebrow: 'Filtragem de processo para conformação de tubos: ERW, HFW, perfilação e trefilação',
         h1: 'O fluido contaminado reduz a vida útil do ferramental e aumenta a sucata.',
         sub: 'Filtragem centralizada para linhas de conformação de tubos: separação magnética, filtragem de sólidos e recuperação de óleo tramp. Fabricação própria em Córdoba. Realizamos um levantamento em planta antes de apresentar a proposta técnica.',
         ctaPrimary: 'Solicitar levantamento em planta',
@@ -579,7 +579,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         note: 'Faixas típicas em instalações com tratamento adequado. Os valores de cada linha são determinados durante o levantamento em planta.',
       },
       problem: {
-        eyebrow: '[ 01 — O problema ]',
+        eyebrow: 'O problema',
         title: 'A condição do fluido determina a vida útil do ferramental.',
         symptom:
           'O lubrificante da formadora acumula finos metálicos e óleo tramp. O fluido degradado perde capacidade lubrificante e acelera o desgaste de roletes e matrizes: aparecem marcas na superfície do tubo, a sucata aumenta e a frequência de troca do solúvel cresce, com o consequente custo de destinação.',
@@ -589,7 +589,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           'Protege o ferramental de conformação, multiplica a vida útil do fluido e reduz as paradas programadas para troca de solúvel.',
       },
       system: {
-        eyebrow: '[ 02 — O sistema ]',
+        eyebrow: 'O sistema',
         title: 'Três etapas de filtragem e uma central de processo.',
         intro:
           'Cada etapa remove um contaminante diferente. Instaladas em série sobre o tanque da linha, o fluido que retorna à formadora não carrega finos ferrosos, sólidos nem óleo tramp.',
@@ -621,7 +621,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       centralTour: {
-        eyebrow: 'Percurso 3D · 1 min 21 s',
+        eyebrow: 'Percurso 3D, 1 min 21 s',
         hint: {
           pointer: 'Escolha um capítulo para ir direto à etapa',
           touch: 'Tela cheia para ler os rótulos',
@@ -663,7 +663,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       why: {
-        eyebrow: '[ 03 — Por que a Trans-Fil ]',
+        eyebrow: 'Por que a Trans-Fil',
         title: 'Fabricação própria em Córdoba e serviço na região.',
         items: [
           { t: 'Fabricação própria', d: 'Oficina própria em Córdoba: engenharia, corte, dobra, montagem e painel são executados na mesma planta.' },
@@ -671,16 +671,16 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Dimensionamento sob medida', d: 'A central é dimensionada sobre o tanque, a vazão e o espaço disponível de cada instalação.' },
           { t: 'Integração com o processo', d: 'A mesma engenharia que fornece transporte de cavaco e lavagem de peças: um único interlocutor técnico.' },
           { t: 'Continuidade de serviço', d: 'Equipamentos instalados na década de 1990 seguem em operação, com suporte e peças de reposição vigentes.' },
-          { t: '39 anos · 14 países', d: 'Desde 1987 na mesma oficina, com mais de 120 clientes industriais em 14 países.' },
+          { t: '39 anos, 14 países', d: 'Desde 1987 na mesma oficina, com mais de 120 clientes industriais em 14 países.' },
         ],
       },
       proof: {
-        eyebrow: '[ 04 — Histórico ]',
+        eyebrow: 'Histórico',
         title: 'Plantas que operam com equipamentos Trans-Fil.',
         sub: 'Siderurgia, tubos, automotivo e máquinas-ferramenta na Argentina e na região.',
       },
       form: {
-        eyebrow: '[ 05 — Levantamento ]',
+        eyebrow: 'Levantamento',
         title: 'O levantamento em planta precede a proposta.',
         sub: 'Informe de qual linha se trata e qual fluido ela utiliza. Um consultor técnico responde em menos de 24 horas úteis com o próximo passo definido.',
         lineTypeLabel: 'Tipo de linha',
@@ -693,7 +693,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         successWa: 'Abrir WhatsApp',
       },
       faq: {
-        eyebrow: '[ 06 — Dúvidas frequentes ]',
+        eyebrow: 'Dúvidas frequentes',
         title: 'Dúvidas habituais anteriores ao levantamento.',
         items: [
           {
@@ -751,7 +751,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       },
       nav: { system: 'El sistema', why: 'Por qué Trans-Fil', faq: 'Consultas', contact: 'Relevamiento' },
       hero: {
-        eyebrow: '[ Mecanizado CNC · Tornos · Centros de mecanizado · Rectificado ]',
+        eyebrow: 'Mecanizado CNC: tornos, centros de mecanizado y rectificado',
         h1: 'La viruta acumulada y el refrigerante contaminado detienen la máquina y desgastan la herramienta.',
         sub: 'Transportadores de viruta y filtración de refrigerante para tornos y centros de mecanizado CNC, diseñados como un solo sistema: la viruta sale de la máquina y el refrigerante vuelve limpio. Fabricación propia. Realizamos un relevamiento en planta antes de presentar la propuesta técnica.',
         ctaPrimary: 'Solicitar relevamiento en planta',
@@ -767,7 +767,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         note: 'Rangos típicos en instalaciones con tratamiento adecuado. Los valores de cada planta se determinan durante el relevamiento.',
       },
       problem: {
-        eyebrow: '[ 01 — El problema ]',
+        eyebrow: 'El problema',
         title: 'La viruta y el refrigerante se resuelven juntos.',
         symptom:
           'La viruta se acumula en la bandeja de la máquina y los finos recirculan con el refrigerante; el aceite de guías lo contamina. El resultado: paros para sacar viruta a mano, desgaste prematuro de herramienta, bombas y husillos dañados y recambios frecuentes de soluble.',
@@ -777,7 +777,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           'La máquina no se detiene por viruta, la herramienta dura más y el refrigerante se reutiliza varias veces antes de descartarlo.',
       },
       system: {
-        eyebrow: '[ 02 — El sistema ]',
+        eyebrow: 'El sistema',
         title: 'Transporte de viruta y filtración, en un solo sistema.',
         intro:
           'El transportador saca la viruta de la máquina y el refrigerante que escurre de ella pasa al filtro antes de volver. Por eso se diseñan juntos: un transportador que arrastra finos satura el filtro, y un filtro sin transportador se llena de viruta.',
@@ -809,7 +809,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       why: {
-        eyebrow: '[ 03 — Por qué Trans-Fil ]',
+        eyebrow: 'Por qué Trans-Fil',
         title: 'Un solo proveedor para la viruta y el refrigerante.',
         items: [
           { t: 'Diseñados juntos', d: 'El transportador y el filtro se dimensionan como un sistema: el mismo equipo de ingeniería resuelve por dónde sale la viruta y a dónde va el refrigerante.' },
@@ -817,16 +817,16 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Sobre la máquina existente', d: 'Altura de descarga, bandeja y tanque se relevan en planta, y cada equipo se valida con diseño 3D antes de fabricarlo.' },
           { t: 'Fabricación propia', d: 'Ingeniería, corte, plegado, montaje y tablero en nuestra planta de Córdoba: una sola empresa responde por el sistema completo.' },
           { t: 'Para operar 24/7', d: 'Construcción robusta para operación continua, con repuestos y asistencia técnica. Equipos instalados en los años 90 siguen en marcha.' },
-          { t: '39 años · 14 países', d: 'Desde 1987, con más de 120 clientes industriales en 14 países, en automotriz, máquinas-herramienta y siderurgia.' },
+          { t: '39 años, 14 países', d: 'Desde 1987, con más de 120 clientes industriales en 14 países, en automotriz, máquinas-herramienta y siderurgia.' },
         ],
       },
       proof: {
-        eyebrow: '[ 04 — Antecedentes ]',
+        eyebrow: 'Antecedentes',
         title: 'Plantas que operan con equipos Trans-Fil.',
         sub: 'Automotriz, máquinas-herramienta, siderurgia y tubos, en 14 países.',
       },
       form: {
-        eyebrow: '[ 05 — Relevamiento ]',
+        eyebrow: 'Relevamiento',
         title: 'El relevamiento en planta precede a la propuesta.',
         sub: 'Indíquenos qué máquinas tiene, qué viruta generan y qué refrigerante usan. Un asesor técnico responde en menos de 24 horas hábiles con el siguiente paso concreto.',
         lineTypeLabel: 'Proceso',
@@ -839,7 +839,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         successWa: 'Abrir WhatsApp',
       },
       faq: {
-        eyebrow: '[ 06 — Consultas frecuentes ]',
+        eyebrow: 'Consultas frecuentes',
         title: 'Consultas habituales previas al relevamiento.',
         items: [
           {
@@ -896,7 +896,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       },
       nav: { system: 'The system', why: 'Why Trans-Fil', faq: 'FAQ', contact: 'Plant survey' },
       hero: {
-        eyebrow: '[ CNC machining · Lathes · Machining centers · Grinding ]',
+        eyebrow: 'CNC machining: lathes, machining centers and grinding',
         h1: 'Chip buildup and dirty coolant stop the machine and wear out the tooling.',
         sub: 'Chip conveyors and coolant filtration for CNC lathes and machining centers, engineered as one system: chips leave the machine and coolant comes back clean. Designed and built in-house by Trans-Fil since 1987. A plant survey precedes every technical proposal.',
         ctaPrimary: 'Request a plant survey',
@@ -912,7 +912,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         note: 'Typical ranges in installations with adequate treatment. Figures for each plant are established during the survey.',
       },
       problem: {
-        eyebrow: '[ 01 — The problem ]',
+        eyebrow: 'The problem',
         title: 'Chips and coolant are solved together.',
         symptom:
           'Chips pile up in the machine pan and fines recirculate with the coolant, while way oil contaminates it. The result: stops to clear chips by hand, premature tool wear, damaged pumps and spindles, and frequent coolant changes.',
@@ -922,7 +922,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           'The machine no longer stops for chips, tools last longer and the coolant is reused several times over before disposal.',
       },
       system: {
-        eyebrow: '[ 02 — The system ]',
+        eyebrow: 'The system',
         title: 'Chip conveying and filtration, as one system.',
         intro:
           'The conveyor takes chips out of the machine, and the coolant that drains from them goes through the filter before it returns. That is why they are engineered together: a conveyor that carries fines overloads the filter, and a filter without a conveyor fills up with chips.',
@@ -954,7 +954,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       why: {
-        eyebrow: '[ 03 — Why Trans-Fil ]',
+        eyebrow: 'Why Trans-Fil',
         title: 'One supplier for chips and coolant.',
         items: [
           { t: 'Engineered together', d: 'Conveyor and filter are sized as one system: the same engineering team decides where the chips go and where the coolant goes.' },
@@ -962,16 +962,16 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Fits existing machines', d: 'Discharge height, chip pan and tank are measured on site, and every unit is validated in 3D before it is built.' },
           { t: 'Built to your electrical standard', d: 'Control panels are designed for 480 V / 60 Hz, or your plant’s own supply, and built to the electrical standard you specify.' },
           { t: 'On-site commissioning', d: 'Trans-Fil technicians travel to your plant for installation and commissioning. After start-up, the same engineering team supports you remotely.' },
-          { t: '39 years · 14 countries', d: 'Since 1987, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
+          { t: '39 years, 14 countries', d: 'Since 1987, with over 120 industrial customers in 14 countries, including the United States. Units installed in the 1990s are still in operation.' },
         ],
       },
       proof: {
-        eyebrow: '[ 04 — Track record ]',
+        eyebrow: 'Track record',
         title: 'Plants operating with Trans-Fil equipment.',
         sub: 'Automotive, machine-tool, steel and tube plants in 14 countries.',
       },
       form: {
-        eyebrow: '[ 05 — Plant survey ]',
+        eyebrow: 'Plant survey',
         title: 'The plant survey precedes the proposal.',
         sub: 'Tell us which machines you run, what chips they produce and which coolant you use. A technical advisor replies within 24 business hours with a defined next step.',
         lineTypeLabel: 'Process',
@@ -984,7 +984,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         successWa: 'Open WhatsApp',
       },
       faq: {
-        eyebrow: '[ 06 — Frequently asked ]',
+        eyebrow: 'Frequently asked',
         title: 'Questions we are commonly asked before the survey.',
         items: [
           {
@@ -1041,7 +1041,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
       },
       nav: { system: 'O sistema', why: 'Por que a Trans-Fil', faq: 'Dúvidas', contact: 'Levantamento' },
       hero: {
-        eyebrow: '[ Usinagem CNC · Tornos · Centros de usinagem · Retificação ]',
+        eyebrow: 'Usinagem CNC: tornos, centros de usinagem e retificação',
         h1: 'Cavaco acumulado e fluido de corte contaminado param a máquina e desgastam a ferramenta.',
         sub: 'Transportadores de cavacos e filtragem de fluido de corte para tornos e centros de usinagem CNC, projetados como um único sistema: o cavaco sai da máquina e o fluido volta limpo. Fabricação própria. Fazemos um levantamento na planta antes de apresentar a proposta técnica.',
         ctaPrimary: 'Solicitar levantamento na planta',
@@ -1057,7 +1057,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         note: 'Faixas típicas em instalações com tratamento adequado. Os valores de cada planta são definidos no levantamento.',
       },
       problem: {
-        eyebrow: '[ 01 — O problema ]',
+        eyebrow: 'O problema',
         title: 'Cavaco e fluido de corte se resolvem juntos.',
         symptom:
           'O cavaco se acumula na bandeja da máquina e os finos recirculam com o fluido de corte, que ainda é contaminado pelo óleo de barramento. O resultado: paradas para tirar cavaco à mão, desgaste prematuro da ferramenta, bombas e fusos danificados e trocas frequentes de fluido.',
@@ -1067,7 +1067,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           'A máquina não para por causa do cavaco, a ferramenta dura mais e o fluido é reutilizado várias vezes antes do descarte.',
       },
       system: {
-        eyebrow: '[ 02 — O sistema ]',
+        eyebrow: 'O sistema',
         title: 'Transporte de cavacos e filtragem, em um único sistema.',
         intro:
           'O transportador retira o cavaco da máquina e o fluido que escorre dele passa pelo filtro antes de voltar. Por isso são projetados juntos: um transportador que arrasta finos satura o filtro, e um filtro sem transportador se enche de cavaco.',
@@ -1099,7 +1099,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         ],
       },
       why: {
-        eyebrow: '[ 03 — Por que a Trans-Fil ]',
+        eyebrow: 'Por que a Trans-Fil',
         title: 'Um único fornecedor para o cavaco e o fluido de corte.',
         items: [
           { t: 'Projetados juntos', d: 'Transportador e filtro são dimensionados como um sistema: a mesma equipe de engenharia define por onde sai o cavaco e para onde vai o fluido.' },
@@ -1107,16 +1107,16 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           { t: 'Sobre a máquina existente', d: 'Altura de descarga, bandeja e tanque são medidos na planta, e cada equipamento é validado em 3D antes da fabricação.' },
           { t: 'Fabricação própria', d: 'Engenharia, corte, dobra, montagem e painel na nossa planta de Córdoba, Argentina: uma única empresa responde pelo sistema completo.' },
           { t: 'Para operar 24/7', d: 'Construção robusta para operação contínua, com peças de reposição e assistência técnica. Equipamentos instalados nos anos 90 seguem em operação.' },
-          { t: '39 anos · 14 países', d: 'Desde 1987, com mais de 120 clientes industriais em 14 países, incluindo projetos no Brasil.' },
+          { t: '39 anos, 14 países', d: 'Desde 1987, com mais de 120 clientes industriais em 14 países, incluindo projetos no Brasil.' },
         ],
       },
       proof: {
-        eyebrow: '[ 04 — Referências ]',
+        eyebrow: 'Referências',
         title: 'Plantas que operam com equipamentos Trans-Fil.',
         sub: 'Automotivo, máquinas-ferramenta, siderurgia e tubos, em 14 países.',
       },
       form: {
-        eyebrow: '[ 05 — Levantamento ]',
+        eyebrow: 'Levantamento',
         title: 'O levantamento na planta vem antes da proposta.',
         sub: 'Conte quais máquinas você tem, que cavaco geram e qual fluido de corte usam. Um consultor técnico responde em até 24 horas úteis com o próximo passo definido.',
         lineTypeLabel: 'Processo',
@@ -1129,7 +1129,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         successWa: 'Abrir WhatsApp',
       },
       faq: {
-        eyebrow: '[ 06 — Dúvidas frequentes ]',
+        eyebrow: 'Dúvidas frequentes',
         title: 'Dúvidas comuns antes do levantamento.',
         items: [
           {

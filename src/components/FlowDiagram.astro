@@ -72,7 +72,7 @@ const style = (p: P) =>
   <div class="tf-flow-grid">
     {/* ── Inlet ─────────────────────────────────────────────────── */}
     <div class="tf-flow-head" data-area="ih">
-      <span class="tf-mono tf-flow-step">01</span>
+      <span class="tf-flow-step">1</span>
       <span class="tf-flow-label">{flow.dirty}</span>
     </div>
     <div class="tf-flow-rail" data-area="ir" data-side="in" aria-hidden="true">
@@ -90,9 +90,9 @@ const style = (p: P) =>
 
     {/* ── Filtration module ─────────────────────────────────────── */}
     <div class="tf-flow-head is-module" data-area="mh">
-      <span class="tf-mono tf-flow-step">02</span>
+      <span class="tf-flow-step">2</span>
       <span class="tf-flow-label">{flow.filter}</span>
-      <span class="tf-mono tf-flow-stages">{flow.stages}</span>
+      <span class="tf-flow-stages">{flow.stages}</span>
     </div>
 
     <div class="tf-flow-module" data-area="mo">
@@ -204,7 +204,7 @@ const style = (p: P) =>
 
     {/* ── Outlet ────────────────────────────────────────────────── */}
     <div class="tf-flow-head" data-area="oh">
-      <span class="tf-mono tf-flow-step">03</span>
+      <span class="tf-flow-step">3</span>
       <span class="tf-flow-label">{flow.clean}</span>
     </div>
     <div class="tf-flow-rail" data-area="or" data-side="out" aria-hidden="true">
@@ -270,15 +270,14 @@ const style = (p: P) =>
     align-self: end;
   }
   .tf-flow-step {
-    font-size: 10px;
+    font-size: 14px;
     color: var(--fg-4);
     flex-shrink: 0;
   }
   .tf-flow-label {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(13px, 1.1vw, 16px);
-    letter-spacing: 0.01em;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: clamp(17px, 1.25vw, 19px);
     color: var(--fg-2);
     white-space: nowrap;
     overflow: hidden;
@@ -292,7 +291,7 @@ const style = (p: P) =>
   }
   .tf-flow-stages {
     margin-left: auto;
-    font-size: 9.5px;
+    font-size: 14px;
     color: var(--accent);
     flex-shrink: 0;
   }
@@ -400,10 +399,8 @@ const style = (p: P) =>
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 16px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 14px;
     color: var(--fg-4);
     align-self: start;
     min-height: 14px;
@@ -717,7 +714,7 @@ const style = (p: P) =>
       display: none;
     }
     .tf-flow-legend,
-    .tf-flow-notes { font-size: 9px; }
+    .tf-flow-notes { font-size: 14px; }
   }
 
   /* ── Reduced motion: the same picture, held still ──────────────── */

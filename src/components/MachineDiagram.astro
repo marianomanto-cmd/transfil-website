@@ -32,7 +32,7 @@ const grid = `md-grid-${k.toLowerCase()}`;
 
 <figure class="tf-md" data-code={k}>
   <figcaption class="tf-md-cap">
-    <span class="tf-mono tf-md-chip">{label}</span>
+    <span class="tf-md-chip">{label}</span>
     <span class="tf-md-desc">{caption}</span>
   </figcaption>
 
@@ -240,17 +240,14 @@ const grid = `md-grid-${k.toLowerCase()}`;
     min-width: 0;
   }
   .tf-md-chip {
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
+    font-size: 14px;
     color: var(--fg-4);
     flex-shrink: 0;
   }
   .tf-md-desc {
-    font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-family: var(--font-body);
+    font-size: 14px;
     line-height: 1.35;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--fg-4);
     min-width: 0;
   }

@@ -1,18 +1,11 @@
 ---
-// Fonts are self-hosted (@fontsource-variable, the same variable woff2 files
-// Google Fonts served): no third-party stylesheet blocking first paint, no
-// extra DNS + TLS to two Google hosts, and no visitor IP sent to Google
-// before consent. Each family ships per-script subsets behind unicode-range,
-// so a page only downloads the ones its text uses.
-import '@fontsource-variable/inter-tight';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
+// Una sola familia para todo el sitio: Archivo (Omnibus-Type, licencia OFL),
+// servida desde acá en un único archivo variable. Se recortó al alfabeto
+// latino, a los pesos 400-700 y a los anchos 100-125 que usa el sitio. El
+// @font-face está en global.css; se rehace como explica el README.
 import '../styles/global.css';
-// Latin subsets of the two faces above the fold (body copy + display
-// headline), preloaded so first text paints in the right face. `?url`
-// resolves to the same hashed file the @font-face rules point at.
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import groteskLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+// `?url` resuelve al mismo archivo con hash que usa el @font-face.
+import archivoLatin from '../fonts/archivo-latin.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import type { Content, Lang } from '../i18n/content';
 import {
@@ -471,8 +464,7 @@ const faqJsonLd = {
       <script type="application/ld+json" set:html={JSON.stringify(node)} />
     ))}
 
-    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={groteskLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={archivoLatin} crossorigin />
     <ClientRouter />
   </head>
   <body>

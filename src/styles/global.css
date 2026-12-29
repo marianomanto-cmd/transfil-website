@@ -4,10 +4,20 @@
      · Background: blanco #ffffff / gris acero #f2f4f7
      · Lines: hairline #dce1e7 / #c3cad3
      · Accent: #0b5fd3 azul de marca (sobre video: #7db7ff)
-     · Type: Inter Tight (display), Inter (body), JetBrains Mono (data)
+     · Type: Archivo, una sola familia. Títulos 600 a 108 % de ancho,
+       textos 400 desde 16px, etiquetas en minúscula desde 14px
      · Overrides del diseño D al final de este archivo
      · Grid: 12-col, 24px gutter, max content width ~1440
    ────────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  src: url('../fonts/archivo-latin.woff2') format('woff2');
+}
 
 :root {
   /* Diseño D · "Industrial limpio": fondo blanco, paneles gris acero claro,
@@ -35,11 +45,11 @@
   --accent-on-media: #7db7ff;
   --warn: #c2410c;
 
-  /* Self-hosted variable faces (see Base.astro); the static names stay as
-     a fallback for machines that have them installed. */
-  --font-display: 'Inter Tight Variable', 'Inter Tight', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Una sola familia en todo el sitio. Los títulos van en 108 % de ancho;
+     los textos y las etiquetas, en el ancho normal. */
+  --font-body: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-body);
+  --display-stretch: 108%;
 
   --maxw: 100%;
   --pad-x: clamp(20px, 4vw, 96px);
@@ -61,7 +71,7 @@ html, body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -96,46 +106,42 @@ body::before {
 }
 
 a { color: inherit; text-decoration: none; }
-button { font-family: inherit; }
+button { font-family: var(--font-body); }
 
 /* ── Typography ──────────────────────────────────────────────────── */
 .tf-mono {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
-  font-feature-settings: "tnum" 1;
 }
 
 .tf-h2 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(36px, 5vw, 64px);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1.08;
   margin: 0 0 12px;
   text-wrap: balance;
 }
-.tf-h2-accent { color: var(--accent); }
 
 .tf-h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
   margin: 0;
 }
 
 .tf-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 17px;
   color: var(--accent);
-  margin-bottom: 28px;
+  margin-bottom: 6px;
   display: inline-block;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 /* ── Layout helpers ──────────────────────────────────────────────── */
@@ -167,17 +173,17 @@ button { font-family: inherit; }
   max-width: 920px;
 }
 .tf-section-sub {
-  font-size: clamp(15px, 1.2vw, 18px);
+  font-size: clamp(18px, 1.35vw, 21px);
   line-height: 1.5;
   color: var(--fg-2);
-  max-width: 640px;
+  max-width: 34em;
   margin: 16px 0 0;
 }
 /* Small caveat under a section subtitle (PT catalogs: PDFs are in English). */
 .tf-section-note {
   margin: 10px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
   line-height: 1.5;
   color: var(--fg-3);
   max-width: 60ch;
@@ -219,26 +225,18 @@ button { font-family: inherit; }
 }
 .tf-logo-mark { color: var(--fg); display: flex; }
 .tf-logo-text { display: flex; flex-direction: column; line-height: 1; }
-.tf-logo-text b {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-}
+.tf-logo-word { display: block; height: 11px; width: auto; }
 .tf-logo-text em {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
   font-style: normal;
   color: var(--fg-3);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 5px;
 }
 .tf-nav {
   display: flex;
   gap: 28px;
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  font-size: 15.5px;
 }
 .tf-nav a {
   color: var(--fg-2);
@@ -268,9 +266,8 @@ button { font-family: inherit; }
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
 }
 .tf-cta-mini {
@@ -281,11 +278,11 @@ button { font-family: inherit; }
   min-height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 15.5px;
   color: var(--fg);
   touch-action: manipulation;
   transition: border-color 0.2s, background 0.2s;
+  font-weight: 600;
 }
 .tf-cta-mini:hover {
   border-color: var(--accent);
@@ -328,9 +325,10 @@ button { font-family: inherit; }
 .tf-mobile-nav[data-open="true"] { display: flex; }
 .tf-mobile-nav > a {
   padding: 16px 0;
-  font-size: 18px;
+  font-size: 20px;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   border-bottom: 1px solid var(--line);
   color: var(--fg);
 }
@@ -418,7 +416,13 @@ button { font-family: inherit; }
   flex-wrap: wrap;
   gap: 12px;
 }
-.tf-hero-status { display: inline-flex; align-items: center; gap: 8px; }
+.tf-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
 
 /* Hero meta — composed chips with elevated section number + accent divider */
 .tf-hero-meta-line {
@@ -427,15 +431,13 @@ button { font-family: inherit; }
   align-items: center;
   gap: 12px;
   color: var(--fg-3);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 11px;
+  font-size: 16px;
+  font-weight: 500;
 }
 .tf-hero-meta-num {
   color: var(--accent);
   font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 15px;
 }
 .tf-hero-meta-divider {
   display: inline-block;
@@ -468,20 +470,21 @@ button { font-family: inherit; }
 /* Display headline shared */
 .tf-display {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(40px, 9vw, 144px);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 1;
   margin: 0 0 clamp(32px, 4vw, 56px);
   display: flex;
   flex-direction: column;
   text-wrap: balance;
 }
 .tf-display span { display: block; }
-.tf-display-mid { padding-left: clamp(40px, 8vw, 200px); color: var(--fg-2); }
+.tf-display-mid {
+  color: var(--fg-2);
+}
 .tf-display-accent {
   color: var(--accent);
-  font-style: italic;
   font-weight: 400;
 }
 
@@ -495,10 +498,10 @@ button { font-family: inherit; }
   margin-bottom: clamp(48px, 6vw, 80px);
 }
 .tf-hero-sub {
-  font-size: clamp(16px, 1.4vw, 22px);
+  font-size: clamp(18px, 1.5vw, 23px);
   line-height: 1.45;
   color: var(--fg-2);
-  max-width: 540px;
+  max-width: 30em;
   margin: 0;
   text-wrap: pretty;
 }
@@ -515,21 +518,24 @@ button { font-family: inherit; }
 .tf-stat {
   padding: 24px 24px 0 0;
   border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 10px;
 }
 .tf-stat:last-child { border-right: 0; }
-.tf-stat dt { margin-bottom: 16px; }
-.tf-stat dd { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.tf-stat dd { margin: 0; }
 .tf-stat-v {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(36px, 4vw, 56px);
   line-height: 1;
-  letter-spacing: -0.02em;
 }
 .tf-stat-l {
-  font-size: 13px;
+  font-size: 17px;
   color: var(--fg-3);
-  letter-spacing: 0.01em;
+  line-height: 1.35;
 }
 
 /* Variant B: split */
@@ -566,10 +572,9 @@ button { font-family: inherit; }
   padding: 12px 22px;
   min-height: 44px;
   border-radius: 0;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
   background: transparent;
@@ -607,7 +612,10 @@ button { font-family: inherit; }
   border-color: var(--fg);
   background: rgba(255, 255, 255, 0.04);
 }
-.tf-btn-lg { padding: 16px 28px; font-size: 15px; }
+.tf-btn-lg {
+  padding: 16px 28px;
+  font-size: 17px;
+}
 
 /* ── Media placeholder ───────────────────────────────────────────── */
 .tf-media {
@@ -664,19 +672,16 @@ button { font-family: inherit; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 14px;
 }
 .tf-media-kind { color: var(--accent); }
 .tf-media-text { color: var(--fg-2); max-width: 80%; }
 .tf-media figcaption {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
   margin-top: 8px;
-  letter-spacing: 0.04em;
 }
 
 /* ── Tech section ────────────────────────────────────────────────── */
@@ -771,15 +776,14 @@ button { font-family: inherit; }
 }
 .tf-tech-bento-cover-code {
   color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
 }
 .tf-tech-bento-cover-title {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(22px, 2.5vw, 36px);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: clamp(22px, 2.3vw, 34px);
+  line-height: 1.15;
   color: #fff;
   margin: 0;
   max-width: 24ch;
@@ -907,28 +911,26 @@ button { font-family: inherit; }
 }
 .tf-tech-tile-code {
   color: var(--accent);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
 }
 .tf-tech-tile-name {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(15px, 1.4vw, 20px);
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: clamp(17px, 1.4vw, 20px);
   line-height: 1.15;
   color: #fff;
-  letter-spacing: -0.005em;
   margin: 0;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
 }
 .tf-tech-tile[data-pos="hero"] .tf-tech-tile-name {
   font-size: clamp(22px, 2.4vw, 34px);
-  letter-spacing: -0.015em;
 }
 .tf-tech-tile[data-pos="c"] .tf-tech-tile-name {
   font-size: clamp(18px, 1.7vw, 24px);
 }
 .tf-tech-tile-desc {
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.85);
   margin: 4px 0 0;
@@ -983,7 +985,7 @@ button { font-family: inherit; }
 }
 
 .tf-tech-tile[data-pos="hero"] .tf-tech-tile-desc {
-  font-size: 14.5px;
+  font-size: 16px;
   -webkit-line-clamp: 6;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -992,7 +994,7 @@ button { font-family: inherit; }
 /* C is a wide 6-col banner. Row 2 is now auto-sized in the grid so
    the tile grows to fit the full caption — no line-clamp, no ellipsis. */
 .tf-tech-tile[data-pos="c"] .tf-tech-tile-desc {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -1062,22 +1064,20 @@ button { font-family: inherit; }
   }
   .tf-tech-acc-head-code {
     color: var(--accent);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
+    font-size: 14px;
   }
   .tf-tech-acc-head-name {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 16px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
     color: var(--fg);
-    letter-spacing: -0.005em;
     line-height: 1.2;
   }
   .tf-tech-acc.has-selection .tf-tech-acc-head-name {
-    font-size: 15px;
+    font-size: 17px;
   }
   .tf-tech-acc-head-desc {
-    font-size: 12.5px;
+    font-size: 15px;
     color: var(--fg-3);
     line-height: 1.45;
     margin: 2px 0 0;
@@ -1156,19 +1156,18 @@ button { font-family: inherit; }
   }
   .tf-tech-acc-bullet-body .tf-mono {
     color: var(--accent);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
+    font-size: 14px;
   }
   .tf-tech-acc-bullet-name {
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 17px;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
+    font-size: 19px;
     color: var(--fg);
-    letter-spacing: -0.005em;
     line-height: 1.2;
   }
   .tf-tech-acc-bullet-desc {
-    font-size: 13.5px;
+    font-size: 15px;
     color: var(--fg-2);
     line-height: 1.55;
     margin: 4px 0 0;
@@ -1288,16 +1287,16 @@ button { font-family: inherit; }
 }
 .tf-apps-custom-title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(28px, 2.6vw, 40px);
   line-height: 1.12;
-  letter-spacing: -0.015em;
   margin: 0 0 18px;
   max-width: 18ch;
 }
 .tf-apps-custom-body {
   margin: 0;
-  font-size: clamp(15px, 1.1vw, 17px);
+  font-size: clamp(17px, 1.25vw, 19px);
   line-height: 1.65;
   color: var(--fg-2);
   max-width: 64ch;
@@ -1328,9 +1327,9 @@ button { font-family: inherit; }
 .tf-apps-metrics-head .tf-mono { color: var(--accent); }
 .tf-apps-metrics-title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(22px, 1.9vw, 28px);
-  letter-spacing: -0.01em;
   margin: 0;
 }
 .tf-apps-metrics {
@@ -1345,44 +1344,32 @@ button { font-family: inherit; }
   padding: 24px 18px;
   border-right: 1px solid var(--line);
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   gap: 10px;
+  justify-content: flex-end;
 }
 .tf-apps-metric:last-child { border-right: 0; }
-.tf-apps-metric dt {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--fg-4);
-}
-.tf-apps-metric dd {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+.tf-apps-metric dt,
+.tf-apps-metric dd { margin: 0; }
 .tf-apps-metric-v {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(28px, 2.6vw, 38px);
   line-height: 1;
-  letter-spacing: -0.02em;
   color: var(--accent);
-  font-variant-numeric: tabular-nums;
 }
 .tf-apps-metric-l {
-  font-size: 12.5px;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--fg-3);
 }
 .tf-apps-metrics-note {
   margin: 0;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--fg-4);
   max-width: 70ch;
-  font-style: italic;
 }
 
 /* 5 — Closing CTA banner */
@@ -1398,10 +1385,10 @@ button { font-family: inherit; }
 .tf-apps-cta-text {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(17px, 1.5vw, 22px);
   line-height: 1.35;
-  letter-spacing: -0.01em;
   color: var(--fg);
   max-width: 55ch;
 }
@@ -1488,7 +1475,7 @@ button { font-family: inherit; }
   display: flex;
   justify-content: space-between;
   padding: 14px 16px;
-  font-size: 10px;
+  font-size: 14px;
   color: var(--fg-2);
   z-index: 2;
 }
@@ -1511,16 +1498,15 @@ button { font-family: inherit; }
 }
 .tf-catalog-cover-title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(20px, 1.8vw, 26px);
-  letter-spacing: -0.01em;
   text-align: center;
   text-wrap: balance;
 }
 .tf-catalog-cover-sub {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
 }
 /* Diagonal stripe across the bottom — catalog spine feel */
@@ -1550,17 +1536,17 @@ button { font-family: inherit; }
 }
 .tf-catalog-num {
   color: var(--cat-c);
-  font-size: 11px;
+  font-size: 14px;
 }
 .tf-catalog-title {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  letter-spacing: -0.005em;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: 20px;
   margin: 0;
 }
 .tf-catalog-desc {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--fg-2);
   margin: 0;
@@ -1575,10 +1561,9 @@ button { font-family: inherit; }
   padding: 10px 14px;
   border: 1px solid var(--line-strong);
   color: var(--fg);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
   align-self: flex-start;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -1692,7 +1677,7 @@ button { font-family: inherit; }
 .tf-services.is-rows .tf-service-bg,
 .tf-services.is-rows .tf-service[data-has-bg]::before { display: none; }
 .tf-services.is-rows .tf-service-title { font-size: clamp(28px, 2.2vw, 36px); }
-.tf-services.is-rows .tf-service-desc { font-size: 16px; max-width: 48ch; }
+.tf-services.is-rows .tf-service-desc { font-size: 17px; max-width: 48ch; }
 
 /* Mobile: row becomes image-on-top + text-below stack */
 @media (max-width: 720px) {
@@ -1735,7 +1720,7 @@ button { font-family: inherit; }
   margin: 4px 0 0;
 }
 .tf-services.is-stepper .tf-service-desc {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   flex: 1;
   margin: 0;
@@ -1831,8 +1816,8 @@ button { font-family: inherit; }
     padding: 16px 18px;
     gap: 10px;
   }
-  .tf-services.is-stepper .tf-service-title { font-size: 18px; margin: 0; }
-  .tf-services.is-stepper .tf-service-desc { font-size: 13.5px; line-height: 1.5; }
+  .tf-services.is-stepper .tf-service-title { font-size: 20px; margin: 0; }
+  .tf-services.is-stepper .tf-service-desc { font-size: 15px; line-height: 1.5; }
   .tf-services.is-stepper .tf-svc-icon svg { width: 18px; height: 18px; }
   /* Hover accent rule is hover-only and reads weird on touch; hide it. */
   .tf-svc-accent { display: none; }
@@ -1903,13 +1888,13 @@ button { font-family: inherit; }
 }
 .tf-service-title {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: 24px;
   margin: 0;
-  letter-spacing: -0.01em;
 }
 .tf-service-desc {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--fg-2);
   margin: 0;
@@ -1931,10 +1916,9 @@ button { font-family: inherit; }
   border: 0;
   background: transparent;
   color: var(--fg-3);
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   border-bottom: 2px solid transparent;
   transform: translateY(1px);
@@ -1976,9 +1960,9 @@ button { font-family: inherit; }
 }
 .tf-logo-placeholder {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-size: clamp(24px, 2.4vw, 36px);
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   color: var(--fg-3);
   filter: grayscale(1);
   opacity: 0.8;
@@ -2012,7 +1996,7 @@ button { font-family: inherit; }
   align-items: start;
 }
 .tf-history-body {
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: clamp(17px, 1.3vw, 19px);
   line-height: 1.55;
   color: var(--fg-2);
   margin: 0;
@@ -2041,11 +2025,10 @@ button { font-family: inherit; }
   position: relative;
 }
 .tf-tl-year {
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 15px;
   color: var(--accent);
   font-weight: 500;
-  letter-spacing: 0.04em;
   padding-top: 4px;
 }
 .tf-tl-dot {
@@ -2059,12 +2042,13 @@ button { font-family: inherit; }
 .tf-tl-card { padding: 0 0 0 8px; }
 .tf-tl-card h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: 20px;
   margin: 0 0 6px;
 }
 .tf-tl-card p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--fg-3);
   margin: 0;
@@ -2092,19 +2076,16 @@ button { font-family: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-size: 16px;
   color: var(--fg-3);
+  font-weight: 500;
 }
 .tf-req { color: var(--accent); font-style: normal; }
 .tf-field-err {
   margin-left: auto;
   font-style: normal;
   color: var(--warn);
-  text-transform: none;
-  letter-spacing: 0.02em;
 }
 .tf-field input, .tf-field select, .tf-field textarea {
   width: 100%;
@@ -2114,7 +2095,7 @@ button { font-family: inherit; }
   border-radius: 0;
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   outline: none;
   transition: border-color 0.2s, background 0.2s;
 }
@@ -2146,18 +2127,14 @@ button { font-family: inherit; }
   flex-wrap: wrap;
 }
 .tf-form-sent {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
   color: #4ade80;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .tf-form-err {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
   color: var(--warn);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 /* Landing-only: success panel (replaces the inline toast) and the
@@ -2175,13 +2152,13 @@ button { font-family: inherit; }
 }
 .tf-form-success strong {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  letter-spacing: -0.01em;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: 20px;
 }
 .tf-form-success p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--fg-2);
   max-width: 56ch;
@@ -2196,7 +2173,7 @@ button { font-family: inherit; }
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 14px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--fg-3);
 }
 .tf-form-wa-cta {
@@ -2207,9 +2184,9 @@ button { font-family: inherit; }
   padding: 10px 14px;
   border: 1px solid var(--line-strong);
   color: var(--fg);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
   touch-action: manipulation;
   transition: border-color 0.2s, background 0.2s;
 }
@@ -2230,15 +2207,14 @@ button { font-family: inherit; }
 .tf-contact-block { display: flex; flex-direction: column; gap: 6px; }
 .tf-contact-h { color: var(--fg-3); margin-bottom: 4px; }
 .tf-contact-link {
-  font-family: var(--font-display);
-  font-size: 16px;
+  font-family: var(--font-body);
+  font-size: 17px;
   color: var(--fg);
-  letter-spacing: -0.005em;
   transition: color 0.2s;
 }
 .tf-contact-link:hover { color: var(--accent); }
-.tf-contact-addr { font-size: 14px; color: var(--fg-2); margin: 0; line-height: 1.5; }
-.tf-contact-coord { font-size: 11px; color: var(--fg-4); margin: 0; }
+.tf-contact-addr { font-size: 16px; color: var(--fg-2); margin: 0; line-height: 1.5; }
+.tf-contact-coord { font-size: 14px; color: var(--fg-4); margin: 0; }
 .tf-contact-map {
   position: relative;
   margin-top: 8px;
@@ -2295,17 +2271,15 @@ button { font-family: inherit; }
 }
 .tf-footer-name {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-weight: 600;
-  font-size: 18px;
-  letter-spacing: 0.04em;
+  font-size: 20px;
   margin-bottom: 6px;
 }
 .tf-footer-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .tf-footer-col {
   display: flex;
@@ -2313,15 +2287,14 @@ button { font-family: inherit; }
   gap: 8px;
 }
 .tf-footer-h {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--fg-3);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--fg);
   margin-bottom: 8px;
+  font-weight: 600;
 }
 .tf-footer-col a {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--fg-2);
   transition: color 0.2s;
 }
@@ -2332,7 +2305,7 @@ button { font-family: inherit; }
   content: '→ ';
   color: var(--accent);
 }
-.tf-footer-static { font-size: 14px; color: var(--fg-3); }
+.tf-footer-static { font-size: 16px; color: var(--fg-3); }
 .tf-footer-rule {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -2346,9 +2319,8 @@ button { font-family: inherit; }
   justify-content: space-between;
   align-items: center;
   padding-top: 24px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-4);
   flex-wrap: wrap;
   gap: 12px;
@@ -2546,7 +2518,6 @@ button { font-family: inherit; }
   .tf-catalog-spine {
     width: 8px;
     font-size: 7.5px;
-    letter-spacing: 0.12em;
   }
   .tf-catalog-cover {
     aspect-ratio: auto;
@@ -2569,10 +2540,10 @@ button { font-family: inherit; }
     min-width: 0;
   }
   .tf-catalog-meta { align-items: center; gap: 8px; }
-  .tf-catalog-num { font-size: 10px; }
-  .tf-catalog-title { font-size: 15px; line-height: 1.2; }
+  .tf-catalog-num { font-size: 14px; }
+  .tf-catalog-title { font-size: 17px; line-height: 1.2; }
   .tf-catalog-desc {
-    font-size: 12.5px;
+    font-size: 15px;
     line-height: 1.4;
     margin: 2px 0 0;
     min-height: 0;
@@ -2583,7 +2554,7 @@ button { font-family: inherit; }
   }
   .tf-catalog-cta {
     padding: 6px 10px;
-    font-size: 11px;
+    font-size: 14px;
     margin-top: auto;
     align-self: flex-start;
   }
@@ -2593,7 +2564,7 @@ button { font-family: inherit; }
   .tf-timeline::before { left: 60px; }
   .tf-tl-item { grid-template-columns: 60px 20px 1fr; gap: 12px; }
   /* Industry tabs: snugger so all 3 fit a row */
-  .tf-tab { padding: 12px 14px; font-size: 13px; gap: 8px; }
+  .tf-tab { padding: 12px 14px; font-size: 15px; gap: 8px; }
 }
 
 /* Extra-small phones: stats stack to one big column instead of cramped 2 */
@@ -2636,10 +2607,9 @@ button { font-family: inherit; }
   border-radius: 999px;
   background: #25d366;
   color: var(--bg);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
   box-shadow: 0 12px 32px -8px rgba(37, 211, 102, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
   z-index: 90;
   opacity: 0;
@@ -2676,7 +2646,7 @@ button { font-family: inherit; }
   padding-top: 16px;
 }
 .tf-mobile-lang {
-  font-size: 13px;
+  font-size: 15px;
 }
 .tf-mobile-cta {
   display: inline-flex;
@@ -2686,9 +2656,9 @@ button { font-family: inherit; }
   border: 1px solid var(--accent);
   background: var(--accent-soft);
   color: var(--fg);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* ── Hero side wrapper (CTAs column) ─────────────────────────────── */
@@ -2713,7 +2683,7 @@ button { font-family: inherit; }
   min-height: 44px;
   min-width: 28px;
   letter-spacing: inherit;
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: inherit;
   text-decoration: none;
   touch-action: manipulation;
@@ -2777,10 +2747,9 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
   padding: 10px 16px;
   background: var(--accent-fill);
   color: #fff;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
   border: 0;
   border-radius: 2px;
@@ -2844,10 +2813,8 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
   align-items: center;
   gap: 10px;
   color: var(--fg-3);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 14px;
   pointer-events: none;
   opacity: 0;
   animation: tf-hero-scroll-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s forwards;
@@ -3226,7 +3193,6 @@ body {
 
 /* ── Stronger section H2: per-segment reveal stays, add slight ──── 
    character shift for visual interest                              */
-.tf-h2-accent { font-style: italic; }
 
 /* ── Catalogs: subtle perspective lift on hover (CSS-only tilt) ─── */
 .tf-catalogs { perspective: 1400px; }
@@ -3247,7 +3213,7 @@ body {
 .tf-catalog-cover-title {
   transition: letter-spacing 0.3s;
 }
-.tf-catalog-card:hover .tf-catalog-cover-title { letter-spacing: 0.01em; }
+.tf-catalog-card:hover .tf-catalog-cover-title { }
 
 /* ── Process: legend item leading bracket gets accent on hover ──── */
 
@@ -3288,10 +3254,10 @@ body {
   top: clamp(40px, 6vw, 80px);
   right: var(--pad-x);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(120px, 18vw, 280px);
   line-height: 0.85;
-  letter-spacing: -0.04em;
   color: transparent;
   -webkit-text-stroke: 1px var(--line-strong);
   user-select: none;
@@ -3314,10 +3280,10 @@ body {
   top: clamp(40px, 6vw, 80px);
   right: var(--pad-x);
   font-family: var(--font-display);
-  font-weight: 500;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
   font-size: clamp(140px, 22vw, 360px);
   line-height: 0.85;
-  letter-spacing: -0.04em;
   color: transparent;
   -webkit-text-stroke: 1px var(--line-strong);
   user-select: none;
@@ -3369,10 +3335,8 @@ body {
   padding: 8px 12px;
   border: 1px solid #25d366;
   color: #25d366;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 15px;
   width: fit-content;
   transition: background 0.2s, color 0.2s;
 }
@@ -3384,11 +3348,9 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   padding-top: 12px;
   margin-top: 4px;
   border-top: 1px solid var(--line);
@@ -3427,11 +3389,9 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-4);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   flex-wrap: wrap;
 }
 .tf-footer-build i {
@@ -3492,11 +3452,9 @@ p { text-wrap: pretty; }
   gap: 8px;
 }
 .tf-industries-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .tf-industries-count b {
   color: var(--accent);
@@ -3513,9 +3471,7 @@ p { text-wrap: pretty; }
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--fg-3);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
   cursor: pointer;
   touch-action: manipulation;
   transition: border-color 0.2s, color 0.2s;
@@ -3594,11 +3550,9 @@ p { text-wrap: pretty; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.18em;
+  font-family: var(--font-body);
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.85);
-  text-transform: uppercase;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   z-index: 2;
@@ -3690,9 +3644,8 @@ p { text-wrap: pretty; }
 .tf-radar-compass polygon { fill: var(--accent); }
 .tf-radar-compass text {
   fill: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 2.2px;
-  letter-spacing: 0.2px;
+  font-family: var(--font-body);
+  font-size: 2.8px;
 }
 
 /* Scale bar bottom-left */
@@ -3703,9 +3656,8 @@ p { text-wrap: pretty; }
 }
 .tf-radar-scale text {
   fill: var(--fg-3);
-  font-family: var(--font-mono);
-  font-size: 2.4px;
-  letter-spacing: 0.2px;
+  font-family: var(--font-body);
+  font-size: 2.8px;
 }
 
 /* Markers */
@@ -3732,10 +3684,8 @@ p { text-wrap: pretty; }
 /* Labels */
 .tf-radar-label {
   fill: var(--fg-2);
-  font-family: var(--font-mono);
-  font-size: 2.4px;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 3px;
 }
 .tf-radar-label.is-hq {
   fill: var(--accent);
@@ -3755,11 +3705,9 @@ p { text-wrap: pretty; }
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-2);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   pointer-events: none;
 }
 .tf-radar-meta b { color: var(--accent); font-weight: 500; }
@@ -3772,11 +3720,9 @@ p { text-wrap: pretty; }
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 9px;
+  font-family: var(--font-body);
+  font-size: 14px;
   color: var(--fg-3);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 /* ── Section number ornament (removed — was visually competing with eyebrows) ─ */
@@ -3830,8 +3776,6 @@ input[type="number"],
 .tf-contact-coord,
 .tf-catalog-num,
 .tf-catalog-cover-tag {
-  font-feature-settings: "tnum" 1, "zero" 1, "ss01" 1;
-  font-variant-numeric: tabular-nums slashed-zero;
 }
 
 /* ── H2 word-by-word cascade ─────────────────────────────────────── */
@@ -4083,9 +4027,8 @@ input[type="number"],
   grid-template-columns: 1fr 1fr;
   column-gap: 24px;
   row-gap: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--fg-2);
-  letter-spacing: 0.01em;
 }
 .tf-coverage-list-item {
   display: flex;
@@ -4094,7 +4037,7 @@ input[type="number"],
 }
 .tf-coverage-list-item .tf-mono {
   color: var(--accent);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 @media (max-width: 1080px) {
@@ -4190,14 +4133,13 @@ button.tf-catalog-card {
 }
 .tf-catalog-viewer-id .tf-mono {
   color: var(--cat-c);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 14px;
 }
 .tf-catalog-viewer-title {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(15px, 2vw, 18px);
-  letter-spacing: -0.005em;
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  font-size: clamp(17px, 2vw, 19px);
   color: var(--fg);
   white-space: nowrap;
   overflow: hidden;
@@ -4211,8 +4153,7 @@ button.tf-catalog-card {
 }
 .tf-catalog-viewer-meta {
   color: var(--fg-3);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 14px;
   padding-right: 8px;
   border-right: 1px solid var(--line);
 }
@@ -4227,10 +4168,9 @@ button.tf-catalog-card {
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--fg);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, color 0.2s;
   text-decoration: none;
@@ -4273,7 +4213,7 @@ button.tf-catalog-card {
   .tf-catalog-viewer-meta { display: none; }
   .tf-catalog-viewer-btn-text { display: none; }
   .tf-catalog-viewer-btn { width: 44px; padding: 0; }
-  .tf-catalog-viewer-title { font-size: 14px; }
+  .tf-catalog-viewer-title { font-size: 16px; }
 }
 
 
@@ -4364,16 +4304,14 @@ body::after { display: none !important; }
 .tf-hero-status { color: #fff; }
 
 .tf-hero .tf-display {
-  font-weight: 650;
-  letter-spacing: -0.028em;
-  font-size: clamp(48px, 8.4vw, 132px);
+  font-weight: 600;
+  font-size: clamp(44px, 7.4vw, 116px);
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
 }
 .tf-hero .tf-display-mid { color: #fff; }
 .tf-hero .tf-display-accent {
-  color: var(--accent-on-media);
+  color: #fff;
   font-style: normal;
-  font-weight: 650;
 }
 .tf-hero-sub {
   color: #fff;
@@ -4399,8 +4337,7 @@ body::after { display: none !important; }
 .tf-tech-bento-cover-title {
   color: var(--fg);
   text-shadow: none;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 .tf-tech-bento-cover-chev {
   border-radius: 0;
@@ -4643,3 +4580,11 @@ main section[id] { scroll-margin-top: var(--header-h); }
   .tf-wa-fab.is-form { padding: 12px 16px; border-radius: 999px; }
   .tf-wa-fab.is-form span { display: inline; }
 }
+
+/* ── Tipografía: Archivo ─────────────────────────────────────────── */
+/* Los códigos (T01 · 01) ordenaban el catálogo interno; al visitante no le
+   dicen nada. */
+.tf-tech-bento-cover-code,
+.tf-tech-tile-code,
+.tf-tech-acc-head-code,
+.tf-tech-acc-bullet-body > .tf-mono { display: none; }
