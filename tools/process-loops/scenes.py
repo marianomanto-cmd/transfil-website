@@ -243,7 +243,7 @@ def a03():
     # refrigerante sucio que escurre
     w=waves(16,9,3,1,75); X=np.linspace(-.52,.30,60)[:,None]; Y=np.linspace(-.150,.150,24)[None]
     Grid('pelicula','semil',lambda t:np.stack([X+0*Y,Y+0*X,zp+.002+np.clip(.012+.006*w(X,Y,t),0,1)*np.clip((X+.52)/.2,0,1)*np.clip((.30-X)/.1,0,1)],-1))
-    rain(260,-.60,.38,-.17,-.155,zp,zp-.62,'gotas',(.004,.007),(.03,.07),3,seed=72); rain(260,-.95,.95,-.285,-.265,zp-.25,1.50,'gotas',(.004,.007),(.03,.07),3,seed=73)
+    rain(220,-.46,.42,-.17,-.155,zp,zp-.62,'gotas',(.004,.007),(.03,.07),3,seed=72); rain(230,-.78,.78,-.285,-.265,zp-.25,1.50,'gotas',(.004,.007),(.03,.07),3,seed=73)
     A,B=(-.10,1.40),(1.18,1.54); prism('bandeja',[A,B,(B[0],B[1]-.02),(A[0],A[1]-.02)],-.40,.42,'blue',bev=.003); prism('bandeja-borde',[A,B,(B[0],B[1]+.10),(A[0],A[1]+.13)],.42,.44,'blue',bev=.003); prism('bandeja-borde',[(A[0],A[1]-.02),(B[0],B[1]-.02),(B[0],B[1]+.012),(A[0],A[1]+.012)],-.42,-.40,'blue',bev=.002); corriente(B,A,.40,'sucia')
     A2,B2=(-.24,1.36),(-1.16,1.52); prism('bandeja',[A2,B2,(B2[0],B2[1]-.02),(A2[0],A2[1]-.02)],-.40,.42,'blue',bev=.003); prism('bandeja-borde',[(A2[0],A2[1]-.02),(B2[0],B2[1]-.02),(B2[0],B2[1]+.012),(A2[0],A2[1]+.012)],-.42,-.40,'blue',bev=.002); prism('bandeja-borde',[A2,B2,(B2[0],B2[1]+.10),(A2[0],A2[1]+.17)],.42,.44,'blue',bev=.003); corriente(B2,A2,.40,'sucia',seed=18)
     sheet(-.17,1.36,-.17,1.13,.36,'sucia',seed=19,taper=.02)

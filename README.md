@@ -207,7 +207,7 @@ State (active tech / selected bullet per tech) is managed in React and persists 
 5. **Metrics strip** — 5 numeric callouts with an italic caveat.
 6. **Closing CTA banner** — single primary button pointing at `#contact`.
 
-**Layout rule for the diagrams:** the process loop always gets its own grid cell — its own column (46%) beside the text at ≥1360px, its own full-width row directly under the title below that. It is never absolutely positioned over the copy, at any width.
+**Layout rule for the diagrams:** the process loop always gets its own grid cell — its own column (about half the card) beside the text at ≥1360px, its own full-width row directly under the title below that. It is never absolutely positioned over the copy, at any width.
 
 **Motion orchestration:** one inline `<script>` on `astro:page-load`, no framework, no animation library.
 - `is-active` fires the one-shot entry sequences (panel scan, flow figure, per-card cascade `rule → code → title → symptom → solution → benefit`). Added once per block, never removed.

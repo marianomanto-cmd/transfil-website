@@ -712,13 +712,17 @@ const DEMO_HITS = [1, 4];
      becomes a full-width viewport instead. */
   @media (min-width: 1360px) {
     .tf-app-body {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
       grid-template-areas: "text fig";
       column-gap: 22px;
       align-items: start;
     }
     .tf-app-figure { grid-area: fig; }
     .tf-app-collapse { grid-area: text; }
+  }
+  /* With more room the clip is already big enough: give the text the rest. */
+  @media (min-width: 1600px) {
+    .tf-app-body { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); }
   }
 
   @media (max-width: 1080px) {
