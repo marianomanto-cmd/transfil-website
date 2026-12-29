@@ -20,7 +20,6 @@ const c = content.process;
       <li class="node">
         <div class="node-head">
           <span class="node-num">{Number(s.n)}</span>
-          <span class="node-dot" aria-hidden="true"></span>
         </div>
         <h3 class="node-title">{s.t}</h3>
         <p class="node-desc">{s.d}</p>
@@ -141,12 +140,6 @@ const c = content.process;
     font-size: 14px;
     color: var(--tf-accent);
     font-weight: 600;
-  }
-  .section-proceso .node-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--tf-accent);
   }
   .section-proceso .node-title {
     font-size: 17px;
