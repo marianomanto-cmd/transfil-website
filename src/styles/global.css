@@ -2266,10 +2266,6 @@ button { font-family: var(--font-body); }
 .tf-footer-col a:hover { color: var(--accent); }
 /* Application landing (A01 → /conformado): a real page, not an anchor. */
 .tf-footer-highlight { color: var(--fg); }
-.tf-footer-highlight::before {
-  content: '→ ';
-  color: var(--accent);
-}
 .tf-footer-static { font-size: 16px; color: var(--fg-3); }
 .tf-footer-rule {
   max-width: var(--maxw);
@@ -2530,14 +2526,6 @@ button { font-family: var(--font-body); }
   .tf-tl-item { grid-template-columns: 60px 20px 1fr; gap: 12px; }
   /* Industry tabs: snugger so all 3 fit a row */
   .tf-tab { padding: 12px 14px; font-size: 15px; gap: 8px; }
-}
-
-/* Extra-small phones: stats stack to one big column instead of cramped 2 */
-@media (max-width: 400px) {
-  .tf-hero-stats { grid-template-columns: 1fr; }
-  .tf-stat + .tf-stat { padding-left: 0; }
-  .tf-stat { border-right: 0 !important; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
-  .tf-stat:first-child { border-top: 0; margin-top: 0; padding-top: 24px; }
 }
 
 /* ── Hero bg skeleton — shimmer while the big image loads ─────────── */
@@ -2881,17 +2869,6 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
 /* ── Industries tab — accent dot indicator ───────────────────────── */
 .tf-tab {
   position: relative;
-}
-.tf-tab[data-on="true"]::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translateY(-50%);
 }
 .tf-tab[data-on="true"] { padding-left: 22px; }
 
@@ -4462,3 +4439,18 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .tf-tech-tile-code,
 .tf-tech-acc-head-code,
 .tf-tech-acc-bullet-body > .tf-mono { display: none; }
+
+/* ── Teléfono: ajustes de lectura ────────────────────────────────── */
+@media (max-width: 640px) {
+  /* El titular ocupa todo el ancho y cae sobre las partes claras del video. */
+  .tf-hero-bg::after {
+    background:
+      linear-gradient(0deg, rgba(10, 14, 20, 0.8) 0%, rgba(10, 14, 20, 0.5) 40%, rgba(10, 14, 20, 0.45) 100%);
+  }
+  /* El lomo mide 18 px: el nombre no entra y ya está en la ficha. */
+  .tf-catalog-spine { font-size: 0; }
+  /* El mapa se achica y los nombres quedaban ilegibles; la lista de países
+     está justo arriba. Queda solo Córdoba. */
+  .tf-radar-label:not(.is-hq) { display: none; }
+  .tf-radar-label.is-hq { font-size: 6.3px; }
+}
