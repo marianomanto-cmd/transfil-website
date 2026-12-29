@@ -318,8 +318,9 @@ equipo** tiene que abrir una vez `https://www.transfil.com.ar/?interno=1`
 - **404:** *Informes → Interacción → Eventos → page_not_found*, con
   `missing_path` y `referrer` como dimensiones. Un `referrer_type: interno`
   es un link roto del propio sitio. El 404 además tiene título propio
-  (*Página no encontrada (404) · Trans-Fil*), así que ya no se suma al
-  home en el informe por título.
+  (*Página no encontrada (404) · Trans-Fil*, o el equivalente en inglés o
+  portugués; los tres dicen *(404)*), así que ya no se suma al home en el
+  informe por título.
 - **Medición mejorada:** *Vistas de página → cambios basados en el
   historial del navegador* tiene que estar **encendido** (cuenta las
   navegaciones internas). *Descargas de archivos* puede quedar, pero los
@@ -457,13 +458,11 @@ de la fila del mail. El `lead_id` solo pasa si es un UUID.
 
 ## 9. Límites conocidos
 
-- **El 404 sale siempre en español.** Es una página estática
-  (`404.html`): `langFromPath` corre al compilar, con `/404`, y Vercel
-  sirve ese archivo para cualquier ruta que no existe, también `/en/…` o
-  `/pt/…`. Por eso en el 404 `locale` es siempre `es`; el idioma que
-  buscaba la persona se ve en `missing_path`. Arreglarlo es elegir el
-  texto en el navegador o renderizar el 404 en el servidor, no un cambio
-  de medición.
+- **En el 404 `locale` es siempre `es`.** Es una página estática
+  (`404.html`) que Vercel sirve para cualquier ruta que no existe, también
+  `/en/…` o `/pt/…`. El texto, el título y el `lang` se eligen en el
+  navegador según la ruta, pero `data-locale` no se toca; el idioma que
+  buscaba la persona se ve en `missing_path`.
 - **Dominios:** `transfil.com.ar` redirige a `www.transfil.com.ar` en
   Vercel (con la ruta y la query, así que el `gclid` sobrevive) y GTM
   carga ahí. `trans-fil.com.ar` y `www.trans-fil.com.ar` también redirigen,

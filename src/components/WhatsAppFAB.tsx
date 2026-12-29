@@ -24,10 +24,24 @@ export function WhatsAppFAB({ phone = '5493513820321', message, dataCta, form }:
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Con el formulario en pantalla, el botón que lleva al formulario sobra y
+  // tapaba sus campos en el teléfono: se oculta mientras esa sección se ve.
+  const formHref = form?.href;
+  const [atForm, setAtForm] = useState(false);
+  useEffect(() => {
+    const target = formHref ? document.querySelector(formHref) : null;
+    if (!target || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([entry]) => setAtForm(entry.isIntersecting), {
+      rootMargin: '0px 0px -35% 0px',
+    });
+    io.observe(target);
+    return () => io.disconnect();
+  }, [formHref]);
+
   if (form) {
     return (
       <a
-        className={cx('tf-wa-fab', 'is-form', show && 'is-visible')}
+        className={cx('tf-wa-fab', 'is-form', show && !atForm && 'is-visible')}
         href={form.href}
         data-cta={dataCta}
       >

@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTENT, type Lang } from '../i18n/content';
-import { langFromPath, pathFor } from '../i18n/routes';
+import { LOCALES, LOCALE_META, pathFor } from '../i18n/routes';
 
-// Switch on the request path so /en/foo, /pt/foo and their deep-links land
-// on the right locale even though Astro routes everything unknown here.
-const lang: Lang = langFromPath(Astro.url.pathname);
+// Vercel sirve un único 404.html estático para cualquier ruta que no existe,
+// también /en/algo y /pt/algo. Por eso la página trae los tres idiomas y un
+// script chico deja a la vista el de la ruta pedida. Sin JavaScript queda en
+// español.
+const lang: Lang = 'es';
 const content = CONTENT[lang];
 
 // The two links offered besides "back home": the same page in the other
@@ -21,7 +23,7 @@ const COPY: Record<Lang, { tag: string; title: string; sub: string; cta: string;
     doc: 'Página no encontrada (404) · Trans-Fil',
     tag: 'Error 404',
     title: 'No encontramos esa ruta.',
-    sub: 'Es posible que la página haya sido movida o que la dirección esté mal escrita. Volvé al inicio para seguir explorando Trans-Fil.',
+    sub: 'Es posible que la página haya sido movida o que la dirección esté mal escrita. Vuelva al inicio para seguir explorando Trans-Fil.',
     cta: 'Volver al inicio',
   },
   en: {
@@ -40,31 +42,50 @@ const COPY: Record<Lang, { tag: string; title: string; sub: string; cta: string;
   },
 };
 
-const copy = COPY[lang];
-const others = (Object.keys(COPY) as Lang[]).filter((l) => l !== lang);
-
 // Medición (docs/MEDICION.md): título propio, porque con el del home GA4
 // sumaba cada 404 al home en el informe por título. El evento
 // page_not_found (ruta pedida y origen) sale de Base.astro. Los links de
 // salida llevan data-cta para ver cuántos siguen en el sitio.
 ---
-<Base lang={lang} content={content} pathname="/404" noindex meta={{ title: copy.doc }}>
-  <main id="main" class="tf-404" data-track-zone="404">
-    <span class="tf-404-code">{copy.tag}</span>
-    <h1 class="tf-404-title">{copy.title}</h1>
-    <p class="tf-404-sub">{copy.sub}</p>
-    <div class="tf-404-actions">
-      <a href={pathFor('home', lang)} class="tf-btn tf-btn-primary" data-cta="volver_inicio">
-        <span>{copy.cta}</span>
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" />
-        </svg>
-      </a>
-      {others.map((l) => (
-        <a href={pathFor('home', l)} class="tf-btn tf-btn-ghost" hreflang={l} data-cta="volver_inicio">{OTHER_LABEL[l]}</a>
-      ))}
-    </div>
+<Base lang={lang} content={content} pathname="/404" noindex meta={{ title: COPY[lang].doc }}>
+  <main id="main" data-track-zone="404">
+    {LOCALES.map((l) => (
+      <div
+        class="tf-404"
+        lang={LOCALE_META[l].htmlLang}
+        data-404={l}
+        data-title={COPY[l].doc}
+        hidden={l !== lang}
+      >
+        <span class="tf-404-code">{COPY[l].tag}</span>
+        <h1 class="tf-404-title">{COPY[l].title}</h1>
+        <p class="tf-404-sub">{COPY[l].sub}</p>
+        <div class="tf-404-actions">
+          <a href={pathFor('home', l)} class="tf-btn tf-btn-primary" data-cta="volver_inicio">
+            <span>{COPY[l].cta}</span>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </a>
+          {LOCALES.filter((o) => o !== l).map((o) => (
+            <a href={pathFor('home', o)} class="tf-btn tf-btn-ghost" lang={LOCALE_META[o].htmlLang} hreflang={o} data-cta="volver_inicio">{OTHER_LABEL[o]}</a>
+          ))}
+        </div>
+      </div>
+    ))}
   </main>
+  <script is:inline data-astro-rerun>
+    (function () {
+      var m = location.pathname.match(/^\/(en|pt)(\/|$)/);
+      if (!m) return;
+      document.querySelectorAll('[data-404]').forEach(function (b) {
+        b.hidden = b.getAttribute('data-404') !== m[1];
+        if (b.hidden) return;
+        document.documentElement.lang = b.lang;
+        document.title = b.getAttribute('data-title');
+      });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -78,6 +99,7 @@ const others = (Object.keys(COPY) as Lang[]).filter((l) => l !== lang);
     margin: 0 auto;
     gap: 20px;
   }
+  .tf-404[hidden] { display: none; }
   .tf-404-code {
     color: var(--accent);
     font-size: 15px;

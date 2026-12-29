@@ -672,7 +672,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
           pointer: 'Escolha um capítulo para ir direto à etapa',
           touch: 'Tela cheia para ler os rótulos',
         },
-        alt: 'Vídeo: percurso tridimensional da central de filtragem Trans-Fil. O fluido contaminado entra no atenuador e passa ao tambor magnético, que retira os finos ferrosos; atravessa a manta do filtro de esteira, que avança sozinha quando o nível sobe; o skimmer retira o óleo tramp do tanque; e a bomba, o trocador de placas e os filtros de saco entregam fluido limpo em baixa e alta pressão. Um painel mostra o status do CLP em cada etapa.',
+        alt: 'Vídeo: percurso tridimensional da central de filtragem Trans-Fil. O fluido contaminado entra no atenuador e passa ao tambor magnético, que retira os finos ferrosos; atravessa a manta do filtro de esteira, que avança sozinha quando o nível sobe; o skimmer retira o óleo tramp do tanque; e a bomba, o trocador de placas e os filtros de bolsa entregam fluido limpo em baixa e alta pressão. Um painel mostra o status do CLP em cada etapa.',
         goTo: 'Ir para',
         src: '/video/recorrido-central-pt.mp4',
         poster: '/img/recorrido-central-pt.webp',
@@ -755,7 +755,7 @@ export const LANDINGS: Record<LandingSlug, Record<Lang, LandingContent>> = {
         items: [
           {
             q: 'O que é uma central de filtragem para conformação de tubos?',
-            a: 'É o equipamento que recebe o fluido usado de toda a linha, retira finos ferrosos, sólidos e óleo, e o devolve limpo, com vazão e temperatura estáveis. Reúne separador magnético, filtro de esteira, skimmer, bombas, trocador de calor e filtros bolsa.',
+            a: 'É o equipamento que recebe o fluido usado de toda a linha, retira finos ferrosos, sólidos e óleo, e o devolve limpo, com vazão e temperatura estáveis. Reúne separador magnético, filtro de esteira, skimmer, bombas, trocador de calor e filtros de bolsa.',
           },
           {
             q: 'Qual é a vazão das centrais Trans-Fil?',
