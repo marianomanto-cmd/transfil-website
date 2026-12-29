@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cuatro líneas, muestra interactiva</title>
+<meta name="claude:search" content="Muestra interactiva de la sección Cuatro líneas del inicio de Trans-Fil: cuatro fotos altas que se agrandan al pasar el mouse o tocarlas y muestran qué hace cada línea y sus equipos. Se puede ver en español, inglés y portugués, en formato computadora y teléfono.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:light;--font-display:'Archivo',Arial,sans-serif;--font-body:'Archivo',Arial,sans-serif;--header-h:0px}
+.tf-section{padding-top:clamp(36px,4vw,64px);border-top:0;max-width:none}
+.tf-section-head{margin-bottom:36px}
+.tf-section .tf-h2{font-weight:600;font-stretch:108%;letter-spacing:0;font-size:clamp(32px,3.6vw,56px)}
+.tf-section .tf-section-sub{font-size:18px}
+.tf-section .tf-eyebrow{font-family:var(--font-body);font-size:16px;font-weight:600;text-transform:none;letter-spacing:0;margin-bottom:8px}
+.tf-line-title button,.tf-line-list button{font-stretch:108%;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:10px var(--pad-x);background:var(--bg-2);border-bottom:1px solid var(--line);font-size:15px}
+.bar p{margin:0;flex:1 1 220px;color:var(--fg-2)}
+.bar div{display:flex}
+.bar button{min-height:44px;padding:0 14px;border:1px solid var(--line-strong);margin-left:-1px;background:#fff;color:var(--fg);font-size:15px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+#phone{display:flex;justify-content:center;padding:32px 16px}
+#phone[hidden]{display:none}
+#phone iframe{width:390px;height:780px;border:10px solid #101418;border-radius:32px;background:#fff;box-sizing:content-box}
+.in-phone .bar{display:none}
+@media(max-width:700px){[data-g=view]{display:none!important}}
+</style></head><body>
+<div class="bar"><p>Muestra de la sección. La web todavía no cambió.</p>
+<div data-g="view"><button data-view="pc" aria-pressed="true">Computadora</button><button data-view="tel" aria-pressed="false">Teléfono</button></div>
+<div><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="pt" aria-pressed="false">PT</button></div></div>
+<main id="app"></main><div id="phone" hidden></div>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,4387 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Trans-Fil · Industrial machinery website
+   Aesthetic system (diseño D · "Industrial limpio", oct 2026):
+     · Background: blanco #ffffff / gris acero #f2f4f7
+     · Lines: hairline #dce1e7 / #c3cad3
+     · Accent: #0b5fd3 azul de marca (sobre video: #7db7ff)
+     · Type: Inter Tight (display), Inter (body), JetBrains Mono (data)
+     · Overrides del diseño D al final de este archivo
+     · Grid: 12-col, 24px gutter, max content width ~1440
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Diseño D · "Industrial limpio": fondo blanco, paneles gris acero claro,
+     azul de marca para la acción. Los bloques sobre foto/video (hero,
+     portadas) redefinen estos tokens localmente con valores claros. */
+  --bg: #ffffff;
+  --bg-2: #f2f4f7;
+  --bg-3: #e9edf1;
+  --fg: #101418;
+  --fg-2: #2e3640;
+  --fg-3: #47505c;
+  /* --fg-4 es el tono de texto más tenue: 6.1:1 sobre blanco y 5.6:1
+     sobre --bg-2. --fg-dim queda solo para decoración, nunca texto. */
+  --fg-4: #545d69;
+  --fg-dim: #b3bbc5;
+  --line: #dce1e7;
+  --line-strong: #c3cad3;
+  --accent: #0b5fd3;
+  --accent-2: #0a4ba8;
+  --accent-soft: rgba(11, 95, 211, 0.08);
+  /* Rellenos con texto blanco: 5.9:1 y 7.3:1 en hover. */
+  --accent-fill: #0b5fd3;
+  --accent-fill-hover: #0a4ba8;
+  /* Acento sobre foto o video oscuro (hero): el azul de marca no se lee ahí. */
+  --accent-on-media: #7db7ff;
+  --warn: #c2410c;
+
+  /* Self-hosted variable faces (see Base.astro); the static names stay as
+     a fallback for machines that have them installed. */
+  --font-display: 'Inter Tight Variable', 'Inter Tight', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --maxw: 100%;
+  --pad-x: clamp(20px, 4vw, 96px);
+  --gap: 24px;
+
+  --header-h: 72px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  /* `clip`, not `hidden`: hidden turns the body into a scroll container,
+     which silently disables `position: sticky` for every descendant (the
+     /conformado schematic pins with it). `clip` crops the same way without
+     creating a scrollport. `html` above already carries the same value. */
+  overflow-x: clip;
+}
+
+/* Very subtle grain texture overlay — keeps dark surfaces from looking
+   flat-digital. Pure CSS via fractalNoise data URI; non-blocking, no req.
+   Skipped on small viewports where its paint cost isn't worth it. */
+body::before {
+  display: none; /* el grano era para superficies oscuras */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+@media (max-width: 640px) {
+  body::before { display: none; }
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* ── Typography ──────────────────────────────────────────────────── */
+.tf-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  font-feature-settings: "tnum" 1;
+}
+
+.tf-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.tf-h2-accent { color: var(--accent); }
+
+.tf-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.tf-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  display: inline-block;
+}
+
+/* ── Layout helpers ──────────────────────────────────────────────── */
+.tf-section {
+  position: relative;
+  padding: clamp(72px, 10vw, 140px) var(--pad-x);
+  max-width: var(--maxw);
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-section.is-visible { opacity: 1; transform: none; }
+.tf-section.is-dark { background: var(--bg-2); }
+.tf-section.is-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-2);
+  z-index: -1;
+}
+
+.tf-section-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 64px;
+  max-width: 920px;
+}
+.tf-section-sub {
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.5;
+  color: var(--fg-2);
+  max-width: 640px;
+  margin: 16px 0 0;
+}
+/* Small caveat under a section subtitle (PT catalogs: PDFs are in English). */
+.tf-section-note {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-3);
+  max-width: 60ch;
+}
+
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.tf-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(14, 14, 16, 0.6);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+.tf-header.is-scrolled {
+  border-bottom-color: var(--line);
+  background: rgba(14, 14, 16, 0.85);
+}
+.tf-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-left: max(var(--pad-x), env(safe-area-inset-left));
+  padding-right: max(var(--pad-x), env(safe-area-inset-right));
+  max-width: var(--maxw);
+  margin: 0 auto;
+  gap: 24px;
+}
+.tf-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg);
+}
+.tf-logo-mark { color: var(--fg); display: flex; }
+.tf-logo-text { display: flex; flex-direction: column; line-height: 1; }
+.tf-logo-text b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.tf-logo-text em {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-style: normal;
+  color: var(--fg-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.tf-nav {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.tf-nav a {
+  color: var(--fg-2);
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+.tf-nav a:hover { color: var(--fg); }
+.tf-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-nav a:hover::after { transform: scaleX(1); }
+
+.tf-header-aside {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tf-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+}
+.tf-cta-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  touch-action: manipulation;
+  transition: border-color 0.2s, background 0.2s;
+}
+.tf-cta-mini:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.tf-burger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tf-burger i {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--fg);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.tf-burger[data-open="true"] i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.tf-burger[data-open="true"] i:nth-child(2) { opacity: 0; }
+.tf-burger[data-open="true"] i:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+.tf-mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: none;
+  flex-direction: column;
+  padding: 16px var(--pad-x) 24px;
+  gap: 0;
+}
+.tf-mobile-nav[data-open="true"] { display: flex; }
+.tf-mobile-nav > a {
+  padding: 16px 0;
+  font-size: 18px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+}
+
+/* Scroll-progress accent line at the bottom edge of the header.
+   transform: scaleX from 0..1, origin-left so it fills as you scroll. */
+.tf-header-progress {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.05s linear;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+.tf-hero {
+  position: relative;
+  padding: calc(var(--header-h) + 64px) var(--pad-x) clamp(64px, 8vw, 120px);
+  max-width: var(--maxw);
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+/* Background photo of the workshop — anchored bottom-right so the headline
+   side stays cleaner. Dark gradient brings the photo down to ~25% so text is
+   readable, and a vignette pulls the eye toward the top-left where the
+   display headline sits. */
+.tf-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tf-hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
+  filter: saturate(0.7) contrast(1.05) brightness(0.85);
+  opacity: 0.55;
+}
+.tf-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 80% at 20% 30%, var(--bg) 0%, rgba(14, 14, 16, 0.6) 40%, transparent 70%),
+    linear-gradient(to right, var(--bg) 0%, rgba(14, 14, 16, 0.55) 40%, rgba(14, 14, 16, 0.35) 100%),
+    linear-gradient(to bottom, rgba(14, 14, 16, 0.4) 0%, transparent 30%, transparent 70%, var(--bg) 100%);
+}
+/* faint engineering grid background just behind the hero — now sits between
+   the photo and the content for a CAD-overlay feel */
+.tf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 50%, transparent 100%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+.tf-hero > *:not(.tf-hero-bg) { position: relative; }
+
+.tf-hero-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(40px, 6vw, 80px);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tf-hero-status { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Hero meta — composed chips with elevated section number + accent divider */
+.tf-hero-meta-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.tf-hero-meta-num {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+.tf-hero-meta-divider {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+.tf-hero-meta-sep {
+  color: var(--fg-4);
+  opacity: 0.6;
+}
+.tf-hero-meta-chip {
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.tf-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+  animation: tf-pulse 2s ease-in-out infinite;
+}
+@keyframes tf-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
+  50% { box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.05); }
+}
+
+/* Display headline shared */
+.tf-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(40px, 9vw, 144px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin: 0 0 clamp(32px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  text-wrap: balance;
+}
+.tf-display span { display: block; }
+.tf-display-mid { padding-left: clamp(40px, 8vw, 200px); color: var(--fg-2); }
+.tf-display-accent {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Variant A: type */
+.tf-hero-type { display: flex; flex-direction: column; flex: 1; }
+.tf-hero-bot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.tf-hero-sub {
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.45;
+  color: var(--fg-2);
+  max-width: 540px;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Stats row */
+.tf-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+.tf-stat {
+  padding: 24px 24px 0 0;
+  border-right: 1px solid var(--line);
+}
+.tf-stat:last-child { border-right: 0; }
+.tf-stat dt { margin-bottom: 16px; }
+.tf-stat dd { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.tf-stat-v {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tf-stat-l {
+  font-size: 13px;
+  color: var(--fg-3);
+  letter-spacing: 0.01em;
+}
+
+/* Variant B: split */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Variant C: video */
+
+
+
+
+
+
+
+
+
+
+/* CTAs */
+.tf-hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.tf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  min-height: 44px;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--fg);
+  touch-action: manipulation;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-btn-primary {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.tf-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.tf-btn-primary:hover {
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
+  transform: translateY(-1px);
+}
+.tf-btn-primary:hover::after { transform: translateX(100%); }
+.tf-btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+.tf-btn-ghost:hover {
+  border-color: var(--fg);
+  background: rgba(255, 255, 255, 0.04);
+}
+.tf-btn-lg { padding: 16px 28px; font-size: 15px; }
+
+/* ── Media placeholder ───────────────────────────────────────────── */
+.tf-media {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.tf-media-inner {
+  position: absolute; inset: 0;
+  color: var(--fg-4);
+  display: flex;
+  align-items: end;
+  justify-content: start;
+}
+.tf-media.has-src .tf-media-inner { color: transparent; }
+.tf-media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: saturate(0.92) contrast(1.02);
+}
+.tf-media-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4));
+}
+.tf-media-stripes { position: absolute; inset: 0; opacity: 0.4; }
+.tf-media-corners i {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-color: var(--fg-3);
+  border-style: solid;
+  border-width: 0;
+}
+.tf-media-corners i:nth-child(1) { top: 8px; left: 8px; border-top-width: 1px; border-left-width: 1px; }
+.tf-media-corners i:nth-child(2) { top: 8px; right: 8px; border-top-width: 1px; border-right-width: 1px; }
+.tf-media-corners i:nth-child(3) { bottom: 8px; left: 8px; border-bottom-width: 1px; border-left-width: 1px; }
+.tf-media-corners i:nth-child(4) { bottom: 8px; right: 8px; border-bottom-width: 1px; border-right-width: 1px; }
+.tf-media-label {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tf-media-kind { color: var(--accent); }
+.tf-media-text { color: var(--fg-2); max-width: 80%; }
+.tf-media figcaption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Tech section ────────────────────────────────────────────────── */
+/* ── Tech section: "Cuatro líneas" ───────────────────────────────────
+   Cuatro fotos altas una al lado de la otra. La abierta se agranda: la
+   foto pasa a apaisada y abajo aparece, sobre blanco, qué hace la línea
+   y sus equipos. El alto total no cambia, así la página no salta.
+   Por debajo de 1081px (mismo corte que WIDE en TechSection.tsx) las
+   líneas se apilan y los equipos son una tira que pasa de costado. */
+.tf-lines {
+  --line-gap: 12px;
+  --line-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --line-t: 0.5s;
+  container-type: inline-size;
+  display: flex;
+  gap: var(--line-gap);
+}
+.tf-line {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.tf-line-cover {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #101418;
+}
+.tf-line-media,
+.tf-line-swap { position: absolute; inset: 0; }
+.tf-line-media img,
+.tf-line-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tf-line-swap { animation: tf-line-swap 0.45s var(--line-ease); }
+@keyframes tf-line-swap {
+  from { opacity: 0; transform: scale(1.05); }
+}
+/* Encuadres por foto: FRAMING en TechSection.tsx. */
+.tf-line-media > img { object-position: var(--tall, center); transition: object-position var(--line-t) var(--line-ease); }
+.tf-lines[data-any-open="true"] .tf-line-media > img { object-position: var(--slim, center); }
+.tf-lines .tf-line[data-open="true"] .tf-line-media > img { object-position: var(--wide, center); }
+.tf-line-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(220px, 100%);
+  background: linear-gradient(0deg, rgba(10, 14, 20, 0.86) 0%, rgba(10, 14, 20, 0.6) 42%, rgba(10, 14, 20, 0) 100%);
+  pointer-events: none;
+  transition: height var(--line-t) var(--line-ease);
+}
+.tf-line[data-open="true"] .tf-line-cover::after { height: 130px; }
+.tf-line-title {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin: 0;
+  padding: clamp(16px, 1.5vw, 26px);
+  color: #fff;
+  font-weight: inherit;
+}
+.tf-line-title button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(18px, 1.6vw, 28px);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+.tf-line-plus {
+  position: absolute;
+  z-index: 1;
+  top: clamp(12px, 1.1vw, 18px);
+  right: clamp(12px, 1.1vw, 18px);
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--accent);
+  pointer-events: none;
+  transition: background 0.2s, color 0.2s;
+}
+.tf-line-plus::before,
+.tf-line-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2px;
+  margin: -1px 0 0 -8px;
+  background: currentColor;
+  transition: transform 0.35s var(--line-ease);
+}
+.tf-line-plus::after { transform: rotate(90deg); }
+.tf-line[data-open="true"] .tf-line-plus::after { transform: rotate(0deg); }
+/* Toda la foto abre y cierra: el botón se estira por encima. */
+.tf-line-title button::after { content: ""; position: absolute; inset: 0; }
+.tf-line-title button:focus-visible { outline: none; }
+.tf-line-title button:focus-visible::after { outline: 3px solid var(--accent-on-media); outline-offset: -6px; }
+
+/* Cuerpo: filas de grilla 0fr → 1fr para animar el alto sin medirlo. */
+.tf-line-body {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--line-t, 0.5s) var(--line-ease), visibility 0s linear var(--line-t, 0.5s);
+}
+.tf-line[data-open="true"] .tf-line-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.tf-line-clip { min-height: 0; overflow: hidden; }
+.tf-line-list { list-style: none; margin: 0; padding: 0; }
+.tf-line-list h4 { margin: 0; font-weight: inherit; }
+.tf-line-list button {
+  border: 0;
+  background: none;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tf-line-desc,
+.tf-line-list p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}
+
+@media (min-width: 1081px) {
+  .tf-lines { height: clamp(580px, 44vw, 720px); }
+  .tf-line {
+    flex: 1 1 0; /* mismo flex-grow que apiladas: al cruzar el corte no se anima */
+    transition: flex-grow var(--line-t) var(--line-ease), border-color 0.2s;
+  }
+  .tf-line[data-open="true"] { flex-grow: 3; }
+  .tf-line:hover .tf-line-plus,
+  .tf-line[data-open="true"] .tf-line-plus { background: var(--accent-fill); color: #fff; }
+  /* Ancho fijo = el de la línea ya abierta (3 de 6 partes): el texto no se
+     reacomoda mientras se abre. */
+  .tf-line-inner {
+    width: calc((100cqw - 3 * var(--line-gap)) * 3 / 6 - 2px);
+    padding: clamp(18px, 1.6vw, 28px);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: clamp(20px, 2vw, 36px);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .tf-line[data-open="true"] .tf-line-inner { opacity: 1; transition: opacity 0.35s 0.15s; }
+  .tf-line-list,
+  .tf-line-list li { display: contents; }
+  .tf-line-item-media { display: none; }
+  .tf-line-list h4 { grid-column: 1; border-bottom: 1px solid var(--line); }
+  .tf-line-list li:last-child h4 { border-bottom: 0; }
+  .tf-line-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 12px;
+    font-size: 16px;
+    box-shadow: inset 0 0 0 transparent;
+    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .tf-line-list button::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    opacity: 0.55;
+  }
+  .tf-line-list button:hover { color: var(--accent); }
+  .tf-line-list button:focus-visible { outline-offset: -2px; }
+  .tf-line-list li[data-on="true"] button {
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  /* Los cinco textos ocupan la misma celda: el alto es el del más largo y
+     no cambia al elegir otro equipo. */
+  .tf-line-desc,
+  .tf-line-list p {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    padding-top: 8px;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .tf-line-desc[data-on="true"],
+  .tf-line-list li[data-on="true"] p {
+    /* inherit, no visible: con la línea cerrada tiene que seguir oculto. */
+    visibility: inherit;
+    opacity: 1;
+    transition: opacity 0.3s;
+  }
+}
+
+@media (max-width: 1080px) {
+  .tf-lines { flex-direction: column; }
+  .tf-line { flex: 1 0 auto; }
+  .tf-line-cover { height: clamp(170px, 34vw, 300px); flex: none; }
+  .tf-lines .tf-line .tf-line-media > img { object-position: var(--wide, center); }
+  .tf-line .tf-line-cover::after { height: 120px; }
+  .tf-line-title button { font-size: clamp(24px, 3.4vw, 32px); }
+  .tf-line-inner { padding: 20px 0 22px; }
+  .tf-line-desc { padding: 0 18px 18px; max-width: 70ch; }
+  .tf-line-list {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 18px;
+    padding: 0 18px 14px;
+    overscroll-behavior-x: contain;
+  }
+  .tf-line-list li {
+    flex: 0 0 min(88%, 400px);
+    scroll-snap-align: start;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .tf-line-item-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-3); }
+  .tf-line-item-media > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tf-line-list button { width: 100%; min-height: 48px; padding: 14px 16px 6px; font-size: 19px; }
+  .tf-line-list button:focus-visible { outline-offset: -3px; }
+  .tf-line-list p { padding: 0 16px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-line,
+  .tf-line-media > img,
+  .tf-line-cover::after,
+  .tf-line-body,
+  .tf-line-inner,
+  .tf-line[data-open="true"] .tf-line-inner,
+  .tf-line-plus,
+  .tf-line-plus::before,
+  .tf-line-plus::after { transition: none; }
+  .tf-line-swap { animation: none; }
+}
+
+@keyframes tf-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Applications ────────────────────────────────────────────────────
+   Five sub-blocks inside the section:
+     1) symptoms checklist — diagnostic CHECK card
+     2) 4 application cards in a 2×2 grid (A01..A04), each with three
+        labelled blocks (SÍNTOMA / SOLUCIÓN / BENEFICIO)
+     3) custom-design editorial block
+     4) metrics strip (5 numbers + caveat)
+     5) closing CTA banner
+   All reuse existing tokens (--bg-2, --bg-3, --line, --accent, type
+   scale). No new colors / fonts.                                    */
+.tf-apps {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 80px);
+}
+
+/* Section heading: white with a trace of blue mixed in, plus a keyline
+   under the eyebrow. Deliberately restrained — the flow figure below is
+   what should carry the section, not the headline. */
+.tf-apps-sec .tf-h2 {
+  /* Not gradient-clipped text: the headline is split into per-word spans
+     by the Base script and background-clip:text ignores their opacity,
+     which would kill the word-by-word cascade. A cool white plus a wide,
+     very low blue bloom gets the same read and keeps the animation. */
+  color: #f1f4fd;
+  text-shadow: 0 0 32px rgba(58, 134, 255, 0.11);
+}
+.tf-apps-sec .tf-eyebrow {
+  position: relative;
+  padding-bottom: 6px;
+}
+.tf-apps-sec .tf-eyebrow::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0.55;
+}
+
+/* 3 — Custom-design editorial block.
+   Backdrop = branded conveyor photo + heavy multi-layer shadowing so the
+   image is just felt rather than read. The dark gradient anchors the
+   text-side; a vignette + saturate-down + opacity reduction keep the
+   photo from competing with the headline. */
+.tf-apps-custom {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(36px, 4vw, 56px) clamp(28px, 3.2vw, 44px);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  min-height: clamp(280px, 32vw, 380px);
+  display: flex;
+  align-items: center;
+}
+.tf-apps-custom-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  /* Image only occupies the right 65% of the block, leaving the text side
+     as solid --bg-2. Lets the photo sit further right without fighting
+     the headline. */
+  width: 65%;
+  z-index: -1;
+  overflow: hidden;
+}
+.tf-apps-custom-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  /* Eased back: a touch more visible than before. */
+  filter: saturate(0.55) brightness(0.72) contrast(1.05);
+  opacity: 0.7;
+}
+/* Gradient overlay — strong on the left edge (the seam with the text
+   side) and fading off toward the right so the brand peeks through. */
+.tf-apps-custom-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, var(--bg-2) 0%, rgba(21, 21, 26, 0.82) 22%, rgba(21, 21, 26, 0.55) 55%, rgba(21, 21, 26, 0.28) 100%),
+    linear-gradient(to bottom, rgba(14, 14, 16, 0.3) 0%, transparent 30%, transparent 70%, rgba(14, 14, 16, 0.4) 100%);
+  pointer-events: none;
+}
+.tf-apps-custom-body-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 64ch;
+}
+.tf-apps-custom .tf-mono {
+  display: inline-block;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.tf-apps-custom-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  max-width: 18ch;
+}
+.tf-apps-custom-body {
+  margin: 0;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.65;
+  color: var(--fg-2);
+  max-width: 64ch;
+}
+@media (max-width: 720px) {
+  .tf-apps-custom { min-height: 0; padding-block: clamp(44px, 8vw, 64px); }
+  /* Mobile: image covers the whole block as a faint texture; the right-
+     side framing only makes sense on wide layouts. */
+  .tf-apps-custom-bg { width: 100%; }
+  .tf-apps-custom-bg img { object-position: center; opacity: 0.45; }
+  .tf-apps-custom-bg::after {
+    background:
+      linear-gradient(180deg, rgba(21, 21, 26, 0.6) 0%, rgba(21, 21, 26, 0.72) 100%);
+  }
+}
+
+/* 4 — Metrics strip */
+.tf-apps-metrics-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tf-apps-metrics-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tf-apps-metrics-head .tf-mono { color: var(--accent); }
+.tf-apps-metrics-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(22px, 1.9vw, 28px);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.tf-apps-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tf-apps-metric {
+  padding: 24px 18px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tf-apps-metric:last-child { border-right: 0; }
+.tf-apps-metric dt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg-4);
+}
+.tf-apps-metric dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tf-apps-metric-v {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.tf-apps-metric-l {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--fg-3);
+}
+.tf-apps-metrics-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-4);
+  max-width: 70ch;
+  font-style: italic;
+}
+
+/* 5 — Closing CTA banner */
+.tf-apps-cta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding: clamp(28px, 3vw, 40px);
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.tf-apps-cta-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  max-width: 55ch;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .tf-apps-metrics { grid-template-columns: repeat(5, 1fr); }
+  .tf-apps-metric { padding: 20px 14px; }
+  .tf-apps-metric-v { font-size: 26px; }
+}
+@media (max-width: 720px) {
+  .tf-apps-metrics { grid-template-columns: 1fr 1fr; }
+  .tf-apps-metric:nth-child(2n) { border-right: 0; }
+  .tf-apps-metric:not(:nth-last-child(-n + 2)) { border-bottom: 1px solid var(--line); }
+  .tf-apps-cta { grid-template-columns: 1fr; }
+  .tf-apps-cta .tf-btn { justify-self: start; }
+}
+
+@media (max-width: 480px) {
+  .tf-apps-metrics { grid-template-columns: 1fr; }
+  .tf-apps-metric { border-right: 0; border-bottom: 1px solid var(--line); }
+  .tf-apps-metric:last-child { border-bottom: 0; }
+}
+
+/* ── Catalogs ────────────────────────────────────────────────────────
+   Three downloadable PDFs presented as stylized covers — each card has
+   a cover panel (uses --cat-c brand-line color) on top and a body below
+   with title + meta + download CTA. The cover gets a subtle blueprint
+   grid and a diagonal stripe so it reads as a real cover, not a button. */
+.tf-catalogs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.tf-catalog-card {
+  --cat-c: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.25s,
+              box-shadow 0.3s;
+}
+.tf-catalog-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cat-c);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.5);
+}
+
+/* Cover panel — tinted by --cat-c, paper-like with grain and corners */
+.tf-catalog-cover {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--cat-c) 22%, var(--bg-2)) 0%, var(--bg-2) 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.4s ease;
+}
+.tf-catalog-card:hover .tf-catalog-cover {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--cat-c) 32%, var(--bg-2)) 0%, var(--bg-2) 100%);
+}
+/* Faint engineering grid behind the cover content */
+.tf-catalog-cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+/* Top-row metadata strip — page count / size */
+.tf-catalog-cover-tag {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  font-size: 10px;
+  color: var(--fg-2);
+  z-index: 2;
+}
+.tf-catalog-cover-tag > span:first-child { color: var(--cat-c); }
+/* Centered brand block — mark above title */
+.tf-catalog-cover-brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 2;
+  padding: 24px;
+}
+.tf-catalog-cover-mark {
+  color: var(--cat-c);
+  display: flex;
+}
+.tf-catalog-cover-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 1.8vw, 26px);
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+.tf-catalog-cover-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--fg-3);
+}
+/* Diagonal stripe across the bottom — catalog spine feel */
+.tf-catalog-cover-stripe {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 18%;
+  height: 1px;
+  background: var(--cat-c);
+  opacity: 0.3;
+  transform: rotate(-3deg);
+  z-index: 1;
+}
+
+/* Body row — title + meta + download CTA */
+.tf-catalog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+.tf-catalog-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.tf-catalog-num {
+  color: var(--cat-c);
+  font-size: 11px;
+}
+.tf-catalog-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+.tf-catalog-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-2);
+  margin: 0;
+  text-wrap: pretty;
+  min-height: 3em;
+}
+.tf-catalog-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  align-self: flex-start;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.tf-catalog-card:hover .tf-catalog-cta {
+  background: var(--cat-c);
+  border-color: var(--cat-c);
+  color: var(--bg);
+}
+
+@media (max-width: 1080px) {
+  .tf-catalogs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .tf-catalogs { grid-template-columns: 1fr; }
+}
+
+/* ── Process strip ───────────────────────────────────────────────── */
+/* Banner variant: a wide photo strip above the steps, with masthead-style
+   side-to-side fade so the section title above stays readable. */
+
+
+
+
+
+
+
+
+
+
+
+/* Per-step variant: each step has a small darkened image above the number. */
+
+
+
+
+
+/* ── Hotspots variant ──────────────────────────────────────────────
+   One large industrial photo with 5 numbered markers; hovering a marker
+   lifts a small card with the step copy. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Legend below — clickable / hoverable list mirrors the markers */
+
+
+
+
+
+
+
+
+/* ── Services ────────────────────────────────────────────────────── */
+.tf-services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+/* Rows variant: each service is a full-width row with a big photo on one
+   side and text on the other; alternates direction. */
+.tf-services.is-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: transparent;
+  border: 0;
+}
+.tf-services.is-rows .tf-service {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 320px;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.tf-services.is-rows .tf-service:first-child { border-top: 1px solid var(--line); }
+.tf-services.is-rows .tf-service[data-row-flip] { direction: rtl; }
+.tf-services.is-rows .tf-service[data-row-flip] > * { direction: ltr; }
+.tf-services.is-rows .tf-service-row-img {
+  background-size: cover;
+  background-position: center;
+  min-height: 100%;
+  filter: saturate(0.7) contrast(1.05) brightness(0.85);
+}
+.tf-services.is-rows .tf-service-content {
+  padding: clamp(32px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+.tf-services.is-rows .tf-service-bg,
+.tf-services.is-rows .tf-service[data-has-bg]::before { display: none; }
+.tf-services.is-rows .tf-service-title { font-size: clamp(28px, 2.2vw, 36px); }
+.tf-services.is-rows .tf-service-desc { font-size: 16px; max-width: 48ch; }
+
+/* Mobile: row becomes image-on-top + text-below stack */
+@media (max-width: 720px) {
+  .tf-services.is-rows .tf-service {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 1fr;
+    min-height: 0;
+  }
+  .tf-services.is-rows .tf-service[data-row-flip] { direction: ltr; }
+  .tf-services.is-rows .tf-service-row-img { min-height: 200px; }
+  .tf-services.is-rows .tf-service-content { padding: clamp(20px, 5vw, 32px); }
+  .tf-services.is-rows .tf-service-title { font-size: 22px; }
+}
+
+/* Clean variant: no images at all */
+.tf-services.is-clean .tf-service-bg,
+.tf-services.is-clean .tf-service[data-has-bg]::before { display: none; }
+.tf-services.is-clean .tf-service[data-has-bg] { background: var(--bg-2); }
+
+/* Stepper variant: 4 compact cards with an abstract icon, mono code tag
+   and a hover-revealed accent rule. No background photo. Reads at a
+   glance on desktop, stacks gracefully on mobile. */
+.tf-services.is-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.tf-services.is-stepper .tf-service {
+  background: var(--bg-2);
+  padding: 0;
+  min-height: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.tf-services.is-stepper .tf-service-hd { align-items: center; }
+.tf-services.is-stepper .tf-service-title {
+  font-size: clamp(22px, 1.8vw, 28px);
+  margin: 4px 0 0;
+}
+.tf-services.is-stepper .tf-service-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  flex: 1;
+  margin: 0;
+}
+.tf-services.is-stepper .tf-service:hover { background: var(--bg-3); }
+.tf-services.is-stepper .tf-svc-body {
+  padding: clamp(20px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.tf-svc-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--line);
+}
+.tf-svc-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.65) contrast(1.05) brightness(0.78);
+  transform: scale(1.02);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+}
+.tf-services.is-stepper .tf-service:hover .tf-svc-thumb img {
+  filter: saturate(0.85) contrast(1.05) brightness(0.9);
+  transform: scale(1.06);
+}
+/* Soft graphite vignette from the bottom — anchors the body text to the
+   card and avoids a hard photo/text seam. */
+.tf-svc-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(14, 14, 16, 0.55) 100%);
+  pointer-events: none;
+}
+.tf-svc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-services.is-stepper .tf-service:hover .tf-svc-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+/* Accent rule that slides in from the left on hover/focus — the "active"
+   read of each card. Lives at the bottom edge so it doesn't shift layout. */
+.tf-svc-accent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.tf-services.is-stepper .tf-service:hover .tf-svc-accent,
+.tf-services.is-stepper .tf-service:focus-within .tf-svc-accent { transform: scaleX(1); }
+
+@media (max-width: 1080px) {
+  .tf-services.is-stepper { grid-template-columns: 1fr 1fr; }
+  .tf-svc-thumb { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 640px) {
+  .tf-services.is-stepper { grid-template-columns: 1fr; }
+  /* Side-by-side compact rows: square photo left, content right.
+     Same shape language as the catalog cards on phones. */
+  .tf-services.is-stepper .tf-service {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: stretch;
+    border-left: 2px solid var(--accent);
+  }
+  .tf-svc-thumb {
+    aspect-ratio: auto;
+    height: 100%;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .tf-svc-thumb::after { display: none; }
+  .tf-services.is-stepper .tf-svc-body {
+    padding: 16px 18px;
+    gap: 10px;
+  }
+  .tf-services.is-stepper .tf-service-title { font-size: 18px; margin: 0; }
+  .tf-services.is-stepper .tf-service-desc { font-size: 13.5px; line-height: 1.5; }
+  .tf-services.is-stepper .tf-svc-icon svg { width: 18px; height: 18px; }
+  /* Hover accent rule is hover-only and reads weird on touch; hide it. */
+  .tf-svc-accent { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-svc-icon,
+  .tf-svc-accent,
+  .tf-svc-thumb img { transition: none; }
+  .tf-services.is-stepper .tf-service:hover .tf-svc-thumb img { transform: scale(1.02); }
+}
+
+.tf-service {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg-2);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 280px;
+  transition: background 0.25s;
+  overflow: hidden;
+}
+.tf-service:hover { background: var(--bg-3); }
+
+/* Darkened background photo for each service card. Sits behind text via
+   isolation+z-index. CSS var --svc-bg carries the image URL set per-card
+   from the data. */
+.tf-service-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--svc-bg);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.7) contrast(1.05) brightness(0.85);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2,0.7,0.2,1), filter 0.4s ease;
+}
+.tf-service[data-has-bg] .tf-service-bg { opacity: 0.55; }
+.tf-service[data-has-bg]:hover .tf-service-bg {
+  opacity: 0.7;
+  transform: scale(1.04);
+}
+/* Subtle side-to-side fade — same treatment as the masthead. Left side
+   pulls toward the card background so text reads, right side lets the
+   photo breathe through. */
+.tf-service[data-has-bg]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, var(--bg-2) 0%, rgba(21, 21, 26, 0.55) 45%, rgba(21, 21, 26, 0.25) 100%),
+    linear-gradient(to bottom, rgba(21, 21, 26, 0.4) 0%, transparent 25%, transparent 70%, rgba(21, 21, 26, 0.5) 100%);
+  pointer-events: none;
+}
+.tf-service-hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tf-service-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+.tf-service-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.tf-service-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  margin: 0;
+}
+
+/* ── Industries ──────────────────────────────────────────────────── */
+.tf-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.tf-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-3);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transform: translateY(1px);
+  transition: color 0.2s, border-color 0.2s;
+}
+.tf-tab:hover { color: var(--fg-2); }
+.tf-tab[data-on="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+.tf-tab-count { color: var(--fg-4); }
+.tf-tab[data-on="true"] .tf-tab-count { color: var(--accent); }
+
+/* Marquee */
+.tf-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.tf-marquee-track {
+  display: flex;
+  animation: tf-scroll linear infinite;
+  width: max-content;
+  animation-play-state: running;
+}
+.tf-marquee:hover .tf-marquee-track,
+.tf-marquee[data-paused="true"] .tf-marquee-track {
+  animation-play-state: paused;
+}
+.tf-marquee-item {
+  flex-shrink: 0;
+  padding: 0 clamp(32px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+}
+.tf-logo-placeholder {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--fg-3);
+  filter: grayscale(1);
+  opacity: 0.8;
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: opacity 0.3s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)),
+              color 0.3s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1)),
+              transform 0.3s var(--ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+.tf-marquee-item:hover .tf-logo-placeholder {
+  opacity: 1;
+  color: var(--fg);
+  transform: rotate(-1.5deg);
+}
+@keyframes tf-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Client list (alt) */
+
+
+
+
+
+/* ── History ─────────────────────────────────────────────────────── */
+.tf-history {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.tf-history-body {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  color: var(--fg-2);
+  margin: 0;
+  text-wrap: pretty;
+}
+.tf-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.tf-timeline::before {
+  content: "";
+  position: absolute;
+  left: 80px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.tf-tl-item {
+  display: grid;
+  grid-template-columns: 80px 24px 1fr;
+  align-items: start;
+  gap: 16px;
+  padding: 16px 0;
+  position: relative;
+}
+.tf-tl-year {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding-top: 4px;
+}
+.tf-tl-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  margin: 6px 0 0 7px;
+  z-index: 1;
+}
+.tf-tl-card { padding: 0 0 0 8px; }
+.tf-tl-card h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.tf-tl-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-3);
+  margin: 0;
+}
+
+/* ── Contact ─────────────────────────────────────────────────────── */
+.tf-contact {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+.tf-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.tf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tf-field.is-full { grid-column: 1 / -1; }
+.tf-field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+}
+.tf-req { color: var(--accent); font-style: normal; }
+.tf-field-err {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--warn);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.tf-field input, .tf-field select, .tf-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.tf-field textarea { resize: vertical; min-height: 120px; }
+.tf-field input:hover, .tf-field select:hover, .tf-field textarea:hover {
+  border-color: var(--line-strong);
+}
+.tf-field input:focus, .tf-field select:focus, .tf-field textarea:focus {
+  border-color: var(--accent);
+  background: rgba(58, 134, 255, 0.04);
+}
+.tf-field.is-err input, .tf-field.is-err select, .tf-field.is-err textarea {
+  border-color: var(--warn);
+}
+/* Native <select> popup on the dark form: force a dark color-scheme so the
+   browser renders the options dark, and pin option colors as a fallback —
+   otherwise the light option text lands on the OS-default white popup and is
+   illegible until hovered. */
+.tf-field select { color-scheme: dark; }
+.tf-field select option {
+  background-color: var(--bg-3);
+  color: var(--fg);
+}
+.tf-form-foot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.tf-form-sent {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #4ade80;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tf-form-err {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--warn);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Landing-only: success panel (replaces the inline toast) and the
+   "prefer WhatsApp?" fallback under the form. Rendered by ContactSection,
+   so they can't live in the landing layout's scoped styles. */
+.tf-form-success {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.tf-form-success strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.tf-form-success p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  max-width: 56ch;
+}
+.tf-form-success .tf-btn { margin-top: 4px; }
+
+.tf-form-wa {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+.tf-form-wa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  touch-action: manipulation;
+  transition: border-color 0.2s, background 0.2s;
+}
+.tf-form-wa-cta:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.tf-form-err:empty { display: none; }
+
+.tf-contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+}
+.tf-contact-block { display: flex; flex-direction: column; gap: 6px; }
+.tf-contact-h { color: var(--fg-3); margin-bottom: 4px; }
+.tf-contact-link {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--fg);
+  letter-spacing: -0.005em;
+  transition: color 0.2s;
+}
+.tf-contact-link:hover { color: var(--accent); }
+.tf-contact-addr { font-size: 14px; color: var(--fg-2); margin: 0; line-height: 1.5; }
+.tf-contact-coord { font-size: 11px; color: var(--fg-4); margin: 0; }
+.tf-contact-map {
+  position: relative;
+  margin-top: 8px;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.tf-contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Re-grade the embed to match the site's industrial-dark palette:
+     invert flips light → dark, hue-rotate restores hue, the rest
+     pulls saturation down and tames contrast. */
+  filter:
+    invert(0.92)
+    hue-rotate(180deg)
+    brightness(0.92)
+    contrast(0.85)
+    saturate(0.55);
+}
+/* Subtle accent tint over the map for cohesion with the rest of the
+   site's blue ambient lighting. */
+.tf-contact-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(58, 134, 255, 0.06), transparent 50%);
+  pointer-events: none;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+.tf-footer {
+  background: #0a0a0c;
+  padding: clamp(64px, 8vw, 100px) var(--pad-x) 32px;
+  margin-top: 0;
+  border-top: 1px solid var(--line);
+}
+.tf-footer-grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 48px;
+  padding-bottom: 64px;
+}
+.tf-footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  color: var(--fg);
+}
+.tf-footer-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.tf-footer-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tf-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tf-footer-h {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.tf-footer-col a {
+  font-size: 14px;
+  color: var(--fg-2);
+  transition: color 0.2s;
+}
+.tf-footer-col a:hover { color: var(--accent); }
+/* Application landing (A01 → /conformado): a real page, not an anchor. */
+.tf-footer-highlight { color: var(--fg); }
+.tf-footer-highlight::before {
+  content: '→ ';
+  color: var(--accent);
+}
+.tf-footer-static { font-size: 14px; color: var(--fg-3); }
+.tf-footer-rule {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  height: 1px;
+  background: var(--line);
+}
+.tf-footer-bot {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-4);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── Animations: expressive but restrained ──────────────────────── */
+
+/* Hero display: each <span> entrance staggers — translateY + opacity.
+   Looks like the headline assembles word-by-word. */
+.tf-display > span {
+  display: block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: tf-display-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.tf-display > span:nth-child(1) { animation-delay: 0.05s; }
+.tf-display > span:nth-child(2) { animation-delay: 0.2s; }
+.tf-display > span:nth-child(3) { animation-delay: 0.35s; }
+@keyframes tf-display-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section title clip-reveal: a hairline slides across, then the text
+   materialises behind it. Triggered when the section enters view. */
+.tf-section .tf-h2 {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  max-width: 100%;
+}
+.tf-section .tf-h2 > span,
+.tf-section .tf-h2 > em {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s,
+              transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+.tf-section.is-visible .tf-h2 > span,
+.tf-section.is-visible .tf-h2 > em {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* For h2s without inner spans, fade the whole thing instead. */
+.tf-section .tf-h2:not(:has(> span)):not(:has(> em)) {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s,
+              transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
+}
+.tf-section.is-visible .tf-h2:not(:has(> span)):not(:has(> em)) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Eyebrow + sub copy stagger after the heading */
+.tf-section .tf-eyebrow,
+.tf-section .tf-section-sub {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.05s, transform 0.6s ease 0.05s;
+}
+.tf-section.is-visible .tf-eyebrow { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+.tf-section.is-visible .tf-section-sub { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+
+/* Ken Burns on the hotspot photo — very slow scale + drift, alternates
+   so it never feels mechanical. */
+
+@keyframes tf-kenburns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-2%, -1%); }
+}
+
+/* History timeline: the vertical line draws as you scroll through the
+   section using a CSS scroll-linked gradient. Fallback for browsers
+   without animation-timeline: line stays as solid hairline. */
+.tf-timeline {
+  position: relative;
+}
+.tf-timeline::before {
+  content: "";
+  position: absolute;
+  left: 81px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+}
+.tf-section.is-visible .tf-timeline::before {
+  transform: scaleY(1);
+}
+
+/* Timeline items stagger in */
+.tf-tl-item {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.5s);
+}
+.tf-section.is-visible .tf-tl-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+/* Service rows stagger in from the side */
+.tf-services.is-rows .tf-service {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-services.is-rows .tf-service[data-row-flip] {
+  transform: translateX(24px);
+}
+.tf-section.is-visible .tf-services.is-rows .tf-service {
+  opacity: 1;
+  transform: translateX(0);
+}
+.tf-services.is-rows .tf-service:nth-child(1) { transition-delay: 0.1s; }
+.tf-services.is-rows .tf-service:nth-child(2) { transition-delay: 0.2s; }
+.tf-services.is-rows .tf-service:nth-child(3) { transition-delay: 0.3s; }
+.tf-services.is-rows .tf-service:nth-child(4) { transition-delay: 0.4s; }
+
+/* Hotspot dots: ripple-style entrance staggered after photo is visible */
+
+
+
+
+
+
+
+
+/* Reduced motion override — kill all motion for users who opted out. */
+@media (prefers-reduced-motion: reduce) {
+  .tf-display > span,
+  .tf-section .tf-h2 > span,
+  .tf-section .tf-h2 > em,
+  .tf-section .tf-eyebrow,
+  .tf-section .tf-section-sub,
+  .tf-timeline::before,
+  .tf-tl-item,
+  .tf-services.is-rows .tf-service,
+  .tf-hero-bg {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .tf-nav { display: none; }
+  .tf-burger { display: flex; }
+  
+  
+  
+  .tf-cta-mini { display: none; }
+
+  .tf-hero-bot { grid-template-columns: 1fr; }
+  
+  .tf-hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .tf-stat:nth-child(2) { border-right: 0; }
+  .tf-stat { padding-top: 24px; }
+  .tf-stat:nth-child(n+3) { padding-top: 24px; border-top: 1px solid var(--line); margin-top: 24px; }
+
+  .tf-services { grid-template-columns: repeat(2, 1fr); }
+
+  .tf-history { grid-template-columns: 1fr; }
+  .tf-contact { grid-template-columns: 1fr; }
+  .tf-footer-grid { grid-template-columns: 1fr 1fr; }
+  .tf-footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .tf-display-mid{ padding-left: 0; }
+  .tf-form-grid { grid-template-columns: 1fr; }
+  .tf-services { grid-template-columns: 1fr; }
+  .tf-footer-grid { grid-template-columns: 1fr; }
+  .tf-hero-stats { grid-template-columns: 1fr 1fr; }
+  /* Phones: catalogs go from tall portrait cards to a compact horizontal
+     list — small cover thumbnail on the left, title + meta + CTA stacked
+     on the right. ~110px tall per card instead of ~500px. */
+  .tf-catalogs { grid-template-columns: 1fr; gap: 12px; }
+  .tf-catalog-card {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 108px;
+  }
+  .tf-catalog-card:hover { transform: none; }
+  .tf-catalog-spine {
+    width: 8px;
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+  }
+  .tf-catalog-cover {
+    aspect-ratio: auto;
+    width: 88px;
+    flex-shrink: 0;
+    margin-left: 8px;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+  }
+  .tf-catalog-cover-brand,
+  .tf-catalog-cover-tag,
+  .tf-catalog-cover-stripe,
+  .tf-catalog-cover-grid { display: none; }
+  .tf-catalog-cover-img { filter: saturate(0.65) contrast(1.05) brightness(0.85); }
+  .tf-catalog-body {
+    flex: 1;
+    margin-left: 0;
+    padding: 12px 14px;
+    gap: 6px;
+    min-width: 0;
+  }
+  .tf-catalog-meta { align-items: center; gap: 8px; }
+  .tf-catalog-num { font-size: 10px; }
+  .tf-catalog-title { font-size: 15px; line-height: 1.2; }
+  .tf-catalog-desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+    margin: 2px 0 0;
+    min-height: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tf-catalog-cta {
+    padding: 6px 10px;
+    font-size: 11px;
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  /* Coverage list: 2-col stays more compact than 12 rows in 1-col */
+  .tf-coverage-list { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  /* History timeline: tighter year column to give room to the card text */
+  .tf-timeline::before { left: 60px; }
+  .tf-tl-item { grid-template-columns: 60px 20px 1fr; gap: 12px; }
+  /* Industry tabs: snugger so all 3 fit a row */
+  .tf-tab { padding: 12px 14px; font-size: 13px; gap: 8px; }
+}
+
+/* Extra-small phones: stats stack to one big column instead of cramped 2 */
+@media (max-width: 400px) {
+  .tf-hero-stats { grid-template-columns: 1fr; }
+  .tf-stat { border-right: 0 !important; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
+  .tf-stat:first-child { border-top: 0; margin-top: 0; padding-top: 24px; }
+}
+
+/* ── Hero bg skeleton — shimmer while the big image loads ─────────── */
+.tf-hero-bg {
+  background: linear-gradient(110deg, var(--bg-2) 30%, var(--bg-3) 50%, var(--bg-2) 70%);
+  background-size: 200% 100%;
+  animation: tf-skel 1.6s linear infinite;
+}
+.tf-hero-bg img {
+  position: relative;
+  z-index: 1;
+  animation: tf-fade-in-img 0.5s ease backwards 0.05s;
+}
+@keyframes tf-skel {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@keyframes tf-fade-in-img {
+  from { opacity: 0; }
+  to { opacity: 0.55; } /* matches the .tf-hero-bg img base opacity */
+}
+
+/* ── WhatsApp FAB ────────────────────────────────────────────────── */
+.tf-wa-fab {
+  position: fixed;
+  right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right));
+  bottom: max(clamp(16px, 3vw, 32px), env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #25d366;
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 32px -8px rgba(37, 211, 102, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  pointer-events: none;
+  touch-action: manipulation;
+  transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              background 0.2s;
+}
+.tf-wa-fab.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.tf-wa-fab:hover {
+  background: #1faa53;
+  transform: translateY(-2px);
+}
+@media (max-width: 640px) {
+  .tf-wa-fab {
+    padding: 14px;
+    border-radius: 50%;
+  }
+  .tf-wa-fab span { display: none; }
+}
+
+/* ── Header — mobile nav foot ────────────────────────────────────── */
+.tf-mobile-nav-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+}
+.tf-mobile-lang {
+  font-size: 13px;
+}
+.tf-mobile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Hero side wrapper (CTAs column) ─────────────────────────────── */
+.tf-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+@media (max-width: 1080px) {
+  .tf-hero-side { align-items: flex-start; }
+}
+
+
+/* Language toggle anchors share button styling */
+.tf-lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-3);
+  padding: 12px 8px;
+  min-height: 44px;
+  min-width: 28px;
+  letter-spacing: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: color 0.2s;
+}
+.tf-lang a[data-on="true"] { color: var(--fg); }
+.tf-lang a:hover { color: var(--fg); }
+
+/* Three locales (ES / EN / PT) have to share the top bar with the logo and
+   the burger on a 360px screen — tighten the gutters without dropping below
+   the 44px tap target. */
+@media (max-width: 640px) {
+  .tf-header-inner { gap: 12px; }
+  .tf-header-aside { gap: 10px; }
+  .tf-lang { gap: 2px; }
+  .tf-lang a { padding: 12px 5px; min-width: 24px; }
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Cosmetic enhancements                                           ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* ── Selection & scrollbar (dark + accent) ───────────────────────── */
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: var(--bg); }
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Focus rings — accent, square, accessible ───────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.tf-btn:focus-visible,
+.tf-cta-mini:focus-visible,
+.tf-tab:focus-visible{ outline-offset: -2px; }
+/* An inset accent ring on an accent fill is invisible: the primary button
+   gets a light ring outside its edge instead. */
+.tf-btn-primary:focus-visible { outline-color: var(--fg); outline-offset: 3px; }
+/* Anchor targets (sections, <main>) take focus programmatically so the
+   next Tab continues from there; they are not controls, so no ring. */
+[tabindex="-1"]:focus { outline: none; }
+.tf-lang a:focus-visible { outline-offset: 4px; }
+
+/* ── Skip-to-content — visible only on keyboard focus ───────────── */
+.tf-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--accent-fill);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 0;
+  border-radius: 2px;
+  transition: top 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-skip-link:focus-visible { top: 12px; outline-offset: 2px; }
+
+/* Visually hidden but indexable. Used for the 'About' + FAQ block that
+   feeds AI search engines and screen readers without altering the
+   visual layout. */
+.tf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Nav scroll-spy — active link gets the accent underline ─────── */
+.tf-nav a[data-active="true"] { color: var(--fg); }
+.tf-nav a[data-active="true"]::after { transform: scaleX(1); }
+
+/* ── Eyebrow leading bracket — small accent dash that draws in ──── */
+.tf-section .tf-eyebrow {
+  position: relative;
+  padding-left: 24px;
+}
+.tf-section .tf-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+.tf-section.is-visible .tf-eyebrow::before { width: 16px; }
+
+/* ── Header — logo subtle hover ──────────────────────────────────── */
+.tf-logo .tf-logo-mark img {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-logo:hover .tf-logo-mark img {
+  transform: rotate(45deg);
+}
+.tf-logo:hover .tf-logo-mark circle { fill: var(--accent); transition: fill 0.3s; }
+
+/* ── Hero — scroll discovery indicator at bottom ─────────────────── */
+.tf-hero .tf-hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  animation: tf-hero-scroll-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s forwards;
+}
+.tf-hero-scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  background-size: 100% 200%;
+  animation: tf-hero-scroll-line 2.4s ease-in-out infinite;
+}
+@keyframes tf-hero-scroll-in {
+  to { opacity: 0.8; }
+}
+@keyframes tf-hero-scroll-line {
+  0% { background-position: 0% -100%; }
+  100% { background-position: 0% 100%; }
+}
+@media (max-width: 640px) { .tf-hero-scroll { display: none; } }
+
+/* ── Buttons — refined glow on primary hover ─────────────────────── */
+.tf-btn-primary {
+  box-shadow: 0 0 0 0 transparent;
+  transition: all 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 0.4s ease;
+}
+.tf-btn-primary:hover {
+  box-shadow: 0 8px 28px -10px rgba(58, 134, 255, 0.6),
+              0 0 0 1px rgba(94, 155, 255, 0.4);
+}
+.tf-btn-ghost {
+  position: relative;
+  overflow: hidden;
+}
+.tf-btn-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-soft);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-btn-ghost:hover::before { transform: translateX(0); }
+.tf-btn-ghost > * { position: relative; z-index: 1; }
+
+/* ── Tech list — sliding accent bar via active row ───────────────── */
+
+
+
+
+
+/* ── Catalogs — bouncing download icon + cover shimmer ───────────── */
+.tf-catalog-cta svg {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-catalog-card:hover .tf-catalog-cta svg {
+  animation: tf-bounce-down 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes tf-bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.tf-catalog-cover {
+  position: relative;
+  overflow: hidden;
+}
+.tf-catalog-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+.tf-catalog-card:hover .tf-catalog-cover::after { transform: translateX(120%); }
+
+.tf-catalog-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.65),
+    0 0 0 1px color-mix(in oklab, var(--cat-c) 30%, transparent);
+}
+
+/* ── Process hotspots — SVG dashed connectors ────────────────────── */
+
+
+
+
+@keyframes tf-connector-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Stronger hotspot dot — double rim when active */
+
+
+
+/* ── Services rows — corner brackets reveal on hover ─────────────── */
+.tf-services.is-rows .tf-service { position: relative; }
+.tf-services.is-rows .tf-service::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: 16px;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+  opacity: 0;
+  transform: translate(-6px, -6px);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 2;
+}
+.tf-services.is-rows .tf-service::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: 16px;
+  right: 16px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+  opacity: 0;
+  transform: translate(6px, 6px);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 2;
+  /* Reset the data-has-bg background-image so brackets don't conflict */
+  background: none !important;
+}
+.tf-services.is-rows .tf-service:hover::after,
+.tf-services.is-rows .tf-service:hover::before {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.tf-services.is-rows .tf-service-title {
+  transition: color 0.3s, letter-spacing 0.3s;
+}
+.tf-services.is-rows .tf-service:hover .tf-service-title { color: var(--fg); }
+.tf-services.is-rows .tf-service-rule { transition: background 0.3s; }
+.tf-services.is-rows .tf-service:hover .tf-service-rule { background: var(--accent); }
+
+/* ── Industries tab — accent dot indicator ───────────────────────── */
+.tf-tab {
+  position: relative;
+}
+.tf-tab[data-on="true"]::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+.tf-tab[data-on="true"] { padding-left: 22px; }
+
+/* Industries marquee — better fade + slower hover transition */
+.tf-marquee-track { transition: animation-play-state 0.3s; }
+
+/* ── History timeline — year pulse on entry ──────────────────────── */
+.tf-tl-year {
+  display: inline-block;
+  position: relative;
+}
+.tf-tl-year::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s + 0.9s);
+}
+.tf-section.is-visible .tf-tl-year::after { transform: translateY(-50%) scale(1); }
+
+.tf-tl-dot {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tf-tl-item:hover .tf-tl-dot { transform: scale(1.3); background: var(--accent); }
+
+/* ── Contact — focus polish on form fields ───────────────────────── */
+.tf-field-label { transition: color 0.2s; }
+.tf-field:focus-within .tf-field-label { color: var(--accent); }
+.tf-field {
+  position: relative;
+}
+.tf-field input,
+.tf-field select,
+.tf-field textarea {
+  position: relative;
+}
+.tf-field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.tf-field:focus-within::after { transform: scaleX(1); }
+
+.tf-form-sent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: tf-fade-in 0.4s ease;
+}
+.tf-form-sent:empty { display: none; }
+
+/* ── Footer — logo hover + back-to-top button ────────────────────── */
+.tf-footer-brand .tf-logo-mark img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-footer-brand:hover .tf-logo-mark img { transform: rotate(180deg); }
+
+.tf-backtop {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: calc(clamp(16px, 3vw, 32px) + 64px);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 14, 16, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.2s,
+              color 0.2s;
+  z-index: 89;
+}
+.tf-backtop.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.tf-backtop:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .tf-backtop {
+    bottom: calc(clamp(16px, 3vw, 32px) + 60px);
+  }
+}
+
+/* ── Hero — subtle tick marks under meta bar (decorative) ────────── */
+.tf-hero-meta {
+  position: relative;
+}
+.tf-hero-meta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 6px;
+  background-image: linear-gradient(to right, var(--line-strong) 1px, transparent 1px);
+  background-size: 24px 100%;
+  mask-image: linear-gradient(to right, var(--fg) 0%, transparent 60%);
+  -webkit-mask-image: linear-gradient(to right, var(--fg) 0%, transparent 60%);
+  opacity: 0.5;
+}
+
+/* ── Inputs — slight inner highlight ─────────────────────────────── */
+.tf-field input,
+.tf-field select,
+.tf-field textarea {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* ── Section ambient: faint accent glow behind dark sections ─────── */
+.tf-section.is-dark { position: relative; }
+.tf-section.is-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(58, 134, 255, 0.06), transparent 70%);
+  z-index: 0;
+}
+.tf-section.is-dark > * { position: relative; z-index: 1; }
+
+/* ── Skip link for keyboard navigation ───────────────────────────── */
+
+
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Round 2 cosmetics — depth, density, micro-interactions          ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* ── Body: slow ambient gradient drift ───────────────────────────── */
+body {
+  background-image:
+    radial-gradient(1200px 800px at 80% -10%, rgba(58, 134, 255, 0.06), transparent 60%),
+    radial-gradient(1000px 600px at -10% 30%, rgba(255, 255, 255, 0.02), transparent 60%);
+  background-attachment: fixed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(800px 600px at 10% 80%, rgba(58, 134, 255, 0.03), transparent 65%),
+      radial-gradient(700px 500px at 90% 60%, rgba(255, 107, 26, 0.025), transparent 65%);
+    animation: tf-ambient 24s ease-in-out infinite alternate;
+  }
+}
+@keyframes tf-ambient {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0.85; }
+  100% { transform: translate3d(-2%, 1%, 0); opacity: 1; }
+}
+
+/* ── Hero: side ruler on the right edge (desktop only) ───────────── */
+
+
+
+
+
+
+
+/* ── Hero: status pulse + faint flicker on the dot label ─────────── */
+.tf-hero-status {
+  position: relative;
+}
+.tf-hero-status::after {
+  content: "";
+  position: absolute;
+  inset: -4px -8px;
+  border: 1px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.3s;
+}
+.tf-hero-status:hover::after { border-color: var(--line-strong); }
+
+/* ── Hero stats: subtle scale + accent on hover ──────────────────── */
+.tf-stat {
+  transition: background 0.3s ease;
+}
+.tf-stat:hover { background: rgba(58, 134, 255, 0.025); }
+.tf-stat-v {
+  transition: color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-origin: left center;
+  display: inline-block;
+}
+.tf-stat:hover .tf-stat-v {
+  color: var(--accent);
+  transform: scale(1.04);
+}
+
+/* ── Stronger section H2: per-segment reveal stays, add slight ──── 
+   character shift for visual interest                              */
+.tf-h2-accent { font-style: italic; }
+
+/* ── Catalogs: subtle perspective lift on hover (CSS-only tilt) ─── */
+.tf-catalogs { perspective: 1400px; }
+.tf-catalog-card {
+  transform-style: preserve-3d;
+}
+.tf-catalog-card:hover {
+  transform: translateY(-6px) rotateX(2deg);
+}
+
+/* Catalog cover mark: scales subtly on hover */
+.tf-catalog-cover-mark svg {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-catalog-card:hover .tf-catalog-cover-mark svg {
+  transform: scale(1.08) rotate(-6deg);
+}
+.tf-catalog-cover-title {
+  transition: letter-spacing 0.3s;
+}
+.tf-catalog-card:hover .tf-catalog-cover-title { letter-spacing: 0.01em; }
+
+/* ── Process: legend item leading bracket gets accent on hover ──── */
+
+
+
+
+
+
+/* Hotspot dot number: subtle character flicker on activate */
+@keyframes tf-flicker {
+  0%, 100% { opacity: 1; }
+  20% { opacity: 0.4; }
+  30% { opacity: 1; }
+  35% { opacity: 0.6; }
+  40% { opacity: 1; }
+}
+
+
+/* ── Industries marquee: vertical dividers between client names ── */
+.tf-marquee-item {
+  position: relative;
+}
+.tf-marquee-item::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
+  transform: translateY(-50%);
+}
+.tf-marquee-item:last-child::after { display: none; }
+
+/* ── History: massive faint year watermark in the section ──────── */
+.tf-history-watermark {
+  position: absolute;
+  top: clamp(40px, 6vw, 80px);
+  right: var(--pad-x);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(120px, 18vw, 280px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s ease 0.4s, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+  z-index: 0;
+}
+.tf-section.is-visible .tf-history-watermark {
+  opacity: 1;
+  transform: translateY(0);
+}
+#history { position: relative; overflow: hidden; }
+#history > * { position: relative; z-index: 1; }
+
+/* Industries watermark — big outlined country count, top-right */
+.tf-industries-watermark {
+  position: absolute;
+  top: clamp(40px, 6vw, 80px);
+  right: var(--pad-x);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(140px, 22vw, 360px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.2s ease 0.4s, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+  z-index: 0;
+}
+.tf-section.is-visible .tf-industries-watermark {
+  opacity: 1;
+  transform: translateY(0);
+}
+#industries { position: relative; overflow: hidden; }
+#industries > *:not(.tf-industries-watermark) { position: relative; z-index: 1; }
+
+@media (max-width: 640px) {
+  .tf-industries-watermark {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+    font-size: clamp(120px, 32vw, 200px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-industries-watermark { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .tf-history-watermark {
+    top: auto;
+    bottom: 24px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(120px, 32vw, 200px);
+  }
+  .tf-section.is-visible .tf-history-watermark {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Contact: WhatsApp inline link styling + status row ──────── */
+.tf-contact-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid #25d366;
+  color: #25d366;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  width: fit-content;
+  transition: background 0.2s, color 0.2s;
+}
+.tf-contact-wa:hover {
+  background: #25d366;
+  color: var(--bg);
+}
+.tf-contact-hours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.tf-contact-hours i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
+/* ── Footer: WhatsApp + build info ──────────────────────────── */
+.tf-footer-social {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tf-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-2);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.tf-footer-social a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.tf-footer-build {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fg-4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+.tf-footer-build i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+/* ── Process step: small leading accent bracket on each step ───── */
+
+
+/* ── Better text-balance / pretty wrapping ───────────────────── */
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ── Sticky-hover lift for the contact side card ─────────────── */
+.tf-contact-side {
+  transition: border-color 0.3s, background 0.3s;
+}
+.tf-contact-side:hover {
+  border-color: var(--line-strong);
+}
+
+/* ── More dramatic display headline shadow on hover (subtle) ─── */
+.tf-display-accent {
+  text-shadow: 0 0 0 transparent;
+  transition: text-shadow 0.6s ease;
+}
+.tf-hero:hover .tf-display-accent {
+  text-shadow: 0 6px 24px rgba(58, 134, 255, 0.4);
+}
+
+/* ── Hero meta tick refinements ───────────────────────────────── */
+.tf-hero-meta .tf-mono:first-child {
+  position: relative;
+  padding-left: 16px;
+}
+.tf-hero-meta .tf-mono:first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--accent);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* ── Tab — small description row below tabs ──────────────────── */
+.tf-industries-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tf-industries-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tf-industries-count b {
+  color: var(--accent);
+  font-weight: 500;
+}
+/* Pause / play for the client marquee — hover pauses too, but touch and
+   keyboard users need a real control (WCAG 2.2.2). */
+.tf-marquee-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--fg-3);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.2s, color 0.2s;
+}
+.tf-marquee-toggle:hover { border-color: var(--fg-3); color: var(--fg); }
+
+/* Reduced motion: the marquee becomes a static, wrapped list of names
+   (the visual duplicate goes), and the coverage map drops its travelling
+   pulses and HQ rings — the arcs are drawn from the start. */
+@media (prefers-reduced-motion: reduce) {
+  .tf-marquee { mask-image: none; -webkit-mask-image: none; }
+  .tf-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 20px;
+  }
+  .tf-marquee-item.is-dup,
+  .tf-marquee-item::after,
+  .tf-marquee-toggle { display: none; }
+  .tf-radar-pulses,
+  .tf-radar-hq-pulse { display: none; }
+  .tf-radar-links path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Round 3 — HUD, spotlight, radar, magnetics                      ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* ── Global cursor spotlight (removed) ───────────────────────────── */
+
+
+/* ── Section progress chip (fixed right gutter) ──────────────────── */
+
+
+
+
+
+
+
+
+/* ── Hero HUD panel (top-right of hero, decorative spec block) ──── */
+
+
+
+
+
+
+
+
+
+/* ── Stat sparkline (removed) ───────────────────────────────────── */
+
+
+/* ── Magnetic buttons (subtle attraction to cursor) ──────────────── */
+.tf-btn-magnetic {
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+              box-shadow 0.4s ease,
+              background 0.25s,
+              border-color 0.25s;
+}
+.tf-btn-magnetic:not(:hover) {
+  transform: translate(0, 0) !important;
+}
+
+/* ── Catalog spine (vertical mono label on left edge) ────────────── */
+.tf-catalog-card { position: relative; }
+.tf-catalog-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(to bottom, var(--cat-c), color-mix(in oklab, var(--cat-c) 60%, #000));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  z-index: 2;
+  border-right: 1px solid rgba(0, 0, 0, 0.25);
+}
+.tf-catalog-cover,
+.tf-catalog-body { margin-left: 18px; }
+
+/* ── Cover stripe slight angle accent (improves the cover read) ─── */
+.tf-catalog-cover-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* ── Industries — custom coverage map (SVG + arcs) ─────────────── */
+.tf-radar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 140 / 105;
+  max-height: 460px;
+  max-width: 620px;
+  margin: 0 auto 32px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(58, 134, 255, 0.05), transparent 70%),
+    var(--bg-2);
+  overflow: hidden;
+}
+.tf-radar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Background grid: very faint */
+.tf-radar-grid path {
+  stroke: var(--line);
+  stroke-width: 0.15;
+  fill: none;
+  opacity: 0.55;
+}
+
+/* Equator + tropics: subtly stronger than the grid */
+.tf-radar-parallels line {
+  stroke: var(--line-strong);
+  stroke-width: 0.2;
+  opacity: 0.55;
+}
+
+/* Dotted landmasses (halftone) — faint cool-gray dot field */
+.tf-radar-dots circle {
+  fill: var(--fg-3);
+  fill-opacity: 0.5;
+}
+/* Halo behind each served-country marker so it reads above the dot field */
+.tf-radar-dot-halo {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+/* Signal pulse travelling each arc from Córdoba outward */
+.tf-radar-pulse {
+  fill: #cfe0ff;
+}
+
+/* Connector arcs — drawn-in animation + gradient stroke */
+.tf-radar-links path {
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: tf-radar-arc-draw 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes tf-radar-arc-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Compass rose top-left */
+.tf-radar-compass circle {
+  fill: var(--bg-2);
+  stroke: var(--line-strong);
+  stroke-width: 0.3;
+}
+.tf-radar-compass line {
+  stroke: var(--line-strong);
+  stroke-width: 0.25;
+}
+.tf-radar-compass polygon { fill: var(--accent); }
+.tf-radar-compass text {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 2.2px;
+  letter-spacing: 0.2px;
+}
+
+/* Scale bar bottom-left */
+.tf-radar-scale line {
+  stroke: var(--fg-3);
+  stroke-width: 0.3;
+  stroke-linecap: butt;
+}
+.tf-radar-scale text {
+  fill: var(--fg-3);
+  font-family: var(--font-mono);
+  font-size: 2.4px;
+  letter-spacing: 0.2px;
+}
+
+/* Markers */
+.tf-radar-dot {
+  fill: var(--fg);
+}
+.tf-radar-dot.is-hq {
+  fill: var(--accent);
+}
+.tf-radar-hq-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.35;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tf-radar-hq-ring 2.6s ease-out infinite;
+}
+@keyframes tf-radar-hq-ring {
+  0% { transform: scale(0.7); opacity: 0.85; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* Labels */
+.tf-radar-label {
+  fill: var(--fg-2);
+  font-family: var(--font-mono);
+  font-size: 2.4px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.tf-radar-label.is-hq {
+  fill: var(--accent);
+  font-weight: 500;
+}
+
+/* Meta panel + stamp — backdrop-blur on dark so they read over the map */
+.tf-radar-meta {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(14, 14, 16, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--fg-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.tf-radar-meta b { color: var(--accent); font-weight: 500; }
+.tf-radar-stamp {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 4px 8px;
+  background: rgba(14, 14, 16, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--fg-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Section number ornament (removed — was visually competing with eyebrows) ─ */
+
+/* ── Pinned header — subtle dotted divider when scrolled ─────── */
+.tf-header.is-scrolled .tf-header-inner::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 4px,
+    var(--line-strong) 4px,
+    var(--line-strong) 5px
+  );
+  opacity: 0.4;
+}
+
+/* ── Strong intro reveal: body fades in once ready ───────────── */
+body { opacity: 0; animation: tf-body-in 0.6s ease 0.05s forwards; }
+@keyframes tf-body-in { to { opacity: 1; } }
+
+/* ── Industries marquee — extra fade on edges (deeper feel) ── */
+.tf-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Round 4: tnum, word-cascade H2, print stylesheet                ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* ── Tabular numerals + slashed zero where numbers matter ────────── */
+.tf-mono,
+.tf-stat-v,
+.tf-display,
+.tf-h2,
+.tf-h3,
+.tf-tl-year,
+.tf-catalog-cover-title,
+.tf-catalog-cover-sub,
+.tf-tab-count,
+.tf-radar-label,
+.tf-form-foot,
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+.tf-contact-coord,
+.tf-catalog-num,
+.tf-catalog-cover-tag {
+  font-feature-settings: "tnum" 1, "zero" 1, "ss01" 1;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ── H2 word-by-word cascade ─────────────────────────────────────── */
+/* The JS splitter wraps each word in a <span> with style="--i: N".
+   Existing handoff CSS already animates <span>/<em> children of .tf-h2;
+   we just stagger them by --i for a word-by-word reveal. */
+.tf-section .tf-h2 > span,
+.tf-section .tf-h2 > em {
+  transition-delay: calc(var(--i, 0) * 0.06s + 0.18s) !important;
+}
+
+/* ── Print stylesheet — clean B&W catalog page ───────────────────── */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-2: #ffffff;
+    --bg-3: #ffffff;
+    --fg: #000000;
+    --fg-2: #1f1f1f;
+    --fg-3: #4d4d4d;
+    --fg-4: #888888;
+    --line: #d8d4cc;
+    --line-strong: #b8b4ac;
+    --accent: #000000;
+    --accent-2: #000000;
+    --accent-soft: transparent;
+  }
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  body::before, body::after { display: none !important; }
+
+  /* Hide chrome that doesn't belong on paper */
+  .tf-header,
+  .tf-mobile-nav,
+  .tf-wa-fab,
+  .tf-backtop,
+  .tf-hero-scroll,
+  .tf-radar,
+  .tf-industries-meta,
+  .tf-marquee,
+  .tf-history-watermark,
+  .tf-contact-map,
+  .tf-form,
+  .tf-hero-bg,
+  .tf-hero-meta,
+  .tf-footer-social,
+  .tf-footer-build {
+    display: none !important;
+  }
+
+  /* No animations on paper */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .tf-section {
+    padding: 24pt 0;
+    border-top: 0.5pt solid #000;
+    page-break-inside: avoid;
+  }
+  .tf-section.is-dark { background: #fff !important; }
+  .tf-section.is-dark::before,
+  .tf-section.is-dark::after { display: none !important; }
+
+  .tf-hero {
+    min-height: 0;
+    padding: 0 0 24pt;
+    border-bottom: 1pt solid #000;
+  }
+  .tf-display {
+    font-size: 28pt !important;
+    color: #000 !important;
+    margin-bottom: 12pt;
+  }
+  .tf-display-mid, .tf-display-accent {
+    color: #000 !important;
+    padding-left: 0 !important;
+    font-style: normal !important;
+  }
+  .tf-hero-stats {
+    grid-template-columns: repeat(4, 1fr) !important;
+    border-top: 0.5pt solid #000;
+  }
+  .tf-hero-ctas { display: none !important; }
+
+  /* Catalogs flatten to a simple list of titles + URLs */
+  .tf-catalogs { display: block; }
+  .tf-catalog-card {
+    display: block;
+    border: 0.5pt solid #000;
+    margin-bottom: 8pt;
+    padding: 8pt;
+    transform: none !important;
+  }
+  .tf-catalog-cover,
+  .tf-catalog-spine,
+  .tf-catalog-cta { display: none !important; }
+  .tf-catalog-body { margin-left: 0; padding: 0; }
+
+  /* Expand anchor URLs after their text */
+  a[href^="http"]::after,
+  a[href^="mailto"]::after,
+  a[href^="tel"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+  a[href^="#"]::after { content: ""; }
+
+  .tf-contact-side {
+    border: 0.5pt solid #000;
+    background: #fff !important;
+    padding: 12pt;
+  }
+
+  .tf-footer {
+    background: #fff !important;
+    border-top: 0.5pt solid #000;
+    padding: 12pt 0;
+  }
+  .tf-footer-grid { grid-template-columns: 1fr 1fr; gap: 12pt; }
+
+  /* Page break hints */
+  h2, h3 { page-break-after: avoid; }
+  .tf-tl-item, .tf-service, .tf-catalog-card { page-break-inside: avoid; }
+}
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Hero video (replaces background photo)                          ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* Cover the hero exactly like the handoff img did, but at full opacity —
+   the clip is already color-graded; no further filter/desaturation. */
+.tf-hero-bg video.tf-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
+  animation: tf-fade-in-video 0.6s ease backwards 0.05s;
+}
+@keyframes tf-fade-in-video {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Adjusted overlay: keep the handoff's headline-area side-fade (radial +
+   left-edge ramp) for headline legibility, AND layer a top→bottom darkening
+   (0.25 → 0.65) on top so the video reads under the meta bar and stats.
+   Stacks above the video because pseudos paint after children. */
+.tf-hero-bg::after {
+  background:
+    linear-gradient(180deg, rgba(14, 14, 16, 0.25) 0%, rgba(14, 14, 16, 0.65) 100%),
+    radial-gradient(ellipse 90% 80% at 20% 30%, var(--bg) 0%, rgba(14, 14, 16, 0.6) 40%, transparent 70%),
+    linear-gradient(to right, var(--bg) 0%, rgba(14, 14, 16, 0.55) 40%, rgba(14, 14, 16, 0.35) 100%),
+    linear-gradient(to bottom, rgba(14, 14, 16, 0.4) 0%, transparent 30%, transparent 70%, var(--bg) 100%);
+}
+
+/* Reduced motion: don't play (or download metadata for) the video — fall
+   back to the poster as a static background on the hero-bg container. */
+@media (prefers-reduced-motion: reduce) {
+  .tf-hero-bg video.tf-hero-video { display: none; }
+  .tf-hero-bg {
+    background: url('img/hero-poster.webp') center/cover no-repeat !important;
+    animation: none !important;
+  }
+}
+
+/* ── Catalog cover image (real catalog cover photo behind diamond+title) ── */
+.tf-catalog-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.45) contrast(1.05) brightness(0.55);
+  z-index: 0;
+  transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tf-catalog-card:hover .tf-catalog-cover-img {
+  filter: saturate(0.7) contrast(1.05) brightness(0.7);
+  transform: scale(1.03);
+}
+/* Brand-colour wash overlaying the photo, keeps the cards visually
+   differentiated and gives the diamond+title a strong contrast base. */
+.tf-catalog-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--cat-c) 55%, transparent) 0%,
+      color-mix(in oklab, var(--cat-c) 25%, transparent) 55%,
+      rgba(14, 14, 16, 0.55) 100%);
+  z-index: 1;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.tf-catalog-card:hover .tf-catalog-cover::before {
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--cat-c) 65%, transparent) 0%,
+      color-mix(in oklab, var(--cat-c) 35%, transparent) 55%,
+      rgba(14, 14, 16, 0.55) 100%);
+}
+/* Push the rest of the cover layers above image + brand-wash */
+.tf-catalog-cover-grid,
+.tf-catalog-cover-stripe { z-index: 2; }
+.tf-catalog-cover-tag,
+.tf-catalog-cover-brand { z-index: 3; }
+
+/* ── Industries top: heading + map in a 2-col grid (fills the gaps) ─ */
+.tf-industries-top {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-bottom: 64px;
+}
+.tf-industries-top .tf-section-head {
+  margin-bottom: 0;
+  max-width: none;
+}
+.tf-industries-top .tf-radar {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+}
+
+/* Coverage list — 12 countries as a 2-column grid under the heading */
+.tf-coverage-list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 10px;
+  font-size: 13px;
+  color: var(--fg-2);
+  letter-spacing: 0.01em;
+}
+.tf-coverage-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.tf-coverage-list-item .tf-mono {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+@media (max-width: 1080px) {
+  .tf-industries-top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .tf-industries-top .tf-radar {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+}
+
+/* ── Grid overflow guard: image natural width was forcing tracks
+   wider than the container. min-width: 0 + max-width: 100% caps. */
+
+/* ── Catalog card as <button> — reset native button styles ──────── */
+button.tf-catalog-card {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* Inherit existing .tf-catalog-card surface — make sure native UA
+     button defaults don't override our card styling. */
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* ── Catalog viewer modal ──────────────────────────────────────── */
+.tf-catalog-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  /* It's a native <dialog> (showModal): undo the UA box so the overlay
+     still covers the viewport edge to edge. */
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+  background: rgba(8, 8, 10, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  animation: tf-fade-in 0.2s ease forwards;
+}
+.tf-catalog-viewer-panel {
+  --cat-c: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 94vh;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--cat-c);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
+  transform: translateY(12px);
+  animation: tf-catalog-viewer-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.tf-catalog-viewer::backdrop { background: transparent; }
+@keyframes tf-catalog-viewer-in {
+  to { transform: translateY(0); }
+}
+.tf-catalog-viewer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  flex-shrink: 0;
+}
+.tf-catalog-viewer-id {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.tf-catalog-viewer-id .tf-mono {
+  color: var(--cat-c);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.tf-catalog-viewer-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(15px, 2vw, 18px);
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tf-catalog-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.tf-catalog-viewer-meta {
+  color: var(--fg-3);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding-right: 8px;
+  border-right: 1px solid var(--line);
+}
+.tf-catalog-viewer-btn,
+.tf-catalog-viewer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.tf-catalog-viewer-btn:hover,
+.tf-catalog-viewer-btn:focus-visible {
+  border-color: var(--cat-c);
+  color: var(--cat-c);
+  background: color-mix(in oklab, var(--cat-c) 8%, transparent);
+}
+.tf-catalog-viewer-close {
+  width: 44px;
+  padding: 0;
+  color: var(--fg-2);
+}
+.tf-catalog-viewer-close:hover,
+.tf-catalog-viewer-close:focus-visible {
+  border-color: var(--fg);
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.04);
+}
+.tf-catalog-viewer-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--bg-3);
+  display: block;
+  min-height: 0;
+}
+
+@media (max-width: 640px) {
+  .tf-catalog-viewer { padding: 0; }
+  .tf-catalog-viewer-panel {
+    max-height: 100vh;
+    max-height: 100dvh;
+    border: 0;
+    border-top: 3px solid var(--cat-c);
+  }
+  .tf-catalog-viewer-head { padding: 12px; }
+  .tf-catalog-viewer-meta { display: none; }
+  .tf-catalog-viewer-btn-text { display: none; }
+  .tf-catalog-viewer-btn { width: 44px; padding: 0; }
+  .tf-catalog-viewer-title { font-size: 14px; }
+}
+
+
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Diseño D · "Industrial limpio" (2026-10)                        ║
+   ║  Sitio claro. Lo que va sobre foto o video (hero, portadas,      ║
+   ║  tiles) redefine los tokens localmente con valores claros.       ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+/* Isla "sobre medio oscuro": cualquier bloque que pinta texto encima de
+   una foto o un video toma estos tokens. */
+.tf-hero,
+.tf-lp-hero,
+.tf-on-media,
+.tf-catalog-cover {
+  --fg: #ffffff;
+  --fg-2: rgba(255, 255, 255, 0.94);
+  --fg-3: rgba(255, 255, 255, 0.88);
+  --fg-4: rgba(255, 255, 255, 0.82);
+  --fg-dim: rgba(255, 255, 255, 0.45);
+  --line: rgba(255, 255, 255, 0.28);
+  --line-strong: rgba(255, 255, 255, 0.5);
+  --accent: var(--accent-on-media);
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --bg-2: rgba(16, 20, 24, 0.45);
+  --bg-3: rgba(16, 20, 24, 0.6);
+}
+
+body { background-image: none; }
+body::after { display: none !important; }
+
+/* ── Header blanco ───────────────────────────────────────────────── */
+.tf-header {
+  background: #fff;
+  border-bottom-color: var(--line);
+}
+.tf-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 1px 0 var(--line), 0 6px 20px -12px rgba(16, 20, 24, 0.18);
+}
+.tf-nav a { color: var(--fg-3); }
+.tf-nav a:hover,
+.tf-nav a[data-active="true"] { color: var(--fg); }
+
+/* ── Botones ─────────────────────────────────────────────────────── */
+.tf-btn-primary,
+.tf-btn-primary:hover { color: #fff; }
+.tf-btn-primary:hover {
+  box-shadow: 0 10px 24px -12px rgba(11, 95, 211, 0.55);
+}
+
+/* ── Hero: video a sangre, elementos flotantes ───────────────────── */
+.tf-hero {
+  color: var(--fg);
+  border-bottom: 0;
+}
+.tf-hero::before { display: none; }           /* sin grilla CAD encima del video */
+.tf-hero-bg { background: #1a1f26; }
+.tf-hero-bg img,
+.tf-hero-bg video {
+  opacity: 1 !important;
+  filter: none !important;
+}
+/* Solo un degradado abajo (stats y textos) y una rampa suave a la izquierda
+   para el titular: el resto del video queda limpio. */
+.tf-hero-bg::after {
+  background:
+    linear-gradient(0deg, rgba(10, 14, 20, 0.72) 0%, rgba(10, 14, 20, 0.28) 38%, rgba(10, 14, 20, 0) 62%),
+    linear-gradient(90deg, rgba(10, 14, 20, 0.5) 0%, rgba(10, 14, 20, 0.12) 50%, rgba(10, 14, 20, 0) 75%),
+    linear-gradient(180deg, rgba(10, 14, 20, 0.35) 0%, rgba(10, 14, 20, 0) 22%);
+}
+@keyframes tf-fade-in-img { from { opacity: 0; } to { opacity: 1; } }
+
+/* Etiquetas translúcidas */
+.tf-hero-meta::after { display: none; }
+.tf-hero-meta-line,
+.tf-hero-status {
+  padding: 8px 12px;
+  background: rgba(16, 20, 24, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+}
+.tf-hero-meta-line .tf-mono,
+.tf-hero-meta-chip,
+.tf-hero-status { color: #fff; }
+
+.tf-hero .tf-display {
+  font-weight: 650;
+  letter-spacing: -0.028em;
+  font-size: clamp(48px, 8.4vw, 132px);
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+}
+.tf-hero .tf-display-mid { color: #fff; }
+.tf-hero .tf-display-accent {
+  color: var(--accent-on-media);
+  font-style: normal;
+  font-weight: 650;
+}
+.tf-hero-sub {
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+.tf-hero .tf-btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.tf-hero .tf-btn-ghost::before { background: rgba(255, 255, 255, 0.16); }
+.tf-hero-stats { border-top-color: rgba(255, 255, 255, 0.35); }
+.tf-hero .tf-stat { border-right-color: rgba(255, 255, 255, 0.22); }
+.tf-hero .tf-stat:hover { background: rgba(255, 255, 255, 0.06); }
+.tf-hero .tf-stat-v { text-shadow: 0 1px 16px rgba(0, 0, 0, 0.4); }
+.tf-hero .tf-stat:hover .tf-stat-v { color: var(--accent-on-media); }
+
+/* ── Aplicaciones ────────────────────────────────────────────────── */
+.tf-apps-sec .tf-h2 { color: var(--fg); text-shadow: none; }
+
+/* Bloque "Cada equipo se dimensiona…": foto a la derecha, velo blanco a
+   la izquierda donde va el texto. */
+.tf-apps-custom-bg img {
+  filter: none;
+  opacity: 1;
+}
+.tf-apps-custom-bg::after {
+  background:
+    linear-gradient(100deg, var(--bg-2) 0%, rgba(242, 244, 247, 0.55) 18%, rgba(242, 244, 247, 0.12) 45%, rgba(242, 244, 247, 0) 70%);
+}
+@media (max-width: 720px) {
+  .tf-apps-custom-bg img { opacity: 0.35; }
+  .tf-apps-custom-bg::after {
+    background: linear-gradient(180deg, rgba(242, 244, 247, 0.85) 0%, rgba(242, 244, 247, 0.92) 100%);
+  }
+}
+
+/* ── Catálogos: la tapa sigue siendo foto (isla clara) ───────────── */
+.tf-catalog-card:hover { box-shadow: 0 18px 40px -22px rgba(16, 20, 24, 0.35); }
+
+/* ── Servicios ───────────────────────────────────────────────────── */
+.tf-svc-thumb::after {
+  background: linear-gradient(to bottom, transparent 60%, rgba(16, 20, 24, 0.18) 100%);
+}
+.tf-service[data-has-bg]::before {
+  background:
+    linear-gradient(to right, var(--bg-2) 0%, rgba(242, 244, 247, 0.8) 45%, rgba(242, 244, 247, 0.45) 100%);
+}
+
+/* ── Formulario ──────────────────────────────────────────────────── */
+.tf-field input,
+.tf-field select,
+.tf-field textarea {
+  background: #fff;
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.tf-field input:focus,
+.tf-field select:focus,
+.tf-field textarea:focus { background: #fff; }
+.tf-field select { color-scheme: light; }
+.tf-field select option { background-color: #fff; color: var(--fg); }
+.tf-form-sent { color: #15803d; }
+
+/* Mapa sin invertir: Google Maps tal cual, apenas desaturado. */
+.tf-contact-map iframe { filter: saturate(0.6) contrast(0.98); }
+.tf-contact-map::after { background: none; }
+
+/* ── Footer claro ────────────────────────────────────────────────── */
+.tf-footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+
+/* Secciones "oscuras" ahora son gris acero claro, sin halo azul. */
+.tf-section.is-dark::after { display: none; }
+
+/* ── Industrias: mapa de cobertura sobre gris claro ──────────────── */
+.tf-radar { background: var(--bg-2); }
+.tf-radar-dots circle { fill: #8a94a0; fill-opacity: 0.55; }
+.tf-radar-pulse { fill: var(--accent); }
+/* Halo del color del fondo detrás de cada etiqueta: los arcos pasan por
+   detrás del texto sin cortarlo. */
+.tf-radar-label,
+.tf-radar-scale text,
+.tf-radar-compass text {
+  paint-order: stroke;
+  stroke: var(--bg-2);
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
+}
+.tf-radar-meta,
+.tf-radar-stamp {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--line);
+  color: var(--fg-3);
+}
+.tf-radar-meta { color: var(--fg-2); }
+
+/* Marcas de agua gigantes fuera: en claro se superponían al contenido. */
+.tf-history-watermark,
+.tf-industries-watermark { display: none; }
+
+/* ── Contacto: WhatsApp con verde legible sobre claro ────────────── */
+.tf-contact-wa { border-color: #15803d; color: #15803d; }
+.tf-contact-wa:hover { background: #15803d; color: #fff; }
+
+.tf-backtop {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--line-strong);
+  color: var(--fg);
+  box-shadow: 0 6px 18px -10px rgba(16, 20, 24, 0.35);
+}
+
+/* Tapas de catálogo: la foto de la tapa ya trae su marca y su título;
+   el rombo y el título superpuestos chocaban con ella. Tapa limpia, solo
+   la tira superior (código + páginas) sobre un velo suave. */
+.tf-catalog-cover-img { filter: none; }
+.tf-catalog-card:hover .tf-catalog-cover-img { filter: none; }
+.tf-catalog-cover::before,
+.tf-catalog-card:hover .tf-catalog-cover::before {
+  background: linear-gradient(180deg, rgba(10, 14, 20, 0.5) 0%, rgba(10, 14, 20, 0) 24%);
+}
+.tf-catalog-cover-brand,
+.tf-catalog-cover-grid,
+.tf-catalog-cover-stripe { display: none; }
+
+/* Hero de las landings: misma isla que el de la home. */
+.tf-lp-hero { color: var(--fg); }
+.tf-lp-hero .tf-btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* "SCROLL" del hero: la regla de móvil perdía contra `.tf-hero .tf-hero-scroll`
+   y el indicador quedaba encima de la última cifra. */
+@media (max-width: 640px) {
+  .tf-hero .tf-hero-scroll { display: none; }
+  /* En el mapa chico la ficha tapaba Estados Unidos; el dato ya está en la
+     lista de países justo arriba. */
+  .tf-radar-meta { display: none; }
+}
+
+/* Al saltar desde el menú, la sección arranca debajo del header fijo
+   (antes el eyebrow quedaba tapado). */
+main section[id] { scroll-margin-top: var(--header-h); }
+
+/* Visor de catálogos: velo más liviano, panel blanco. */
+.tf-catalog-viewer { background: rgba(16, 20, 24, 0.55); }
+.tf-catalog-viewer-panel {
+  background: #fff;
+  box-shadow: 0 40px 80px -24px rgba(16, 20, 24, 0.45);
+}
+.tf-catalog-viewer-head { background: #fff; }
+.tf-catalog-viewer-close:hover,
+.tf-catalog-viewer-close:focus-visible,
+.tf-btn-ghost:hover { background: var(--accent-soft); }
+
+/* Acento de los H2 recto, igual que el del hero. */
+.tf-h2-accent { font-style: normal; }
+
+/* El H2 recorta (overflow: hidden) para la entrada palabra por palabra; con
+   Inter Tight los descendentes (g, j, p, q, y) de la última línea quedaban
+   cortados. Aire abajo para la tinta, compensado en el margen. */
+.tf-section .tf-h2 {
+  padding-bottom: 0.16em;
+  margin-bottom: calc(12px - 0.16em);
+}
+
+/* ── Contraste (auditoría axe) ───────────────────────────────────── */
+/* Número de catálogo: el color de cada catálogo, oscurecido para que se
+   lea sobre gris claro (≥ 4.5:1). */
+.tf-catalog-num { color: color-mix(in oklab, var(--cat-c) 50%, #000); }
+/* WhatsApp: el verde de marca no llega a 2:1 con texto blanco. */
+.tf-wa-fab { background: #15803d; box-shadow: 0 12px 32px -8px rgba(21, 128, 61, 0.45), 0 4px 12px rgba(16, 20, 24, 0.2); }
+.tf-wa-fab:hover { background: #116d33; }
+/* Hero: más cuerpo detrás de las etiquetas y del texto inferior, para
+   los cuadros claros del video (chispas, refrigerante). */
+.tf-hero-meta-line,
+.tf-hero-status { background: rgba(16, 20, 24, 0.58); }
+.tf-hero .tf-hero-meta-num { color: #fff; }
+.tf-hero-bg::after {
+  background:
+    linear-gradient(0deg, rgba(10, 14, 20, 0.8) 0%, rgba(10, 14, 20, 0.4) 38%, rgba(10, 14, 20, 0) 62%),
+    linear-gradient(90deg, rgba(10, 14, 20, 0.55) 0%, rgba(10, 14, 20, 0.15) 50%, rgba(10, 14, 20, 0) 75%),
+    linear-gradient(180deg, rgba(10, 14, 20, 0.35) 0%, rgba(10, 14, 20, 0) 22%);
+}
+
+/* ── Segunda ronda de bugs ───────────────────────────────────────── */
+/* Catálogos en tablet: dos columnas dejaban la tercera tarjeta sola. */
+@media (min-width: 641px) and (max-width: 1080px) {
+  .tf-catalogs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+/* Tira superior de la tapa (código + páginas): sobre la parte clara de la
+   foto el texto blanco no se leía. */
+.tf-catalog-cover-tag { padding: 12px; }
+.tf-catalog-cover-tag > span {
+  padding: 3px 7px;
+  background: rgba(16, 20, 24, 0.72);
+  color: #fff;
+}
+.tf-catalog-cover-tag > span:first-child { color: #fff; }
+
+/* "Cada equipo se dimensiona…": la foto ocupa todo el bloque y el fondo
+   gris la corta en diagonal (de arriba a la izquierda hacia abajo a la
+   derecha), con un borde suave. Sin corte vertical. */
+@media (min-width: 721px) {
+  .tf-apps-custom-bg { width: 100%; }
+  .tf-apps-custom-bg img { object-position: right center; }
+  .tf-apps-custom-bg::after {
+    background: linear-gradient(31deg,
+      var(--bg-2) 0%, var(--bg-2) 38%,
+      rgba(242, 244, 247, 0.9) 43%,
+      rgba(242, 244, 247, 0.7) 48%,
+      rgba(242, 244, 247, 0.45) 54%,
+      rgba(242, 244, 247, 0.2) 61%,
+      rgba(242, 244, 247, 0.06) 68%,
+      rgba(242, 244, 247, 0) 74%);
+  }
+}
+
+/* ── Tercera ronda ───────────────────────────────────────────────── */
+/* Zonas táctiles de al menos 40px en celular (footer, contacto, idioma,
+   logo). */
+@media (max-width: 640px) {
+  .tf-footer-col a,
+  .tf-contact-link { display: inline-flex; align-items: center; min-height: 40px; }
+  .tf-lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 40px; }
+  .tf-logo { min-height: 44px; }
+}
+/* Mapa: la ficha "14 · países alcanzados" tapaba España (arriba a la
+   derecha). Abajo a la derecha, sobre el Atlántico Sur, no tapa nada. */
+.tf-radar-meta { top: auto; bottom: 44px; }
+
+/* Botón flotante de las páginas en inglés: lleva al formulario en lugar de
+   abrir WhatsApp. Color de acento, no verde, y con el texto visible también
+   en el teléfono: un sobre solo no dice adónde lleva. */
+.tf-wa-fab.is-form {
+  background: var(--accent-fill);
+  color: #fff;
+  box-shadow: 0 12px 32px -8px rgba(30, 64, 175, 0.45), 0 4px 12px rgba(16, 20, 24, 0.2);
+}
+.tf-wa-fab.is-form:hover { background: var(--accent-fill-hover); }
+@media (max-width: 640px) {
+  .tf-wa-fab.is-form { padding: 12px 16px; border-radius: 999px; }
+  .tf-wa-fab.is-form span { display: inline; }
+}
