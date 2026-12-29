@@ -434,26 +434,6 @@ button { font-family: var(--font-body); }
   font-size: 16px;
   font-weight: 500;
 }
-.tf-hero-meta-num {
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 15px;
-}
-.tf-hero-meta-divider {
-  display: inline-block;
-  width: 22px;
-  height: 1px;
-  background: var(--accent);
-  opacity: 0.7;
-}
-.tf-hero-meta-sep {
-  color: var(--fg-4);
-  opacity: 0.6;
-}
-.tf-hero-meta-chip {
-  color: var(--fg-2);
-  white-space: nowrap;
-}
 .tf-dot {
   display: inline-block;
   width: 6px; height: 6px;
@@ -1523,10 +1503,6 @@ button { font-family: var(--font-body); }
   align-items: baseline;
   gap: 10px;
 }
-.tf-catalog-num {
-  color: var(--cat-c);
-  font-size: 14px;
-}
 .tf-catalog-title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
@@ -2015,10 +1991,10 @@ button { font-family: var(--font-body); }
 }
 .tf-tl-year {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   color: var(--accent);
-  font-weight: 500;
-  padding-top: 4px;
+  font-weight: 600;
+  padding-top: 1px;
 }
 .tf-tl-dot {
   width: 10px; height: 10px;
@@ -2530,7 +2506,6 @@ button { font-family: var(--font-body); }
     min-width: 0;
   }
   .tf-catalog-meta { align-items: center; gap: 8px; }
-  .tf-catalog-num { font-size: 14px; }
   .tf-catalog-title { font-size: 17px; line-height: 1.2; }
   .tf-catalog-desc {
     font-size: 15px;
@@ -2778,39 +2753,6 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
 }
 .tf-logo:hover .tf-logo-mark circle { fill: var(--accent); transition: fill 0.3s; }
 
-/* ── Hero — scroll discovery indicator at bottom ─────────────────── */
-.tf-hero .tf-hero-scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: var(--fg-3);
-  font-family: var(--font-body);
-  font-size: 14px;
-  pointer-events: none;
-  opacity: 0;
-  animation: tf-hero-scroll-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.2s forwards;
-}
-.tf-hero-scroll-line {
-  width: 1px;
-  height: 32px;
-  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
-  background-size: 100% 200%;
-  animation: tf-hero-scroll-line 2.4s ease-in-out infinite;
-}
-@keyframes tf-hero-scroll-in {
-  to { opacity: 0.8; }
-}
-@keyframes tf-hero-scroll-line {
-  0% { background-position: 0% -100%; }
-  100% { background-position: 0% 100%; }
-}
-@media (max-width: 640px) { .tf-hero-scroll { display: none; } }
-
 /* ── Buttons — refined glow on primary hover ─────────────────────── */
 .tf-btn-primary {
   box-shadow: 0 0 0 0 transparent;
@@ -2961,20 +2903,6 @@ html { scrollbar-color: var(--line-strong) var(--bg); scrollbar-width: thin; }
   display: inline-block;
   position: relative;
 }
-.tf-tl-year::after {
-  content: "";
-  position: absolute;
-  left: -8px;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translateY(-50%) scale(0);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--i, 0) * 0.12s + 0.9s);
-}
-.tf-section.is-visible .tf-tl-year::after { transform: translateY(-50%) scale(1); }
 
 .tf-tl-dot {
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -3413,15 +3341,6 @@ p { text-wrap: pretty; }
   flex-wrap: wrap;
   gap: 8px;
 }
-.tf-industries-count {
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: var(--fg-3);
-}
-.tf-industries-count b {
-  color: var(--accent);
-  font-weight: 500;
-}
 /* Pause / play for the client marquee — hover pauses too, but touch and
    keyboard users need a real control (WCAG 2.2.2). */
 .tf-marquee-toggle {
@@ -3736,7 +3655,6 @@ input[type="email"],
 input[type="tel"],
 input[type="number"],
 .tf-contact-coord,
-.tf-catalog-num,
 .tf-catalog-cover-tag {
 }
 
@@ -3777,7 +3695,6 @@ input[type="number"],
   .tf-mobile-nav,
   .tf-wa-fab,
   .tf-backtop,
-  .tf-hero-scroll,
   .tf-radar,
   .tf-industries-meta,
   .tf-marquee,
@@ -4262,7 +4179,6 @@ body::after { display: none !important; }
   color: #fff;
 }
 .tf-hero-meta-line .tf-mono,
-.tf-hero-meta-chip,
 .tf-hero-status { color: #fff; }
 
 .tf-hero .tf-display {
@@ -4430,10 +4346,7 @@ body::after { display: none !important; }
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* "SCROLL" del hero: la regla de móvil perdía contra `.tf-hero .tf-hero-scroll`
-   y el indicador quedaba encima de la última cifra. */
 @media (max-width: 640px) {
-  .tf-hero .tf-hero-scroll { display: none; }
   /* En el mapa chico la ficha tapaba Estados Unidos; el dato ya está en la
      lista de países justo arriba. */
   .tf-radar-meta { display: none; }
@@ -4458,7 +4371,7 @@ main section[id] { scroll-margin-top: var(--header-h); }
 .tf-h2-accent { font-style: normal; }
 
 /* El H2 recorta (overflow: hidden) para la entrada palabra por palabra; con
-   Inter Tight los descendentes (g, j, p, q, y) de la última línea quedaban
+   la letra anterior los descendentes (g, j, p, q, y) de la última línea quedaban
    cortados. Aire abajo para la tinta, compensado en el margen. */
 .tf-section .tf-h2 {
   padding-bottom: 0.16em;
@@ -4468,7 +4381,6 @@ main section[id] { scroll-margin-top: var(--header-h); }
 /* ── Contraste (auditoría axe) ───────────────────────────────────── */
 /* Número de catálogo: el color de cada catálogo, oscurecido para que se
    lea sobre gris claro (≥ 4.5:1). */
-.tf-catalog-num { color: color-mix(in oklab, var(--cat-c) 50%, #000); }
 /* WhatsApp: el verde de marca no llega a 2:1 con texto blanco. */
 .tf-wa-fab { background: #15803d; box-shadow: 0 12px 32px -8px rgba(21, 128, 61, 0.45), 0 4px 12px rgba(16, 20, 24, 0.2); }
 .tf-wa-fab:hover { background: #116d33; }
@@ -4476,7 +4388,6 @@ main section[id] { scroll-margin-top: var(--header-h); }
    los cuadros claros del video (chispas, refrigerante). */
 .tf-hero-meta-line,
 .tf-hero-status { background: rgba(16, 20, 24, 0.58); }
-.tf-hero .tf-hero-meta-num { color: #fff; }
 .tf-hero-bg::after {
   background:
     linear-gradient(0deg, rgba(10, 14, 20, 0.8) 0%, rgba(10, 14, 20, 0.4) 38%, rgba(10, 14, 20, 0) 62%),
