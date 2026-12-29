@@ -205,9 +205,12 @@ const faqJsonLd = {
           por pregunta y por página. Las aperturas de tecnologías, tarjetas
           de aplicación e industrias salen de sus componentes con el mismo
           evento.
-        · section_view: una vez por sección y por página, cuando su parte de
-          arriba entra al 60 % superior de la pantalla (con un umbral de
-          visibilidad, una sección más alta que la pantalla no dispararía).
+        · section_view: una vez por sección y por página, cuando queda un
+          segundo seguido en el 60 % superior de la pantalla (con un umbral
+          de visibilidad, una sección más alta que la pantalla no
+          dispararía). El segundo evita contar las que se pasan de largo al
+          saltar con un botón. Las secciones dentro de otra (las cuatro
+          líneas del home) no cuentan: qué línea abren sale en content_open.
         · page_view: la carga inicial la manda la configuración de GA4; cada
           navegación con View Transitions empuja su contexto y su page_view.
         · page_not_found: en el 404, con la ruta pedida y de dónde vino (ruta
@@ -370,19 +373,31 @@ const faqJsonLd = {
           });
         }
 
-        var io = null;
+        var io = null, dwell = [];
         function watchSections() {
+          var i;
           if (io) io.disconnect();
+          for (i = 0; i < dwell.length; i++) clearTimeout(dwell[i].t);
+          dwell = [];
           if (!('IntersectionObserver' in w)) return;
           io = new IntersectionObserver(function (entries) {
-            for (var i = 0; i < entries.length; i++) {
-              if (!entries[i].isIntersecting) continue;
-              io.unobserve(entries[i].target);
-              w.tfTrack('section_view', { section: entries[i].target.id });
-            }
+            entries.forEach(function (en) {
+              for (var k = 0; k < dwell.length; k++) if (dwell[k].el === en.target) break;
+              if (!dwell[k]) return;
+              clearTimeout(dwell[k].t);
+              if (!en.isIntersecting) return;
+              dwell[k].t = setTimeout(function () {
+                io.unobserve(en.target);
+                w.tfTrack('section_view', { section: en.target.id });
+              }, 1000);
+            });
           }, { rootMargin: '0px 0px -40% 0px' });
           var ss = d.querySelectorAll('main section[id]');
-          for (var j = 0; j < ss.length; j++) io.observe(ss[j]);
+          for (i = 0; i < ss.length; i++) {
+            if (ss[i].parentElement.closest('section[id]')) continue;
+            dwell.push({ el: ss[i], t: 0 });
+            io.observe(ss[i]);
+          }
         }
 
         var first = true, lastPath = location.pathname;

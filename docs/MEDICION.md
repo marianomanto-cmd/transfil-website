@@ -66,15 +66,15 @@ Todos llevan **`page`** y **`locale`**.
 | `contact_copy` | Copia el mail o el teléfono de ventas (selección de 200 caracteres o menos que lo contiene). No manda el texto | `method` (`email` / `phone`), `cta_location` | Conversión secundaria: en desktop mucha gente copia el mail en vez de hacer clic |
 | `cta_click` | Clic en un CTA con `data-cta` | `cta`, `cta_location`, `link_url` | Micro-conversión |
 | `social_click` | Clic en un link a LinkedIn, Instagram, Facebook, YouTube, TikTok o X | `network`, `cta_location`, `link_url` | Interés. Reemplaza a *GA4 - LinkedIn* (§3, v2) |
-| `form_start` | Primer foco en el formulario (una vez) | — | Embudo |
+| `lead_form_start` | Primer foco en el formulario (una vez) | — | Embudo. En **GA4** se llama `form_start`: así lo manda *GA4 - Formulario inicio*. El sitio no usa ese nombre porque la etiqueta de Google Ads, después de la primera conversión, detecta formularios sola y emite su propio `form_start`: la etiqueta de GA4 salía dos veces |
 | `form_error` | Validación, error del servidor o de red | `error_type` (`validation` / `send` / `network`), `error_fields`, `status` | Calidad del formulario |
 | `form_abandon` | Empezó el formulario y se va (cierra, recarga o navega con View Transitions) sin un envío confirmado. Una vez por formulario | `last_field`, `fields_filled` | Embudo. Es un piso: algún navegador móvil cierra la pestaña sin avisar |
 | `catalog_open` | Abre un catálogo PDF | `catalog`, `file_name`, `view` (`visor` / `pestana`) | Interés |
 | `catalog_download` | Descarga desde el visor | `catalog`, `file_name` | Interés |
 | `content_open` | Abre una pregunta frecuente, una tecnología (home: clic, toque o quedarse 1,5 s con el mouse en la línea abierta), una aplicación (home) o una pestaña de industrias. Una vez por ítem y por página; la pestaña que ya está abierta al cargar no cuenta | `component`, `item`, `label` | Interés: qué preguntas, tecnologías y aplicaciones miran |
 | `language_switch` | Cambio de idioma en el header | `from_locale`, `to_locale` | Navegación |
-| `section_view` | Una sección con `id` entra al 60 % superior de la pantalla (una vez por página) | `section` | Lectura |
-| `diagram_interaction` | Video de la central en /conformado (`item`: `play`, capítulo `F01`…`F04` o `inicio`, `50%`, `complete`; una vez cada uno) o circuito del diagrama de máquinas | `diagram` (`central` / `maquinas`), `item`, `state` (solo circuitos) | Interés técnico |
+| `section_view` | Una sección con `id` queda un segundo seguido en el 60 % superior de la pantalla (una vez por página). No cuentan las que se pasan de largo al saltar ni las que están dentro de otra | `section` | Lectura |
+| `diagram_interaction` | Video de la central en /conformado (`item`: `play`, capítulo `inicio`, `F01`…`F04` o `salidas`, `50%`, `complete`; una vez cada uno) o circuito del diagrama de máquinas | `diagram` (`central` / `maquinas`), `item`, `state` (solo circuitos) | Interés técnico |
 | `page_not_found` | Carga del 404, directa o con View Transitions | `missing_path`, `referrer`, `referrer_type` (`interno` / `externo` / `directo`) | Links rotos |
 
 ### Valores que conviene conocer
@@ -265,6 +265,18 @@ contenedor publicado (v17) ya tiene lo de arriba.
 5. **Vista previa** (§6) y **Publicar**. El orden con el deploy del sitio
    no importa: una etiqueta de un evento que todavía no sale no dispara, y
    `{{DLV - lead_id}}` vacío solo deja la conversión sin ID de transacción.
+
+### Ajustes del 29/12/2026 (versión 20)
+
+- **Tráfico interno fuera de las conversiones:** las tres *ADS - …* y las
+  dos *LI - Conversión …* llevan la excepción *EX - Tráfico interno
+  (eventos)* (cookie `tf_internal = 1`). Antes solo lo descartaba GA4, y
+  los clics del equipo contaban como conversiones en Google Ads y LinkedIn.
+- **LinkedIn, navegación interna:** *TR - Navegación interna (pushState)*
+  pide además que cambie la página (*JS - Cambió la página*). Un salto a un
+  ancla (`#contact`) contaba como otra visita.
+- **Inicio del formulario:** *TR - ev form_start* escucha `lead_form_start`
+  (§2).
 
 ---
 

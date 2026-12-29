@@ -13,7 +13,7 @@
  * capítulo) no se baja un byte del video.
  *
  * Medición (docs/MEDICION.md): `diagram_interaction` con diagram=central e
- * item = play / capítulo (F01…) / 50% / complete, una vez cada uno.
+ * item = play / capítulo (inicio, F01…, salidas) / 50% / complete, una vez cada uno.
  */
 interface Props {
   copy: {
@@ -53,8 +53,8 @@ const { copy } = Astro.props;
 
   <div class="tf-tour-rail" role="group" aria-label={copy.goTo}>
     <span class="tf-tour-go">{copy.goTo}</span>
-    {copy.chapters.map((c) => (
-      <button type="button" data-t={c.t} data-code={c.code}>
+    {copy.chapters.map((c, i) => (
+      <button type="button" data-t={c.t} data-item={c.code || (i === 0 ? 'inicio' : 'salidas')}>
         {c.code && <span class="cd">{c.code}</span>}
         <span class="nm">{c.label}</span>
       </button>
@@ -90,7 +90,7 @@ const { copy } = Astro.props;
           // esperar la metadata para poder saltar al capítulo.
           if (video.readyState >= 1) go();
           else { video.addEventListener('loadedmetadata', go, { once: true }); video.load(); }
-          track(b.dataset.code || 'inicio');
+          track(b.dataset.item);
         });
       });
       video.addEventListener('play', () => track('play'));
