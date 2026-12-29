@@ -73,7 +73,7 @@ Todos llevan **`page`** y **`locale`**.
 | `catalog_download` | Descarga desde el visor | `catalog`, `file_name` | Interés |
 | `content_open` | Abre una pregunta frecuente, una tecnología (home: clic, toque o quedarse 1,5 s con el mouse en la línea abierta), una aplicación (home) o una pestaña de industrias. Una vez por ítem y por página; la pestaña que ya está abierta al cargar no cuenta | `component`, `item`, `label` | Interés: qué preguntas, tecnologías y aplicaciones miran |
 | `language_switch` | Cambio de idioma en el header | `from_locale`, `to_locale` | Navegación |
-| `section_view` | Una sección con `id` queda un segundo seguido en el 60 % superior de la pantalla (una vez por página). No cuentan las que se pasan de largo al saltar ni las que están dentro de otra | `section` | Lectura |
+| `section_view` | Una sección con `id` queda un segundo seguido entre el 15 % y el 60 % de la altura de la pantalla (una vez por página). No cuentan las que se pasan de largo al saltar ni las que están dentro de otra | `section` | Lectura |
 | `diagram_interaction` | Video de la central en /conformado (`item`: `play`, capítulo `inicio`, `F01`…`F04` o `salidas`, `50%`, `complete`; una vez cada uno) o circuito del diagrama de máquinas | `diagram` (`central` / `maquinas`), `item`, `state` (solo circuitos) | Interés técnico |
 | `page_not_found` | Carga del 404, directa o con View Transitions | `missing_path`, `referrer`, `referrer_type` (`interno` / `externo` / `directo`) | Links rotos |
 

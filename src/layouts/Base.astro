@@ -206,9 +206,10 @@ const faqJsonLd = {
           de aplicación e industrias salen de sus componentes con el mismo
           evento.
         · section_view: una vez por sección y por página, cuando queda un
-          segundo seguido en el 60 % superior de la pantalla (con un umbral
-          de visibilidad, una sección más alta que la pantalla no
-          dispararía). El segundo evita contar las que se pasan de largo al
+          segundo seguido entre el 15 % y el 60 % de la altura de la pantalla
+          (con un umbral de visibilidad, una sección más alta que la
+          pantalla no dispararía; el 15 % de arriba deja afuera lo que
+          queda tapado por el menú fijo). El segundo evita contar las que se pasan de largo al
           saltar con un botón. Las secciones dentro de otra (las cuatro
           líneas del home) no cuentan: qué línea abren sale en content_open.
         · page_view: la carga inicial la manda la configuración de GA4; cada
@@ -391,7 +392,7 @@ const faqJsonLd = {
                 w.tfTrack('section_view', { section: en.target.id });
               }, 1000);
             });
-          }, { rootMargin: '0px 0px -40% 0px' });
+          }, { rootMargin: '-15% 0px -40% 0px' });
           var ss = d.querySelectorAll('main section[id]');
           for (i = 0; i < ss.length; i++) {
             if (ss[i].parentElement.closest('section[id]')) continue;
