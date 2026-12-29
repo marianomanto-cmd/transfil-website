@@ -1045,7 +1045,7 @@ export const CONTENT: Record<Lang, Content> = {
       },
       {
         q: 'Por que o fluido de corte se degrada?',
-        a: 'Pelo acúmulo de finos metálicos, pelo óleo tramp que vem de guias e eixos-árvore e pelo crescimento bacteriano. O óleo tramp é a causa principal: favorece as bactérias, baixa o pH e gera odor.',
+        a: 'Pelo acúmulo de finos metálicos, pelo óleo tramp que vem de barramentos e eixos-árvore e pelo crescimento bacteriano. O óleo tramp é a causa principal: favorece as bactérias, baixa o pH e gera odor.',
       },
       {
         q: 'Como se prolonga a vida do solúvel?',

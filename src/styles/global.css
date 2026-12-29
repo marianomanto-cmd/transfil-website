@@ -2274,10 +2274,6 @@ button { font-family: var(--font-body); }
     line-height: 1.4;
     margin: 2px 0 0;
     min-height: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
   .tf-catalog-cta {
     padding: 6px 10px;
@@ -4035,14 +4031,13 @@ body::after { display: none !important; }
 }
 
 /* Tapas de catálogo: la foto de la tapa ya trae su marca y su título;
-   el rombo y el título superpuestos chocaban con ella. Tapa limpia, solo
-   la tira superior (código + páginas) sobre un velo suave. */
-.tf-catalog-cover-img { filter: none; }
+   el rombo y el título superpuestos chocaban con ella. Tapa limpia, sin
+   velo y alineada arriba, para que el recorte no corte el logo. La ficha de
+   páginas tiene su propio fondo. */
+.tf-catalog-cover-img { filter: none; object-position: center top; }
 .tf-catalog-card:hover .tf-catalog-cover-img { filter: none; }
 .tf-catalog-cover::before,
-.tf-catalog-card:hover .tf-catalog-cover::before {
-  background: linear-gradient(180deg, rgba(10, 14, 20, 0.5) 0%, rgba(10, 14, 20, 0) 24%);
-}
+.tf-catalog-card:hover .tf-catalog-cover::before { background: none; }
 .tf-catalog-cover-brand,
 .tf-catalog-cover-grid,
 .tf-catalog-cover-stripe { display: none; }
@@ -4223,4 +4218,16 @@ main section[id] { scroll-margin-top: var(--header-h); }
       rgba(242, 244, 247, 0.25) 68%,
       rgba(242, 244, 247, 0) 76%);
   }
+}
+
+/* ── Final de página: el botón flotante no tapa la última línea ───── */
+.tf-footer { padding-bottom: calc(clamp(16px, 3vw, 32px) + 44px + 20px); }
+
+/* ── Teléfonos muy angostos (menos de 360 px) ────────────────────────
+   Con los tres idiomas arriba, el botón del menú quedaba cortado: ahí el
+   idioma se cambia desde el pie del menú. Y el título de las líneas no
+   entraba en un renglón. */
+@media (max-width: 359px) {
+  .tf-header-aside .tf-lang { display: none; }
+  .tf-section .tf-h2 { font-size: 27px; }
 }

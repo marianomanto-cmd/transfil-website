@@ -70,9 +70,3 @@ export const alternatesFor = (page: PageKey): Alternate[] =>
 /** `og:locale:alternate` values — every locale except the current one. */
 export const altOgLocales = (lang: Lang): string[] =>
   LOCALES.filter((l) => l !== lang).map((l) => LOCALE_META[l].ogLocale);
-
-/** Locale of a request path, used by the 404 page. Falls back to ES. */
-export const langFromPath = (pathname: string): Lang =>
-  (LOCALES.find((l) => l !== DEFAULT_LOCALE && pathname.startsWith(`${LOCALE_META[l].prefix}/`)) ??
-    LOCALES.find((l) => l !== DEFAULT_LOCALE && pathname === LOCALE_META[l].prefix) ??
-    DEFAULT_LOCALE) as Lang;
