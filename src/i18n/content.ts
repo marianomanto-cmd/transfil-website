@@ -527,7 +527,7 @@ export const CONTENT: Record<Lang, Content> = {
     },
     capabilities: {
       eyebrow: 'Capabilities',
-      title: 'Four product lines. One\u00a0engineering\u00a0team.',
+      title: 'Four product lines. One engineering\u00a0team.',
       sub: 'Each unit is engineered around the actual production process and slots into the existing line without disrupting it.',
     },
     tech: [
