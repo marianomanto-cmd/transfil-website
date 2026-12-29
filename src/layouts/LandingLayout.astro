@@ -150,7 +150,7 @@ const navItems = [
         />
       </div>
       <div class="tf-lp-hero-body">
-        <span class="tf-mono tf-lp-eyebrow">{l.hero.eyebrow}</span>
+        <span class="tf-lp-eyebrow">{l.hero.eyebrow}</span>
         <h1 class="tf-lp-h1">{l.hero.h1}</h1>
         <p class="tf-lp-sub">{l.hero.sub}</p>
         <div class="tf-lp-ctas">
@@ -175,13 +175,10 @@ const navItems = [
         </div>
 
         <dl class="tf-lp-numbers">
-          {l.numbers.items.map((n, i) => (
+          {l.numbers.items.map((n) => (
             <div class="tf-lp-number">
-              <dt class="tf-mono">{`0${i + 1}`}</dt>
-              <dd>
-                <span class="tf-lp-number-v">{n.v}</span>
-                <span class="tf-lp-number-l">{n.l}</span>
-              </dd>
+              <dt class="tf-lp-number-l">{n.l}</dt>
+              <dd class="tf-lp-number-v">{n.v}</dd>
             </div>
           ))}
         </dl>
@@ -197,15 +194,15 @@ const navItems = [
       </header>
       <div class="tf-lp-problem">
         <div class="tf-lp-problem-block">
-          <span class="tf-mono tf-lp-label">{content.ui.symptom}</span>
+          <span class="tf-lp-label">{content.ui.symptom}</span>
           <p>{l.problem.symptom}</p>
         </div>
         <div class="tf-lp-problem-block">
-          <span class="tf-mono tf-lp-label">{content.ui.solution}</span>
+          <span class="tf-lp-label">{content.ui.solution}</span>
           <p>{l.problem.solution}</p>
         </div>
         <div class="tf-lp-problem-block is-benefit">
-          <span class="tf-mono tf-lp-label" data-kind="benefit">{content.ui.benefit}</span>
+          <span class="tf-lp-label" data-kind="benefit">{content.ui.benefit}</span>
           <p>{l.problem.benefit}</p>
         </div>
       </div>
@@ -255,7 +252,6 @@ const navItems = [
                   decoding="async"
                 />
               )}
-              <figcaption class="tf-mono">{b.code}</figcaption>
             </figure>
             <div class="tf-lp-stage-body">
               <h3 class="tf-lp-stage-title">{b.title}</h3>
@@ -275,9 +271,8 @@ const navItems = [
         <h2 class="tf-h2">{l.why.title}</h2>
       </header>
       <ul class="tf-lp-why">
-        {l.why.items.map((it, i) => (
+        {l.why.items.map((it) => (
           <li class="tf-lp-why-item">
-            <span class="tf-mono tf-lp-why-num">{`0${i + 1}`}</span>
             <strong>{it.t}</strong>
             <p>{it.d}</p>
           </li>
@@ -293,7 +288,7 @@ const navItems = [
         <p class="tf-section-sub">{l.proof.sub}</p>
       </header>
       <ul class="tf-lp-proof">
-        {proofNames.map((n) => <li class="tf-mono">{n}</li>)}
+        {proofNames.map((n) => <li>{n}</li>)}
       </ul>
     </section>
 
@@ -461,18 +456,18 @@ const navItems = [
   }
   .tf-lp-h1 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
     /* Sized so the declarative headline lands in three lines and the three
        numbers still clear the fold on a 900px-tall screen. */
     font-size: clamp(30px, 4.4vw, 62px);
     line-height: 1.06;
-    letter-spacing: -0.025em;
     margin: 0;
     max-width: 24ch;
     text-wrap: balance;
   }
   .tf-lp-sub {
-    font-size: clamp(15px, 1.25vw, 19px);
+    font-size: clamp(17px, 1.25vw, 19px);
     line-height: 1.55;
     color: var(--fg-2);
     max-width: 60ch;
@@ -495,30 +490,32 @@ const navItems = [
     border-top: 1px solid var(--line);
   }
   .tf-lp-number {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 10px;
     padding: 24px 24px 0 0;
     border-right: 1px solid var(--line);
   }
+  .tf-lp-number + .tf-lp-number { padding-left: 24px; }
   .tf-lp-number:last-child { border-right: 0; }
-  .tf-lp-number dt { color: var(--fg-4); margin-bottom: 12px; }
-  .tf-lp-number dd { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .tf-lp-number dd { margin: 0; }
   .tf-lp-number-v {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
     font-size: clamp(28px, 3.4vw, 46px);
     line-height: 1;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums slashed-zero;
   }
   .tf-lp-number-l {
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.4;
     color: var(--fg-3);
     max-width: 22ch;
   }
   .tf-lp-numbers-note {
     margin: 18px 0 0;
-    font-size: 12.5px;
-    font-style: italic;
+    font-size: 15px;
     color: var(--fg-4);
     max-width: 70ch;
   }
@@ -542,12 +539,12 @@ const navItems = [
   }
   .tf-lp-problem-block p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.65;
     color: var(--fg-2);
   }
   .tf-lp-problem-block.is-benefit p { color: var(--fg); }
-  .tf-lp-label { color: var(--fg-3); font-size: 10.5px; letter-spacing: 0.12em; }
+  .tf-lp-label { color: var(--fg-3); font-size: 14px; }
   .tf-lp-label[data-kind='benefit'] { color: var(--accent); }
 
   /* ── 02 System stages ────────────────────────────────────────── */
@@ -581,15 +578,6 @@ const navItems = [
     object-fit: cover;
     display: block;
   }
-  .tf-lp-stage-media figcaption {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    padding: 4px 8px;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--line-strong);
-    color: var(--accent);
-  }
   .tf-lp-stage-body {
     padding: clamp(20px, 2.2vw, 30px);
     display: flex;
@@ -598,14 +586,14 @@ const navItems = [
   }
   .tf-lp-stage-title {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
     font-size: clamp(18px, 1.5vw, 22px);
-    letter-spacing: -0.01em;
     margin: 0;
   }
   .tf-lp-stage-body p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16px;
     line-height: 1.65;
     color: var(--fg-2);
   }
@@ -628,16 +616,15 @@ const navItems = [
     flex-direction: column;
     gap: 8px;
   }
-  .tf-lp-why-num { color: var(--accent); }
   .tf-lp-why-item strong {
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 17px;
-    letter-spacing: -0.01em;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
+    font-size: 19px;
   }
   .tf-lp-why-item p {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--fg-2);
   }
@@ -655,7 +642,7 @@ const navItems = [
     padding: 10px 16px;
     border: 1px solid var(--line);
     color: var(--fg-2);
-    font-size: 11.5px;
+    font-size: 15px;
   }
 
   /* ── 06 FAQ ──────────────────────────────────────────────────── */
@@ -675,9 +662,9 @@ const navItems = [
     cursor: pointer;
     list-style: none;
     font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(16px, 1.3vw, 19px);
-    letter-spacing: -0.01em;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
+    font-size: clamp(17px, 1.3vw, 19px);
     touch-action: manipulation;
   }
   .tf-lp-faq-item summary::-webkit-details-marker { display: none; }
@@ -691,7 +678,7 @@ const navItems = [
   .tf-lp-faq-item p {
     margin: 0;
     padding: 0 40px 24px 0;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.7;
     color: var(--fg-2);
     max-width: 70ch;
@@ -714,10 +701,10 @@ const navItems = [
   .tf-lp-closing p {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 500;
+    font-stretch: var(--display-stretch);
+    font-weight: 600;
     font-size: clamp(22px, 2.6vw, 38px);
     line-height: 1.2;
-    letter-spacing: -0.02em;
     max-width: 24ch;
     text-wrap: balance;
   }
@@ -734,8 +721,9 @@ const navItems = [
     .tf-lp-number {
       border-right: 0;
       border-top: 1px solid var(--line);
-      padding: 20px 0 0;
+      padding: 18px 0;
     }
+    .tf-lp-number + .tf-lp-number { padding-left: 0; }
     .tf-lp-number-l { max-width: none; }
     .tf-lp-ctas .tf-btn { flex: 1 1 100%; justify-content: center; }
   }

@@ -18,20 +18,20 @@ type Country = {
 // Coordinate system: lng −130..0 → x 0..130, lat 50..−55 → y 0..105.
 // Dots placed on capital cities (or HQ city for AR).
 const COUNTRIES: Country[] = [
-  { code: 'AR', label: 'CÓRDOBA',         x: 66, y: 81, hq: true, lx: 3.2, ly: 0.4, anchor: 'start' },
-  { code: 'BR', label: 'BRASIL',          labelEn: 'BRAZIL',        x: 83, y: 66, lx: 3.2, ly: 0.4, anchor: 'start' },
-  { code: 'CL', label: 'CHILE',           x: 59, y: 83, lx: -3.2, ly: 0.4, anchor: 'end' },
-  { code: 'PE', label: 'PERÚ',            labelEn: 'PERU',          labelPt: 'PERU',            x: 53, y: 62, lx: -3.2, ly: 0.4, anchor: 'end' },
-  { code: 'BO', label: 'BOLIVIA',                                   labelPt: 'BOLÍVIA',         x: 62, y: 67, lx: -3.2, ly: 0.4, anchor: 'end' },
-  { code: 'PY', label: 'PARAGUAY',                                  labelPt: 'PARAGUAI',        x: 73, y: 75, lx: 3.2, ly: 0.4, anchor: 'start' },
-  { code: 'UY', label: 'URUGUAY',                                   labelPt: 'URUGUAI',         x: 74, y: 85, lx: 3.2, ly: 0.4, anchor: 'start' },
-  { code: 'CO', label: 'COLOMBIA',                                  labelPt: 'COLÔMBIA',        x: 56, y: 45, lx: -3.2, ly: 0.4, anchor: 'end' },
-  { code: 'EC', label: 'ECUADOR',                                   labelPt: 'EQUADOR',         x: 52, y: 50, lx: -3.2, ly: 0.4, anchor: 'end' },
-  { code: 'MX', label: 'MÉXICO',          labelEn: 'MEXICO',        x: 31, y: 31, lx: -3.2, ly: 0.4, anchor: 'end' },
-  { code: 'US', label: 'ESTADOS UNIDOS',  labelEn: 'UNITED STATES', x: 53, y: 11, lx: 3.2, ly: 0.4, anchor: 'start' },
-  { code: 'DO', label: 'R. DOMINICANA',   labelEn: 'DOMINICAN REP.', labelPt: 'REP. DOMINICANA', x: 60, y: 32, lx: 0, ly: 4.4, anchor: 'middle' },
-  { code: 'PR', label: 'PUERTO RICO',                               labelPt: 'PORTO RICO',      x: 66, y: 31, lx: 3.2, ly: 0.4, anchor: 'start' },
-  { code: 'ES', label: 'ESPAÑA',          labelEn: 'SPAIN',         labelPt: 'ESPANHA',         x: 125, y: 10, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'AR', label: 'Córdoba',         x: 66, y: 81, hq: true, lx: 3.2, ly: 0.4, anchor: 'start' },
+  { code: 'BR', label: 'Brasil',          labelEn: 'Brazil',        x: 83, y: 66, lx: 3.2, ly: 0.4, anchor: 'start' },
+  { code: 'CL', label: 'Chile',           x: 59, y: 83, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'PE', label: 'Perú',            labelEn: 'Peru',          labelPt: 'Peru',            x: 53, y: 62, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'BO', label: 'Bolivia',                                   labelPt: 'Bolívia',         x: 62, y: 67, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'PY', label: 'Paraguay',                                  labelPt: 'Paraguai',        x: 73, y: 75, lx: 3.2, ly: 0.4, anchor: 'start' },
+  { code: 'UY', label: 'Uruguay',                                   labelPt: 'Uruguai',         x: 74, y: 85, lx: 3.2, ly: 0.4, anchor: 'start' },
+  { code: 'CO', label: 'Colombia',                                  labelPt: 'Colômbia',        x: 56, y: 45, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'EC', label: 'Ecuador',                                   labelPt: 'Equador',         x: 52, y: 50, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'MX', label: 'México',          labelEn: 'Mexico',        x: 31, y: 31, lx: -3.2, ly: 0.4, anchor: 'end' },
+  { code: 'US', label: 'Estados Unidos',  labelEn: 'United States', x: 53, y: 11, lx: 3.2, ly: 0.4, anchor: 'start' },
+  { code: 'DO', label: 'R. Dominicana',   labelEn: 'Dominican Rep.', labelPt: 'Rep. Dominicana', x: 60, y: 32, lx: 0, ly: 4.4, anchor: 'middle' },
+  { code: 'PR', label: 'Puerto Rico',                               labelPt: 'Porto Rico',      x: 66, y: 31, lx: 3.2, ly: 0.4, anchor: 'start' },
+  { code: 'ES', label: 'España',          labelEn: 'Spain',         labelPt: 'Espanha',         x: 125, y: 10, lx: -3.2, ly: 0.4, anchor: 'end' },
 ];
 
 // Quadratic-bezier arc from (x1,y1) to (x2,y2), curved perpendicular
@@ -158,7 +158,7 @@ export function CoverageRadar({ lang, coverageLabel, countriesLabel }: Props) {
           <line x1="0" y1="-1.2" x2="0" y2="1.2" />
           <line x1="9" y1="-0.8" x2="9" y2="0.8" />
           <line x1="18" y1="-1.2" x2="18" y2="1.2" />
-          <text x="9" y="-2.4" textAnchor="middle">2000 KM</text>
+          <text x="9" y="-2.4" textAnchor="middle">2000 km</text>
         </g>
 
         {/* Country dots + labels */}
@@ -193,11 +193,10 @@ export function CoverageRadar({ lang, coverageLabel, countriesLabel }: Props) {
       </svg>
 
       <div className="tf-radar-meta">
-        <span><b>14</b> · {countriesLabel}</span>
-        <span>HQ · CÓRDOBA · AR</span>
+        <span><b>14</b> {countriesLabel.toLowerCase()}</span>
       </div>
       <span className="tf-radar-stamp">
-        {coverageLabel} · 2026
+        {coverageLabel} 2026
       </span>
     </div>
   );

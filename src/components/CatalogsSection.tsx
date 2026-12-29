@@ -23,7 +23,7 @@ type Props = {
   // everything it receives into the page's HTML, and the whole `Content`
   // dictionary is ~32 KB per island.
   catalogs: Content['catalogs'];
-  ui: Pick<Content['ui'], 'download' | 'close'>;
+  ui: Pick<Content['ui'], 'download' | 'close' | 'pages'>;
 };
 
 export function CatalogsSection({ catalogs: c, ui }: Props) {
@@ -46,7 +46,7 @@ export function CatalogsSection({ catalogs: c, ui }: Props) {
         {c.note && <p className="tf-section-note">{c.note}</p>}
       </header>
       <div className="tf-catalogs">
-        {c.items.map((it, i) => (
+        {c.items.map((it) => (
           <button
             key={it.id}
             type="button"
@@ -65,14 +65,13 @@ export function CatalogsSection({ catalogs: c, ui }: Props) {
             aria-label={`${c.cta} — ${it.title}`}
           >
             <span className="tf-catalog-spine" aria-hidden="true">
-              TRANS·FIL · {it.title.toUpperCase()}
+              Trans-Fil, {it.title}
             </span>
             <div className="tf-catalog-cover" aria-hidden="true">
               <img className="tf-catalog-cover-img" src={it.img} srcSet={srcSet(it.img)} sizes="(max-width: 640px) 88px, (max-width: 1080px) 42vw, 28vw" alt={`${it.title} — Trans-Fil`} width="800" height="1131" loading="lazy" decoding="async" />
               <div className="tf-catalog-cover-grid" />
               <div className="tf-catalog-cover-tag">
-                <span className="tf-mono">{`C0${i + 1}`}</span>
-                <span className="tf-mono">{it.pages}p · {it.size}</span>
+                <span>{it.pages} {ui.pages}, {it.size}</span>
               </div>
               <div className="tf-catalog-cover-brand">
                 <span className="tf-catalog-cover-mark">
@@ -89,7 +88,6 @@ export function CatalogsSection({ catalogs: c, ui }: Props) {
             </div>
             <div className="tf-catalog-body">
               <div className="tf-catalog-meta">
-                <span className="tf-mono tf-catalog-num">{`/0${i + 1}`}</span>
                 <h3 className="tf-catalog-title">{it.title}</h3>
               </div>
               <p className="tf-catalog-desc">{it.desc}</p>
@@ -115,6 +113,7 @@ export function CatalogsSection({ catalogs: c, ui }: Props) {
           catalog={active}
           downloadLabel={downloadLabel}
           closeLabel={closeLabel}
+          pagesLabel={ui.pages}
           onClose={() => setActive(null)}
         />
       )}
@@ -126,11 +125,13 @@ function CatalogViewer({
   catalog,
   downloadLabel,
   closeLabel,
+  pagesLabel,
   onClose,
 }: {
   catalog: CatalogItem;
   downloadLabel: string;
   closeLabel: string;
+  pagesLabel: string;
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -176,12 +177,11 @@ function CatalogViewer({
       <div className="tf-catalog-viewer-panel" style={{ ['--cat-c' as never]: catalog.color }}>
         <header className="tf-catalog-viewer-head">
           <div className="tf-catalog-viewer-id">
-            <span className="tf-mono">{catalog.id.toUpperCase()}</span>
             <span className="tf-catalog-viewer-title">{catalog.title}</span>
           </div>
           <div className="tf-catalog-viewer-actions">
-            <span className="tf-mono tf-catalog-viewer-meta">
-              {catalog.pages}p · {catalog.size}
+            <span className="tf-catalog-viewer-meta">
+              {catalog.pages} {pagesLabel}, {catalog.size}
             </span>
             <a
               className="tf-catalog-viewer-btn"

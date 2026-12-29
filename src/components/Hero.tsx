@@ -16,11 +16,8 @@ function Stat({ idx, v, l }: { idx: number; v: string; l: string }) {
   const [ref, display] = useCountUp(v, { duration: 1300 + idx * 120 });
   return (
     <div className="tf-stat" ref={ref as React.RefObject<HTMLDivElement>}>
-      <dt className="tf-mono">{`0${idx + 1}`}</dt>
-      <dd>
-        <span className="tf-stat-v">{display}</span>
-        <span className="tf-stat-l">{l}</span>
-      </dd>
+      <dt className="tf-stat-l">{l}</dt>
+      <dd className="tf-stat-v">{display}</dd>
     </div>
   );
 }
@@ -139,14 +136,10 @@ export function Hero({ hero: c, chips, workshopActive }: Props) {
         />
       </div>
       <div className="tf-hero-meta">
-        <span className="tf-mono tf-hero-meta-line">
-          <span className="tf-hero-meta-num">01</span>
-          <span className="tf-hero-meta-divider" aria-hidden="true" />
-          <span className="tf-hero-meta-chip">{chips.established}</span>
-          <span className="tf-hero-meta-sep" aria-hidden="true">·</span>
-          <span className="tf-hero-meta-chip">{chips.argentina}</span>
+        <span className="tf-hero-meta-line">
+          {chips.established}
         </span>
-        <span className="tf-mono tf-hero-status">
+        <span className="tf-hero-status">
           <i className="tf-dot" /> {workshopActive}
         </span>
       </div>
@@ -168,10 +161,6 @@ export function Hero({ hero: c, chips, workshopActive }: Props) {
             <Stat key={i} idx={i} v={s.v} l={s.l} />
           ))}
         </dl>
-      </div>
-      <div className="tf-hero-scroll" aria-hidden="true">
-        <span>SCROLL</span>
-        <span className="tf-hero-scroll-line" />
       </div>
     </section>
   );

@@ -515,7 +515,7 @@ export function ContactSection({
         </form>
         <div className="tf-contact-side">
           <div className="tf-contact-block">
-            <div className="tf-mono tf-contact-h">{c.direct}</div>
+            <div className="tf-contact-h">{c.direct}</div>
             <a href="mailto:ventas@transfil.com.ar" className="tf-contact-link">
               ventas@transfil.com.ar
             </a>
@@ -534,13 +534,13 @@ export function ContactSection({
             </a>
             <div className="tf-contact-hours" aria-hidden="true">
               <i />
-              <span>24/7 · {workshopActive}</span>
+              <span>{workshopActive} 24/7</span>
             </div>
           </div>
           <div className="tf-contact-block">
-            <div className="tf-mono tf-contact-h">{c.addressLabel}</div>
+            <div className="tf-contact-h">{c.addressLabel}</div>
             <p className="tf-contact-addr">{c.addr}</p>
-            <p className="tf-contact-coord tf-mono">31°24′17″S · 64°11′31″W</p>
+            <p className="tf-contact-coord">31°24′17″S, 64°11′31″W</p>
           </div>
           <div className="tf-contact-map">
             <iframe
